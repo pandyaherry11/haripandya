@@ -198,12 +198,19 @@ img, svg {
   backdrop-filter: blur(14px) saturate(1.1);
 }
 
+.brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
   text-decoration: none;
-  flex: none;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -236,6 +243,7 @@ img, svg {
   font-size: 23px;
   font-weight: 500;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-dot {
@@ -275,6 +283,35 @@ img, svg {
 
 .ghost-btn[aria-pressed="true"] {
   color: var(--accent);
+}
+
+.open-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  flex: none;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.open-app-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.open-app-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .auto-voice-btn .icon-voice-off {
@@ -2400,6 +2437,16 @@ button.phrase-word:hover {
     display: none;
   }
 
+  .open-app-btn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .open-app-btn span {
+    display: none;
+  }
+
   .layout {
     padding: 26px 16px 60px;
     gap: 36px;
@@ -2610,7 +2657,8 @@ button.phrase-word:hover {
   }
 
   .ghost-btn,
-  .icon-btn {
+  .icon-btn,
+  .open-app-btn {
     width: 34px;
     height: 34px;
   }

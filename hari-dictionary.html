@@ -228,12 +228,19 @@ img, svg {
   backdrop-filter: blur(14px) saturate(1.1);
 }
 
+.brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 11px;
   text-decoration: none;
-  flex: none;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -266,6 +273,7 @@ img, svg {
   font-size: 23px;
   font-weight: 500;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-dot {
@@ -305,6 +313,35 @@ img, svg {
 
 .ghost-btn[aria-pressed="true"] {
   color: var(--accent);
+}
+
+.open-app-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  flex: none;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.open-app-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.open-app-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
 }
 
 .auto-voice-btn .icon-voice-off {
@@ -2430,6 +2467,16 @@ button.phrase-word:hover {
     display: none;
   }
 
+  .open-app-btn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .open-app-btn span {
+    display: none;
+  }
+
   .layout {
     padding: 26px 16px 60px;
     gap: 36px;
@@ -2640,7 +2687,8 @@ button.phrase-word:hover {
   }
 
   .ghost-btn,
-  .icon-btn {
+  .icon-btn,
+  .open-app-btn {
     width: 34px;
     height: 34px;
   }
@@ -2662,6 +2710,7 @@ button.phrase-word:hover {
     <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.3 4.6"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
@@ -2679,11 +2728,17 @@ button.phrase-word:hover {
   </svg>
 
   <header class="topbar">
-    <a class="brand" href="./">
-      <span class="brand-mark">H</span>
-      <span class="brand-name">Hari Dictionary<span class="brand-dot">.</span></span>
-      <span class="sr-only"> home</span>
-    </a>
+    <div class="brand-row">
+      <a class="brand" href="./">
+        <span class="brand-mark">H</span>
+        <span class="brand-name">Hari Dictionary<span class="brand-dot">.</span></span>
+        <span class="sr-only"> home</span>
+      </a>
+      <a class="open-app-btn" href="hari-dictionary.html" target="_blank" rel="noopener" title="Open the standalone dictionary app in a new tab" aria-label="Open the standalone dictionary app in a new tab">
+        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+        <span>Open app</span>
+      </a>
+    </div>
     <div class="topbar-actions">
       <button class="ghost-btn auto-voice-btn" id="autoVoiceBtn" type="button" aria-label="Auto voice, currently on" aria-pressed="true" title="Auto-pronounce: on">
         <svg class="icon icon-voice-on" aria-hidden="true"><use href="#i-speaker"/></svg>
