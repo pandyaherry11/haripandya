@@ -314,6 +314,18 @@ img, svg {
   color: var(--paper);
 }
 
+.instagram-btn {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.instagram-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
 .auto-voice-btn .icon-voice-off {
   display: none;
 }
