@@ -9,6 +9,7 @@ check, IPA, voice pronunciation and meanings in 30 languages, with Gujarati firs
 
 - `index.html`, `styles.css`, `app.js` — the dictionary app
 - `hari-dictionary.html` — standalone single-file build
+- Footer links to the original portfolio at `home.html`
 - Instagram: [@hari_pandya](https://instagram.com/hari_pandya)
 
 ## Original portfolio
