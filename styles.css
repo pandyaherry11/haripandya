@@ -285,7 +285,7 @@ img, svg {
   color: var(--accent);
 }
 
-.open-app-btn {
+.open-site-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -303,12 +303,12 @@ img, svg {
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
-.open-app-btn .icon {
+.open-site-btn .icon {
   width: 15px;
   height: 15px;
 }
 
-.open-app-btn:hover {
+.open-site-btn:hover {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--paper);
@@ -2437,13 +2437,13 @@ button.phrase-word:hover {
     display: none;
   }
 
-  .open-app-btn {
+  .open-site-btn {
     width: 38px;
     padding: 0;
     justify-content: center;
   }
 
-  .open-app-btn span {
+  .open-site-btn span {
     display: none;
   }
 
@@ -2658,7 +2658,7 @@ button.phrase-word:hover {
 
   .ghost-btn,
   .icon-btn,
-  .open-app-btn {
+  .open-site-btn {
     width: 34px;
     height: 34px;
   }
