@@ -3330,6 +3330,16 @@ button.phrase-word:hover {
     tr: "tr",
   };
 
+  function scriptLanguageForWord(text) {
+    const sample = String(text || "");
+    if (/[\u0A80-\u0AFF]/.test(sample) || /[\u0C00-\u0C7F]/.test(sample)) return "gu-IN";
+    if (/[\u0900-\u097F]/.test(sample)) return "hi-IN";
+    if (/[\u0400-\u04FF]/.test(sample)) return "ru-RU";
+    if (/[\u3040-\u30FF]/.test(sample)) return "ja-JP";
+    if (/[\u4E00-\u9FFF]/.test(sample)) return "zh-CN";
+    return "en-US";
+  }
+
   function speak(text, langCode) {
     if (!text) return;
     if (!synth) {
@@ -4310,6 +4320,28 @@ button.phrase-word:hover {
 
     const tokens = splitPhrase(word);
 
+    const hasNonLatin = /[^\x00-\x7F]/.test(word);
+    if (hasNonLatin) {
+      state.data = null;
+      cancelTranslations();
+      closeSuggestions();
+      clearTimeout(state.suggestTimer);
+      clearTimeout(state.spellTimer);
+      if (state.spellAbort) {
+        state.spellAbort.abort();
+        state.spellAbort = null;
+      }
+      state.spellRequest += 1;
+      hideSpellcheck();
+      speak(word, scriptLanguageForWord(word));
+      renderReadAloudResult(word);
+      els.result.setAttribute("aria-busy", "false");
+      pushRecent(word);
+      announce(`Reading ${word} aloud in ${scriptLanguageForWord(word)}.`);
+      if (scroll) maybeScrollToResult();
+      return;
+    }
+
     const cached = getLookupCache(word);
     if (cached) {
       if (cached.status === "missing") {
@@ -4766,6 +4798,35 @@ button.phrase-word:hover {
         <span class="origin-label">Origin</span>
         <p>${esc(origin.trim())}</p>
       </aside>`;
+  }
+
+  function renderReadAloudResult(word) {
+    els.result.innerHTML = `
+      <article class="entry" data-entry-word="${esc(word)}">
+        <header class="entry-head">
+          <div class="entry-title">
+            <p class="entry-kicker">Non-Latin script</p>
+            <h2 class="headword">${esc(word)}</h2>
+            <p class="phrase-sub">This word is written in an Indian script — we are reading it aloud instead.</p>
+          </div>
+          <div class="entry-actions">
+            <button class="round-btn" type="button" data-action="speak" aria-label="Hear this word">
+              <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="meanings">
+          <section class="pos-block">
+            <h3 class="pos-title">
+              <span class="pos-name">Pronunciation</span>
+            </h3>
+            <p class="def-text">Speaking in ${scriptLanguageForWord(word)}.</p>
+          </section>
+        </div>
+      </article>`;
+
+    els.result.setAttribute("aria-busy", "false");
+    announce(`Reading ${word} aloud in ${scriptLanguageForWord(word)}.`);
   }
 
   function renderEntry(word, entries) {
