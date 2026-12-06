@@ -1,0 +1,4574 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hari Dictionary — An English dictionary, out loud</title>
+  <meta name="description" content="A proper English dictionary with live spell check, meanings, IPA, voice pronunciation and translations in 30 languages.">
+  <meta name="author" content="Hari Pandya">
+  <meta name="theme-color" content="#f5f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23211d17'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23f5f0e6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hari.theme.v1") || localStorage.getItem("lexica.theme.v1");
+        if (saved) {
+          try { saved = JSON.parse(saved); } catch (error) {}
+        }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#14110c" : "#f4efe5");
+      } catch (error) {}
+    })();
+  </script>
+  <style>
+/* =========================================================
+   Hari Dictionary — an editorial English dictionary
+   Palette, type and components
+   ========================================================= */
+
+:root {
+  --paper: #f4efe5;
+  --paper-deep: #ece4d5;
+  --surface: #fbf7ef;
+  --surface-soft: rgba(255, 253, 248, 0.5);
+  --ink: #201c16;
+  --ink-soft: #51483b;
+  --ink-faint: #776a57;
+  --line: rgba(32, 28, 22, 0.13);
+  --line-strong: rgba(32, 28, 22, 0.24);
+  --accent: #a8451f;
+  --accent-strong: #8c3414;
+  --accent-soft: rgba(168, 69, 31, 0.09);
+  --accent-line: rgba(168, 69, 31, 0.3);
+  --gold: #9b7426;
+  --danger: #9c2f22;
+  --ok: #2f6b43;
+  --ok-soft: rgba(47, 107, 67, 0.09);
+  --btn-bg: #201c16;
+  --btn-fg: #f7f1e4;
+  --shadow: 0 26px 60px -34px rgba(61, 43, 19, 0.34);
+  --shadow-soft: 0 14px 34px -22px rgba(61, 43, 19, 0.3);
+  --glow-a: rgba(176, 125, 42, 0.13);
+  --glow-b: rgba(168, 69, 31, 0.08);
+  --skeleton-a: rgba(32, 28, 22, 0.07);
+  --skeleton-b: rgba(32, 28, 22, 0.14);
+  --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --gujarati: "Noto Sans Gujarati", "Shruti", "Nirmala UI", sans-serif;
+  --devanagari: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+  --arabic: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 18px;
+  --max: 1180px;
+  --topbar-h: 74px;
+}
+
+html[data-theme="dark"] {
+  --paper: #14110c;
+  --paper-deep: #1a160f;
+  --surface: #1e1913;
+  --surface-soft: rgba(255, 255, 255, 0.025);
+  --ink: #f2ebdc;
+  --ink-soft: #cfc4b0;
+  --ink-faint: #9b8d77;
+  --line: rgba(242, 235, 220, 0.13);
+  --line-strong: rgba(242, 235, 220, 0.26);
+  --accent: #e98d63;
+  --accent-strong: #f2a17d;
+  --accent-soft: rgba(233, 141, 99, 0.12);
+  --accent-line: rgba(233, 141, 99, 0.36);
+  --gold: #d6a760;
+  --danger: #f09583;
+  --ok: #93d2a3;
+  --ok-soft: rgba(147, 210, 163, 0.12);
+  --btn-bg: #f2ebdc;
+  --btn-fg: #1a160f;
+  --shadow: 0 26px 60px -34px rgba(0, 0, 0, 0.7);
+  --shadow-soft: 0 14px 34px -22px rgba(0, 0, 0, 0.6);
+  --glow-a: rgba(214, 167, 96, 0.07);
+  --glow-b: rgba(168, 69, 31, 0.1);
+  --skeleton-a: rgba(242, 235, 220, 0.07);
+  --skeleton-b: rgba(242, 235, 220, 0.14);
+}
+
+/* ---------- Reset & base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 540px at 12% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(900px 500px at 108% 2%, var(--glow-b), transparent 58%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff8ed;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+img, svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: var(--topbar-h);
+  padding-block: 12px;
+  padding-inline: max(20px, calc((100vw - 1220px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  flex: none;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  padding-top: 2px;
+  box-shadow: 0 8px 20px -10px rgba(32, 28, 22, 0.55);
+}
+
+.brand-mark.small {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  vertical-align: -5px;
+  margin-right: 5px;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.brand-dot {
+  color: var(--accent);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.ghost-btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.ghost-btn:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.ghost-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+.auto-voice-btn .icon-voice-off {
+  display: none;
+}
+
+.auto-voice-btn[aria-pressed="false"] .icon-voice-on {
+  display: none;
+}
+
+.auto-voice-btn[aria-pressed="false"] .icon-voice-off {
+  display: block;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--ink-faint);
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.theme-btn {
+  border: 1px solid var(--line);
+}
+
+.theme-btn .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-btn .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] .theme-btn .icon-sun {
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 318px;
+  align-items: start;
+  gap: 56px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 46px 28px 76px;
+}
+
+.main-col {
+  min-width: 0;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 6px 0 0;
+  animation: fade-in 0.6s ease both;
+}
+
+body.has-result .hero {
+  display: none;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.eyebrow-star {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.hero h1 {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: clamp(3.1rem, 6.3vw, 4.9rem);
+  font-weight: 460;
+  letter-spacing: -0.038em;
+  line-height: 0.97;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.hero-sub {
+  max-width: 46ch;
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.hero-sub strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-langs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+
+.hero-langs .lang-chip {
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.hero-langs [lang="gu"] {
+  font-family: var(--gujarati);
+}
+
+.hero-langs [lang="hi"],
+.hero-langs [lang="mr"],
+.hero-langs [lang="sa"] {
+  font-family: var(--devanagari);
+}
+
+.hero-langs [lang="ar"],
+.hero-langs [lang="fa"],
+.hero-langs [lang="ur"] {
+  font-family: var(--arabic);
+}
+
+.hero-langs .lang-sep {
+  opacity: 0.5;
+}
+
+.hero-langs .more-langs {
+  margin-left: 2px;
+}
+
+/* ---------- Search ---------- */
+
+.search-zone {
+  position: relative;
+  z-index: 20;
+  margin-top: 30px;
+}
+
+body.has-result .search-zone {
+  margin-top: 0;
+}
+
+.search-anchor {
+  position: relative;
+}
+
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 7px 7px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.searchbar:focus-within {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--ink-faint);
+  flex: none;
+}
+
+.word-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17.5px;
+  letter-spacing: -0.01em;
+}
+
+.word-input:focus {
+  outline: none;
+}
+
+.word-input::placeholder {
+  color: var(--ink-faint);
+  opacity: 0.85;
+}
+
+.clear-btn,
+.mic-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.clear-btn .icon,
+.mic-btn .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.mic-btn.listening {
+  color: var(--accent);
+  background: var(--accent-soft);
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+.go-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 17px;
+  border-radius: 12px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.go-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.go-btn:active {
+  transform: translateY(0);
+}
+
+.go-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--btn-fg) 28%, transparent);
+  border-radius: 5px;
+  font-family: var(--sans);
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  left: 0;
+  z-index: 30;
+  max-height: 330px;
+  overflow-y: auto;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 34px 70px -34px rgba(50, 34, 12, 0.42);
+  animation: pop-in 0.16s ease both;
+}
+
+.suggestions-head {
+  padding: 6px 11px 7px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 9px;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.suggestion:hover,
+.suggestion.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.suggestion-word {
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.suggestion-meta {
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.suggestion.is-active .suggestion-meta {
+  color: var(--accent);
+}
+
+.suggestion-meta .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Live spelling check ---------- */
+
+.spellcheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 7px;
+  min-height: 21px;
+  margin: 8px 4px 0;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  line-height: 1.5;
+  animation: fade-in 0.18s ease both;
+}
+
+.spellcheck.is-empty {
+  visibility: hidden;
+  animation: none;
+}
+
+.spellcheck-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.8;
+}
+
+.spellcheck.is-correct {
+  color: var(--ok);
+}
+
+.spellcheck.is-incorrect {
+  color: var(--danger);
+}
+
+.spellcheck-label {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.spellcheck-more {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.search-anchor.has-suggestions .spellcheck-more {
+  display: none;
+}
+
+.spellcheck-hint {
+  color: var(--ink-faint);
+}
+
+.spellcheck-suggestion {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.spellcheck-suggestion:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.quick-label {
+  margin-right: 3px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.quick-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.searchbar.shake {
+  animation: shake 0.36s ease;
+}
+
+/* ---------- Loading skeleton (entry) ---------- */
+
+.entry-loading {
+  margin-top: 34px;
+  padding-top: 4px;
+}
+
+.sk {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-a) 25%,
+    var(--skeleton-b) 37%,
+    var(--skeleton-a) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.35s ease infinite;
+}
+
+.sk-kicker {
+  width: 120px;
+  height: 10px;
+  margin-bottom: 18px;
+}
+
+.sk-title {
+  width: min(360px, 72%);
+  height: 52px;
+  margin-bottom: 16px;
+}
+
+.sk-meta {
+  width: 210px;
+  height: 16px;
+  margin-bottom: 36px;
+}
+
+.sk-line {
+  width: 100%;
+  height: 13px;
+  margin-bottom: 11px;
+}
+
+.sk-line.w-90 { width: 90%; }
+.sk-line.w-70 { width: 70%; }
+.sk-line.w-50 { width: 50%; }
+
+.loading-label {
+  margin-top: 24px;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+/* ---------- Result / entry ---------- */
+
+.result {
+  margin-top: 34px;
+}
+
+.entry {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  scroll-margin-top: 98px;
+}
+
+.entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-title {
+  min-width: 0;
+}
+
+.entry-kicker {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.entry-kicker span {
+  margin: 0 7px;
+  opacity: 0.6;
+}
+
+.headword {
+  margin-top: 9px;
+  font-family: var(--serif);
+  font-size: clamp(2.65rem, 5.7vw, 4.15rem);
+  font-weight: 480;
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+  overflow-wrap: anywhere;
+}
+
+.pron-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 13px;
+  margin-top: 15px;
+}
+
+.ipa {
+  color: var(--ink-soft);
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.listen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.listen-pill .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.listen-pill:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.entry-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  padding-top: 4px;
+}
+
+.round-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+
+.round-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.round-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.round-btn.is-saved {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* ---------- Meanings ---------- */
+
+.meanings {
+  padding-top: 8px;
+}
+
+.pos-block {
+  padding: 26px 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pos-block:last-of-type {
+  border-bottom: 0;
+}
+
+.pos-title {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-bottom: 17px;
+}
+
+.pos-name {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.pos-name::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-left: 11px;
+  vertical-align: 4px;
+  background: var(--accent-line);
+}
+
+.pos-count {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.def-list {
+  display: grid;
+  gap: 17px;
+}
+
+.def-item {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.def-num {
+  padding-top: 1px;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+
+.def-text {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.66;
+}
+
+.def-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.example {
+  margin-top: 7px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-faint);
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.def-syns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.def-syns-label {
+  margin-right: 2px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chip {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tag-row-label {
+  min-width: 68px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.more-defs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 15px 0 4px 39px;
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.more-defs:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more-defs .icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.18s ease;
+}
+
+.more-defs[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.origin {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 15px 17px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.origin-label {
+  flex: none;
+  padding-top: 1px;
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.origin p {
+  color: var(--ink-faint);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Language panel ---------- */
+
+.lang-panel {
+  position: relative;
+  margin-top: 38px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, var(--surface-soft), transparent 55%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.lang-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), transparent 82%);
+  opacity: 0.75;
+}
+
+.lang-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.lang-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.lang-globe {
+  display: inline-grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex: none;
+  border: 1px solid var(--accent-line);
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.lang-globe .icon {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.5;
+}
+
+.lang-title {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.lang-sub {
+  max-width: 54ch;
+  margin-top: 5px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.lang-sub strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.lang-progress {
+  flex: none;
+  margin-top: 3px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lang-progress.is-done {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.lang-cell {
+  min-width: 0;
+  padding: 12px 14px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.lang-cell:hover {
+  border-color: var(--line-strong);
+}
+
+.lang-cell.is-featured {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.lang-cell.is-error {
+  border-color: color-mix(in srgb, var(--danger) 32%, transparent);
+}
+
+.lang-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lang-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.lang-native {
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lang-native[lang="gu"] {
+  font-family: var(--gujarati);
+}
+
+.lang-native[lang="hi"],
+.lang-native[lang="mr"],
+.lang-native[lang="sa"] {
+  font-family: var(--devanagari);
+}
+
+.lang-native[lang="ar"],
+.lang-native[lang="fa"],
+.lang-native[lang="ur"] {
+  font-family: var(--arabic);
+}
+
+.curated-tag {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff8ed;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dark"] .curated-tag {
+  color: #1a160f;
+}
+
+.lang-value {
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  min-height: 25px;
+}
+
+.lang-value[dir="rtl"] {
+  text-align: right;
+}
+
+.lang-cell[lang="gu"] .lang-value {
+  font-family: var(--gujarati);
+  font-size: 17.5px;
+  line-height: 1.65;
+}
+
+.lang-cell[lang="hi"] .lang-value,
+.lang-cell[lang="mr"] .lang-value,
+.lang-cell[lang="sa"] .lang-value {
+  font-family: var(--devanagari);
+  font-size: 17px;
+}
+
+.lang-cell[lang="ar"] .lang-value,
+.lang-cell[lang="fa"] .lang-value,
+.lang-cell[lang="ur"] .lang-value,
+.lang-cell[lang="he"] .lang-value {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.lang-cell[lang="ur"] .lang-value {
+  font-family: var(--arabic);
+}
+
+.lang-cell[lang="ar"] .lang-value,
+.lang-cell[lang="fa"] .lang-value {
+  font-family: var(--arabic);
+}
+
+.lang-value.is-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 3px;
+}
+
+.skeleton {
+  display: block;
+  width: 72%;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-a) 25%,
+    var(--skeleton-b) 37%,
+    var(--skeleton-a) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.35s ease infinite;
+}
+
+.skeleton.short {
+  width: 42%;
+}
+
+.lang-value.is-ready {
+  animation: fade-in 0.25s ease both;
+}
+
+.lang-error {
+  color: var(--danger);
+  font-size: 12.5px;
+}
+
+.lang-retry {
+  margin-top: 5px;
+  padding: 0;
+  color: var(--accent-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lang-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.lang-toggle,
+.lang-retry-failed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lang-toggle:hover,
+.lang-retry-failed:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang-toggle .icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.18s ease;
+}
+
+.lang-toggle[aria-expanded="true"] .icon {
+  transform: rotate(180deg);
+}
+
+.lang-note {
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+/* ---------- Notices (not found / error) ---------- */
+
+.notice {
+  margin-top: 34px;
+  padding: 34px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  animation: rise 0.4s ease both;
+}
+
+.notice-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notice-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.notice h2 {
+  margin-top: 17px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.notice p {
+  max-width: 56ch;
+  margin-top: 9px;
+  color: var(--ink-soft);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.notice-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.notice-suggestions .label {
+  margin-right: 3px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.suggestion-chip {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.suggestion-chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.solid-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.solid-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.solid-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.outline-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+/* ---------- Discovery ---------- */
+
+.discovery {
+  margin-top: 54px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.section-head h2 {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.section-head p {
+  margin-top: 4px;
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.text-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.discover-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: transparent;
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.discover-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.discover-pos {
+  color: var(--accent);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.discover-word {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.discover-gloss {
+  margin-top: 5px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.discover-arrow {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 15px;
+  height: 15px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.discover-card:hover .discover-arrow {
+  opacity: 0.8;
+  transform: translateX(0);
+}
+
+.tip {
+  margin-top: 18px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.tip kbd {
+  display: inline-block;
+  min-width: 19px;
+  padding: 1px 5px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.tip-sep {
+  margin: 0 4px;
+  opacity: 0.6;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--topbar-h) + 22px);
+  min-width: 0;
+}
+
+.side-card {
+  margin-bottom: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.side-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.side-title .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mini-btn {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mini-btn:hover {
+  color: var(--accent-strong);
+}
+
+.side-count {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Word of the day — inverted card */
+
+.wotd {
+  position: relative;
+  padding: 23px;
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.wotd .side-title {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.wotd::after {
+  content: "Aa";
+  position: absolute;
+  right: -5px;
+  bottom: -38px;
+  color: currentColor;
+  font-family: var(--serif);
+  font-size: 122px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+.wotd-label {
+  margin-top: 15px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.wotd-word {
+  display: block;
+  margin-top: 6px;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: 33px;
+  font-weight: 480;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.wotd-word:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+.wotd-ipa {
+  margin-top: 7px;
+  font-size: 12.5px;
+  opacity: 0.72;
+}
+
+.wotd-gloss {
+  margin-top: 13px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+
+.wotd-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.wotd-link {
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
+}
+
+.wotd-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wotd-speak {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity 0.16s ease, background 0.16s ease;
+}
+
+.wotd-speak .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.wotd-speak:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+/* chips / saved */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.history-chip {
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.history-chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.saved-list {
+  display: grid;
+  gap: 2px;
+}
+
+.saved-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.saved-word {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-word:hover {
+  color: var(--accent-strong);
+}
+
+.saved-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 999px;
+  color: var(--ink-faint);
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.saved-remove .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.saved-item:hover .saved-remove,
+.saved-remove:focus-visible {
+  opacity: 1;
+}
+
+.saved-remove:hover {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.side-empty {
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.side-note {
+  padding: 4px 4px 0;
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.side-note a {
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 2px;
+}
+
+.side-note a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: var(--accent);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 28px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.footer p {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer .brand-mark.small {
+  margin-right: 4px;
+}
+
+.footer-fine {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.footer-link .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.8;
+}
+
+.footer-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+.footer-sep {
+  opacity: 0.6;
+}
+
+/* ---------- Toast / misc ---------- */
+
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 100;
+  max-width: min(90vw, 440px);
+  padding: 11px 18px;
+  border: 1px solid color-mix(in srgb, var(--btn-bg) 20%, transparent);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.noscript {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  z-index: 200;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 38px;
+  }
+
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-top: 34px;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  body.has-result #discovery {
+    display: none;
+  }
+
+  .discover-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
+  }
+
+  .sidebar .side-card,
+  .sidebar .side-note {
+    margin-bottom: 0;
+  }
+
+  .sidebar .side-note {
+    grid-column: 1 / -1;
+    padding: 4px;
+  }
+
+  .wotd {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --topbar-h: 64px;
+  }
+
+  .topbar {
+    padding-inline: 16px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .ghost-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ghost-btn span {
+    display: none;
+  }
+
+  .layout {
+    padding: 26px 16px 60px;
+    gap: 36px;
+  }
+
+  .hero h1 {
+    margin-top: 15px;
+    font-size: clamp(2.65rem, 13.5vw, 3.5rem);
+  }
+
+  .hero-sub {
+    font-size: 15.5px;
+  }
+
+  .search-zone {
+    margin-top: 24px;
+  }
+
+  .searchbar {
+    padding-left: 14px;
+    border-radius: 15px;
+  }
+
+  .word-input {
+    font-size: 16px;
+    height: 44px;
+  }
+
+  .go-btn {
+    height: 44px;
+    padding: 0 14px;
+  }
+
+  .go-kbd {
+    display: none;
+  }
+
+  .spellcheck {
+    margin-top: 7px;
+    font-size: 12px;
+  }
+
+  .mic-btn,
+  .clear-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .result {
+    margin-top: 26px;
+  }
+
+  .entry-head {
+    gap: 12px;
+    padding-bottom: 20px;
+  }
+
+  .headword {
+    font-size: clamp(2.35rem, 12vw, 3rem);
+  }
+
+  .entry-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .round-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pos-block {
+    padding-top: 22px;
+  }
+
+  .pos-name {
+    font-size: 21px;
+  }
+
+  .def-text {
+    font-size: 15.5px;
+  }
+
+  .lang-panel {
+    margin-top: 30px;
+    padding: 18px 15px;
+    border-radius: 16px;
+  }
+
+  .lang-head {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .lang-progress {
+    margin-top: 0;
+    margin-left: 52px;
+  }
+
+  .lang-title {
+    font-size: 22px;
+  }
+
+  .lang-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lang-cell {
+    padding: 11px 13px 12px;
+  }
+
+  .lang-value {
+    font-size: 16px;
+  }
+
+  .lang-note {
+    display: none;
+  }
+
+  .discovery {
+    margin-top: 42px;
+    padding-top: 26px;
+  }
+
+  .section-head h2 {
+    font-size: 25px;
+  }
+
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discover-card {
+    min-height: 124px;
+    padding: 14px;
+  }
+
+  .discover-word {
+    font-size: 19px;
+  }
+
+  .notice {
+    padding: 26px 20px;
+  }
+
+  .notice h2 {
+    font-size: 26px;
+  }
+
+  .sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wotd {
+    grid-row: auto;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 22px 16px 34px;
+  }
+}
+
+@media (max-width: 400px) {
+  .discover-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .discover-card {
+    min-height: 0;
+  }
+
+  .quick-links {
+    gap: 5px;
+  }
+
+  .quick-chip {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .brand-name {
+    font-size: 16.5px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .ghost-btn,
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (hover: none) {
+  .saved-remove {
+    opacity: 1;
+  }
+}
+
+</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8.5 22h7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.3 4.6"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.6 2.6 4.9-5.4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.4 6.3"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/><path d="M5.2 7.5a15 15 0 0 0 13.6 0M5.2 16.5a15 15 0 0 1 13.6 0"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark">H</span>
+      <span class="brand-name">Hari Dictionary<span class="brand-dot">.</span></span>
+      <span class="sr-only"> home</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="ghost-btn auto-voice-btn" id="autoVoiceBtn" type="button" aria-label="Auto voice, currently on" aria-pressed="true" title="Auto-pronounce: on">
+        <svg class="icon icon-voice-on" aria-hidden="true"><use href="#i-speaker"/></svg>
+        <svg class="icon icon-voice-off" aria-hidden="true"><use href="#i-speaker-off"/></svg>
+        <span>Auto voice</span>
+      </button>
+      <button class="ghost-btn" id="randomBtn" type="button" title="Discover a random word">
+        <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+        <span>Surprise me</span>
+      </button>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="main-col" aria-label="Dictionary">
+      <div class="hero" id="hero">
+        <p class="eyebrow"><span class="eyebrow-star">✳</span> An English dictionary, out loud</p>
+        <h1>Look it up.<br><em>Hear it live.</em></h1>
+        <p class="hero-sub">Meanings, phonetics, a voice for every word — and its meaning in <strong>30 languages</strong>.</p>
+        <p class="hero-langs" aria-label="Languages include Gujarati, Hindi, Urdu, Japanese and 26 more">
+          <span class="lang-chip" lang="gu">ગુજરાતી</span>
+          <span class="lang-chip" lang="hi">हिन्दी</span>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <span class="lang-chip" lang="ur" dir="rtl">اردو</span>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <span class="lang-chip" lang="ja">日本語</span>
+          <span class="more-langs">+ 26 more languages</span>
+        </p>
+      </div>
+
+      <div class="search-zone">
+        <div class="search-anchor">
+          <form class="searchbar" id="searchForm" role="search" novalidate>
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input
+              id="wordInput"
+              class="word-input"
+              type="text"
+              name="word"
+              placeholder="Type any English word…"
+              aria-label="Search for an English word"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="suggestions"
+              aria-autocomplete="list"
+            >
+            <button class="icon-btn clear-btn" id="clearBtn" type="button" aria-label="Clear search" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+            <button class="icon-btn mic-btn" id="micBtn" type="button" aria-label="Search by voice" title="Say a word" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+            </button>
+            <button class="go-btn" type="submit">
+              <span>Search</span>
+              <kbd class="go-kbd">↵</kbd>
+            </button>
+          </form>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="Word suggestions" hidden></div>
+          <p class="spellcheck is-empty" id="spellcheck" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <div class="quick-links" aria-label="Suggested words">
+          <span class="quick-label">Wander</span>
+          <button type="button" class="quick-chip" data-word="serendipity">serendipity</button>
+          <button type="button" class="quick-chip" data-word="ephemeral">ephemeral</button>
+          <button type="button" class="quick-chip" data-word="eloquent">eloquent</button>
+          <button type="button" class="quick-chip" data-word="petrichor">petrichor</button>
+        </div>
+      </div>
+
+      <section class="result" id="result" aria-label="Dictionary result"></section>
+      <p class="sr-only" id="resultStatus" role="status" aria-live="polite"></p>
+
+      <div id="discovery" class="discovery">
+        <div class="section-head">
+          <div>
+            <h2>Wander through words</h2>
+            <p>Six lovely places to begin.</p>
+          </div>
+          <button class="text-btn" id="shuffleDiscover" type="button">
+            Shuffle
+            <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+          </button>
+        </div>
+        <div class="discover-grid" id="discoverGrid"></div>
+        <p class="tip"><kbd>/</kbd> jumps to the search bar. <span class="tip-sep">·</span> Press <kbd>Enter</kbd> to hear a word.</p>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Discover">
+      <section class="side-card wotd" id="wotdCard">
+        <h2 class="side-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          Word of the day
+        </h2>
+        <div id="wotdBody"></div>
+      </section>
+
+      <section class="side-card" id="recentCard" hidden>
+        <div class="side-head">
+          <h2 class="side-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            Recently explored
+          </h2>
+          <button class="mini-btn" id="clearRecent" type="button">Clear</button>
+        </div>
+        <div class="chip-row" id="recentList"></div>
+      </section>
+
+      <section class="side-card" id="savedCard" hidden>
+        <div class="side-head">
+          <h2 class="side-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+            Saved words
+          </h2>
+          <span class="side-count" id="savedCount"></span>
+        </div>
+        <ul class="saved-list" id="savedList"></ul>
+      </section>
+
+      <p class="side-note">
+        Definitions from the <a href="https://dictionaryapi.dev" target="_blank" rel="noopener noreferrer">Free Dictionary API</a>.
+        Word translations by <a href="https://translate.google.com" target="_blank" rel="noopener noreferrer">Google Translate</a>.
+        Pronunciations use your browser's voice.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p><span class="brand-mark small">H</span> Hari Dictionary — made for word lovers.</p>
+    <p class="footer-fine">
+      <a class="footer-link" href="https://instagram.com/hari_pandya" target="_blank" rel="noopener noreferrer" aria-label="Hari Pandya on Instagram, @hari_pandya" title="Hari Pandya on Instagram">
+        <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+        <span>@hari_pandya</span>
+      </a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Voice playback works best in English.</span>
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Hari Dictionary needs JavaScript to look up words. Please enable it and reload.</div>
+  </noscript>
+
+  <script>
+/* =========================================================
+   Hari Dictionary — dictionary logic
+   Definitions: dictionaryapi.dev
+   Suggestions: Datamuse
+   Translations: Google Translate (dict-chrome-ex endpoint)
+   ========================================================= */
+
+(() => {
+  "use strict";
+
+  const DICT_API = "https://api.dictionaryapi.dev/api/v2/entries/en/";
+  const SUG_API = "https://api.datamuse.com/sug";
+  const TRANS_API = "https://clients5.google.com/translate_a/t";
+  const DEFAULT_TITLE = "Hari Dictionary — An English dictionary, out loud";
+  const DEFAULT_VISIBLE_LANGS = 10;
+  const MAX_TRANSLATION_CACHE = 120;
+  const TRANSLATION_CONCURRENCY = 4;
+  const SPELLCHECK_DELAY = 520;
+  const LOOKUP_CACHE_TTL = 10 * 60 * 1000;
+  const MAX_LOOKUP_CACHE = 40;
+
+  const STORAGE = {
+    recent: "hari.recent.v1",
+    saved: "hari.saved.v1",
+    theme: "hari.theme.v1",
+    autoVoice: "hari.autovoice.v1",
+    translations: "hari.translations.v1",
+  };
+
+  const LEGACY_STORAGE = {
+    "hari.recent.v1": "lexica.recent.v1",
+    "hari.saved.v1": "lexica.saved.v1",
+    "hari.theme.v1": "lexica.theme.v1",
+    "hari.autovoice.v1": "lexica.autovoice.v1",
+    "hari.translations.v1": "lexica.translations.v1",
+  };
+
+  /* ---------------------------------------------------------
+     Languages
+     --------------------------------------------------------- */
+
+  const LANGS = [
+    { code: "gu", name: "Gujarati", native: "ગુજરાતી" },
+    { code: "hi", name: "Hindi", native: "हिन्दी" },
+    { code: "mr", name: "Marathi", native: "मराठी" },
+    { code: "bn", name: "Bengali", native: "বাংলা" },
+    { code: "pa", name: "Punjabi", native: "ਪੰਜਾਬੀ" },
+    { code: "ta", name: "Tamil", native: "தமிழ்" },
+    { code: "te", name: "Telugu", native: "తెలుగు" },
+    { code: "kn", name: "Kannada", native: "ಕನ್ನಡ" },
+    { code: "ml", name: "Malayalam", native: "മലയാളം" },
+    { code: "ur", name: "Urdu", native: "اردو", rtl: true },
+    { code: "ar", name: "Arabic", native: "العربية", rtl: true },
+    { code: "fr", name: "French", native: "Français" },
+    { code: "es", name: "Spanish", native: "Español" },
+    { code: "de", name: "German", native: "Deutsch" },
+    { code: "pt", name: "Portuguese", native: "Português" },
+    { code: "ru", name: "Russian", native: "Русский" },
+    { code: "ja", name: "Japanese", native: "日本語" },
+    { code: "zh-CN", name: "Chinese", native: "中文" },
+    { code: "ko", name: "Korean", native: "한국어" },
+    { code: "tr", name: "Turkish", native: "Türkçe" },
+    { code: "id", name: "Indonesian", native: "Bahasa Indonesia" },
+    { code: "fa", name: "Persian", native: "فارسی", rtl: true },
+    { code: "sw", name: "Swahili", native: "Kiswahili" },
+    { code: "th", name: "Thai", native: "ไทย" },
+    { code: "vi", name: "Vietnamese", native: "Tiếng Việt" },
+    { code: "it", name: "Italian", native: "Italiano" },
+    { code: "nl", name: "Dutch", native: "Nederlands" },
+    { code: "he", name: "Hebrew", native: "עברית", rtl: true },
+    { code: "el", name: "Greek", native: "Ελληνικά" },
+    { code: "sa", name: "Sanskrit", native: "संस्कृतम्" },
+  ];
+
+  const LANG_BY_CODE = new Map(LANGS.map((lang) => [lang.code, lang]));
+
+  /* Hand-checked Gujarati and Hindi for the curated words. These
+     take priority over machine translation. */
+  const TRANSLATION_OVERRIDES = {
+    serendipity: { gu: "સુખદ સંયોગ", hi: "सुखद संयोग" },
+    ephemeral: { gu: "ક્ષણભંગુર", hi: "क्षणभंगुर" },
+    eloquent: { gu: "વાક્પટુ", hi: "वाक्पटु" },
+    wanderlust: { gu: "ભ્રમણની ધૂન", hi: "भ्रमण की लालसा" },
+    petrichor: { gu: "વરસાદ પછીની માટીની સુગંધ", hi: "वर्षा के बाद मिट्टी की सोंधी गंध" },
+    halcyon: { gu: "શાંત અને સુખદ", hi: "शांत और सुखद" },
+    lucid: { gu: "સ્પષ્ટ", hi: "स्पष्ट" },
+    solace: { gu: "આશ્વાસન", hi: "सांत्वना" },
+    verdant: { gu: "લીલાછમ", hi: "हरा-भरा" },
+    sonorous: { gu: "ગુંજતો", hi: "गूंजता हुआ" },
+    mellifluous: { gu: "મધુર", hi: "मधुर" },
+    quixotic: { gu: "કલ્પનાશીલ આદર્શવાદી", hi: "काल्पनिक आदर्शवादी" },
+    zephyr: { gu: "હળવો પવન", hi: "हल्की बयार" },
+    resplendent: { gu: "ઝળહળતું", hi: "चमकदार" },
+  };
+
+  /* ---------------------------------------------------------
+     Curated words — word of the day & discovery
+     --------------------------------------------------------- */
+
+  const CURATED = [
+    { word: "serendipity", ipa: "/ˌser.ənˈdɪp.ə.ti/", pos: "noun", gloss: "The luck of finding something good without looking for it." },
+    { word: "ephemeral", ipa: "/ɪˈfem.ər.əl/", pos: "adjective", gloss: "Lasting for only a very short time." },
+    { word: "eloquent", ipa: "/ˈel.ə.kwənt/", pos: "adjective", gloss: "Fluent, graceful, and persuasive in speech or writing." },
+    { word: "wanderlust", ipa: "/ˈwɒn.də.lʌst/", pos: "noun", gloss: "A restless urge to travel and see the world." },
+    { word: "petrichor", ipa: "/ˈpet.rɪ.kɔːr/", pos: "noun", gloss: "The earthy scent that follows rain on dry ground." },
+    { word: "halcyon", ipa: "/ˈhæl.si.ən/", pos: "adjective", gloss: "Calm, peaceful, and happily idyllic." },
+    { word: "lucid", ipa: "/ˈluː.sɪd/", pos: "adjective", gloss: "Clear enough to be understood easily." },
+    { word: "solace", ipa: "/ˈsɒl.əs/", pos: "noun", gloss: "Comfort in a time of sadness or trouble." },
+    { word: "verdant", ipa: "/ˈvɜː.dənt/", pos: "adjective", gloss: "Green with lush, healthy vegetation." },
+    { word: "sonorous", ipa: "/ˈsɒn.ər.əs/", pos: "adjective", gloss: "Deep, rich, and resonant in sound." },
+    { word: "mellifluous", ipa: "/məˈlɪf.lu.əs/", pos: "adjective", gloss: "Sweet and musical to the ear." },
+    { word: "quixotic", ipa: "/kwɪkˈsɒt.ɪk/", pos: "adjective", gloss: "Idealistic in a way that is wildly impractical." },
+    { word: "zephyr", ipa: "/ˈzef.ər/", pos: "noun", gloss: "A soft, gentle breeze." },
+    { word: "resplendent", ipa: "/rɪˈsplen.dənt/", pos: "adjective", gloss: "Shining brilliantly; splendid to behold." },
+    { word: "aurora", ipa: "/ɔːˈrɔː.rə/", pos: "noun", gloss: "A ribbon of coloured light in the polar sky." },
+    { word: "soliloquy", ipa: "/səˈlɪl.ə.kwi/", pos: "noun", gloss: "A speech spoken aloud while a character is alone." },
+    { word: "ethereal", ipa: "/iˈθɪə.ri.əl/", pos: "adjective", gloss: "Delicate and light, as if not of this world." },
+    { word: "luminous", ipa: "/ˈluː.mɪ.nəs/", pos: "adjective", gloss: "Giving off or glowing with light." },
+    { word: "intricate", ipa: "/ˈɪn.trɪ.kət/", pos: "adjective", gloss: "Very detailed or complicated in structure." },
+    { word: "reverie", ipa: "/ˈrev.ər.i/", pos: "noun", gloss: "A pleasant state of being lost in thought." },
+    { word: "tranquility", ipa: "/træŋˈkwɪl.ə.ti/", pos: "noun", gloss: "A state of calm quiet and peace." },
+    { word: "elixir", ipa: "/ɪˈlɪk.sər/", pos: "noun", gloss: "A magical liquid said to cure all ills." },
+    { word: "crystalline", ipa: "/ˈkrɪs.təl.aɪn/", pos: "adjective", gloss: "Made of crystal; clear and sparkling." },
+    { word: "euphoria", ipa: "/juːˈfɔː.ri.ə/", pos: "noun", gloss: "A feeling of intense happiness and excitement." },
+    { word: "nuance", ipa: "/ˈnjuː.ɑːns/", pos: "noun", gloss: "A subtle difference in meaning or tone." },
+    { word: "ponder", ipa: "/ˈpɒn.dər/", pos: "verb", gloss: "To think about something carefully." },
+  ];
+
+  /* ---------------------------------------------------------
+     Helpers
+     --------------------------------------------------------- */
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  const HTML_ESCAPES = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+  }
+
+  function readLS(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function writeLS(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* Storage may be unavailable — the app still works. */
+    }
+  }
+
+  /* Carry saved words, history and preferences over from the old name. */
+  function migrateStorage() {
+    try {
+      Object.entries(LEGACY_STORAGE).forEach(([key, legacy]) => {
+        if (localStorage.getItem(key) !== null) return;
+        const value = localStorage.getItem(legacy);
+        if (value !== null) localStorage.setItem(key, value);
+      });
+    } catch {
+      /* Storage may be unavailable — the app still works. */
+    }
+  }
+
+  function normalizeWord(raw) {
+    return String(raw ?? "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[’‘`]/g, "'")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+  }
+
+  function uniqueStrings(values) {
+    const seen = new Set();
+    const out = [];
+    for (const value of values || []) {
+      if (typeof value !== "string") continue;
+      const trimmed = value.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(trimmed);
+    }
+    return out;
+  }
+
+  function shuffle(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function plural(count, singular, pluralForm = `${singular}s`) {
+    return count === 1 ? singular : pluralForm;
+  }
+
+  function chevronIcon() {
+    return '<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>';
+  }
+
+  function isSaved(word) {
+    return state.saved.includes(word);
+  }
+
+  /* ---------------------------------------------------------
+     State & DOM
+     --------------------------------------------------------- */
+
+  const state = {
+    word: "",
+    data: null,
+    recent: [],
+    saved: [],
+    theme: "light",
+    autoVoice: true,
+    translations: {},
+    panel: null,
+    searchId: 0,
+    dictionaryAbort: null,
+    suggestions: [],
+    suggestIndex: -1,
+    suggestQuery: "",
+    suggestTimer: 0,
+    suggestRequest: 0,
+    toastTimer: 0,
+    cacheTimer: 0,
+    recognition: null,
+    listening: false,
+    themeStored: false,
+    spellTimer: 0,
+    spellRequest: 0,
+    spellAbort: null,
+    spellWord: "",
+    lookupCache: new Map(),
+  };
+
+  const els = {
+    form: $("#searchForm"),
+    input: $("#wordInput"),
+    clearBtn: $("#clearBtn"),
+    micBtn: $("#micBtn"),
+    suggestions: $("#suggestions"),
+    searchAnchor: $(".search-anchor"),
+    spellcheck: $("#spellcheck"),
+    autoVoiceBtn: $("#autoVoiceBtn"),
+    randomBtn: $("#randomBtn"),
+    themeBtn: $("#themeBtn"),
+    clearRecent: $("#clearRecent"),
+    shuffleDiscover: $("#shuffleDiscover"),
+    result: $("#result"),
+    resultStatus: $("#resultStatus"),
+    discovery: $("#discovery"),
+    discoverGrid: $("#discoverGrid"),
+    wotdBody: $("#wotdBody"),
+    recentCard: $("#recentCard"),
+    recentList: $("#recentList"),
+    savedCard: $("#savedCard"),
+    savedList: $("#savedList"),
+    savedCount: $("#savedCount"),
+    toast: $("#toast"),
+    metaTheme: document.querySelector('meta[name="theme-color"]'),
+  };
+
+  /* Translation queue */
+  const translationQueue = [];
+  let translationActive = 0;
+
+  /* ---------------------------------------------------------
+     Theme
+     --------------------------------------------------------- */
+
+  function storedTheme() {
+    try {
+      const raw = localStorage.getItem(STORAGE.theme);
+      if (!raw) return null;
+      let value = raw;
+      try {
+        value = JSON.parse(raw);
+      } catch {
+        /* Older versions stored a bare string. */
+      }
+      return value === "dark" || value === "light" ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyTheme(theme, persist = false) {
+    state.theme = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = state.theme;
+    if (persist) {
+      writeLS(STORAGE.theme, state.theme);
+      state.themeStored = true;
+    }
+    if (els.metaTheme) {
+      els.metaTheme.setAttribute("content", state.theme === "dark" ? "#14110c" : "#f4efe5");
+    }
+    if (els.themeBtn) {
+      const next = state.theme === "dark" ? "light" : "dark";
+      els.themeBtn.setAttribute("aria-label", `Switch to ${next} theme`);
+      els.themeBtn.setAttribute("title", `Switch to ${next} theme`);
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(state.theme === "dark" ? "light" : "dark", true);
+  }
+
+  /* ---------------------------------------------------------
+     Voice
+     --------------------------------------------------------- */
+
+  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+
+  function pickEnglishVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices();
+    if (!voices.length) return null;
+    const preferredNames = /Samantha|Google US English|Google UK English|Microsoft (Aria|Jenny|Guy|Sonia|Libby)|Daniel|Karen|Alex/i;
+    return (
+      voices.find((voice) => /^en[-_]/i.test(voice.lang) && preferredNames.test(voice.name)) ||
+      voices.find((voice) => /^en[-_]US/i.test(voice.lang)) ||
+      voices.find((voice) => /^en[-_]GB/i.test(voice.lang)) ||
+      voices.find((voice) => /^en/i.test(voice.lang)) ||
+      null
+    );
+  }
+
+  function speak(text) {
+    if (!text) return;
+    if (!synth) {
+      toast("This browser can't speak words aloud.");
+      return;
+    }
+    try {
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.92;
+      utterance.pitch = 1;
+      utterance.volume = 1;
+      const voice = pickEnglishVoice();
+      if (voice) utterance.voice = voice;
+      synth.speak(utterance);
+    } catch {
+      toast("Pronunciation couldn't start. Try again.");
+    }
+  }
+
+  function renderAutoVoice() {
+    if (!els.autoVoiceBtn) return;
+    els.autoVoiceBtn.setAttribute("aria-pressed", String(state.autoVoice));
+    els.autoVoiceBtn.setAttribute("aria-label", `Auto voice, currently ${state.autoVoice ? "on" : "off"}`);
+    els.autoVoiceBtn.setAttribute("title", `Auto-pronounce: ${state.autoVoice ? "on" : "off"}`);
+  }
+
+  function toggleAutoVoice() {
+    state.autoVoice = !state.autoVoice;
+    writeLS(STORAGE.autoVoice, state.autoVoice);
+    renderAutoVoice();
+    toast(state.autoVoice ? "Auto voice on — every word will speak." : "Auto voice off.");
+  }
+
+  function setupVoiceSearch() {
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition || !els.micBtn) return;
+
+    const recognition = new Recognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+    state.recognition = recognition;
+
+    recognition.addEventListener("start", () => {
+      state.listening = true;
+      els.micBtn.classList.add("listening");
+      els.micBtn.setAttribute("aria-label", "Listening — say a word");
+    });
+
+    recognition.addEventListener("result", (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || "";
+      const word = normalizeWord(transcript.replace(/[.!?]+$/g, ""));
+      if (!word) {
+        toast("I didn't catch a word. Try again.");
+        return;
+      }
+      els.input.value = word;
+      updateClearButton();
+      search(word);
+    });
+
+    recognition.addEventListener("error", (event) => {
+      const error = event.error;
+      if (error === "not-allowed" || error === "service-not-allowed") {
+        toast("Microphone permission is needed for voice search.");
+      } else if (error === "no-speech") {
+        toast("I didn't hear anything. Try again.");
+      } else if (error === "network") {
+        toast("Voice search needs a connection. Try again.");
+      } else if (error !== "aborted") {
+        toast("Voice search couldn't start. Try again.");
+      }
+    });
+
+    recognition.addEventListener("end", () => {
+      state.listening = false;
+      els.micBtn.classList.remove("listening");
+      els.micBtn.setAttribute("aria-label", "Search by voice");
+    });
+
+    els.micBtn.hidden = false;
+    els.micBtn.addEventListener("click", () => {
+      if (state.listening) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition.start();
+      } catch {
+        toast("Voice search is already starting. Try again.");
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     Toast
+     --------------------------------------------------------- */
+
+  function toast(message) {
+    if (!els.toast) return;
+    clearTimeout(state.toastTimer);
+    els.toast.textContent = message;
+    els.toast.classList.add("is-visible");
+    state.toastTimer = window.setTimeout(() => {
+      els.toast.classList.remove("is-visible");
+    }, 2800);
+  }
+
+  /* ---------------------------------------------------------
+     Recent & saved words
+     --------------------------------------------------------- */
+
+  function renderRecent() {
+    if (!els.recentCard || !els.recentList) return;
+    els.recentCard.hidden = state.recent.length === 0;
+    els.recentList.innerHTML = state.recent
+      .map(
+        (word) =>
+          `<button class="history-chip" type="button" data-word="${esc(word)}" title="Look up ${esc(word)}">${esc(word)}</button>`,
+      )
+      .join("");
+  }
+
+  function pushRecent(word) {
+    if (!word) return;
+    state.recent = [word, ...state.recent.filter((item) => item !== word)].slice(0, 12);
+    writeLS(STORAGE.recent, state.recent);
+    renderRecent();
+  }
+
+  function renderSaved() {
+    if (!els.savedCard || !els.savedList) return;
+    els.savedCard.hidden = state.saved.length === 0;
+    if (els.savedCount) els.savedCount.textContent = String(state.saved.length);
+    els.savedList.innerHTML = state.saved
+      .map(
+        (word) => `
+        <li class="saved-item">
+          <button class="saved-word" type="button" data-word="${esc(word)}">${esc(word)}</button>
+          <button class="saved-remove" type="button" data-remove-saved="${esc(word)}" aria-label="Remove ${esc(word)} from saved words" title="Remove">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </li>`,
+      )
+      .join("");
+  }
+
+  function refreshSaveButtons() {
+    const saved = isSaved(state.word);
+    $$('.round-btn[data-action="save"]').forEach((button) => {
+      button.classList.toggle("is-saved", saved);
+      button.setAttribute("aria-pressed", String(saved));
+      button.setAttribute("aria-label", saved ? "Remove from saved words" : "Save word");
+      button.setAttribute("title", saved ? "Remove from saved words" : "Save word");
+    });
+  }
+
+  function toggleSaved(word) {
+    if (!word) return;
+    const saved = isSaved(word);
+    state.saved = saved ? state.saved.filter((item) => item !== word) : [word, ...state.saved].slice(0, 60);
+    writeLS(STORAGE.saved, state.saved);
+    renderSaved();
+    refreshSaveButtons();
+    toast(saved ? `Removed “${word}” from saved words.` : `Saved “${word}”.`);
+  }
+
+  /* ---------------------------------------------------------
+     Word of the day & discovery
+     --------------------------------------------------------- */
+
+  function wotdEntry() {
+    const now = new Date();
+    const localMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const day = Math.floor(localMidnight / 86400000);
+    return {
+      entry: CURATED[((day % CURATED.length) + CURATED.length) % CURATED.length],
+      issue: Math.max(1, Math.floor((localMidnight - Date.UTC(2024, 0, 1)) / 86400000) + 1),
+    };
+  }
+
+  function renderWotd() {
+    if (!els.wotdBody) return;
+    const { entry, issue } = wotdEntry();
+    els.wotdBody.innerHTML = `
+      <p class="wotd-label">${esc(entry.pos)} · No. ${issue}</p>
+      <button class="wotd-word" type="button" data-word="${esc(entry.word)}">${esc(entry.word)}</button>
+      <p class="wotd-ipa">${esc(entry.ipa)}</p>
+      <p class="wotd-gloss">${esc(entry.gloss)}</p>
+      <div class="wotd-foot">
+        <button class="wotd-link" type="button" data-word="${esc(entry.word)}">Explore the entry →</button>
+        <button class="wotd-speak" type="button" data-speak="${esc(entry.word)}" aria-label="Hear ${esc(entry.word)}" title="Hear it">
+          <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+        </button>
+      </div>`;
+  }
+
+  function renderDiscovery(words) {
+    if (!els.discoverGrid) return;
+    els.discoverGrid.innerHTML = words
+      .map(
+        (entry) => `
+        <button class="discover-card" type="button" data-word="${esc(entry.word)}">
+          <span class="discover-pos">${esc(entry.pos)}</span>
+          <svg class="icon discover-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <span class="discover-word">${esc(entry.word)}</span>
+          <span class="discover-gloss">${esc(entry.gloss)}</span>
+        </button>`,
+      )
+      .join("");
+  }
+
+  function pickDiscovery(count = 6) {
+    const { entry } = wotdEntry();
+    return shuffle(CURATED.filter((item) => item.word !== entry.word)).slice(0, count);
+  }
+
+  function shuffleDiscovery() {
+    renderDiscovery(pickDiscovery(6));
+  }
+
+  function randomWord() {
+    const pool = CURATED.filter((item) => item.word !== state.word);
+    const choice = pool[Math.floor(Math.random() * pool.length)];
+    if (choice) search(choice.word);
+  }
+
+  /* ---------------------------------------------------------
+     Search input & suggestions
+     --------------------------------------------------------- */
+
+  function updateClearButton() {
+    if (!els.clearBtn) return;
+    els.clearBtn.hidden = els.input.value.trim().length === 0;
+  }
+
+  function closeSuggestions() {
+    if (!els.suggestions) return;
+    state.suggestRequest += 1;
+    els.suggestions.hidden = true;
+    els.searchAnchor?.classList.remove("has-suggestions");
+    els.input.setAttribute("aria-expanded", "false");
+    els.input.removeAttribute("aria-activedescendant");
+    state.suggestIndex = -1;
+  }
+
+  function setActiveSuggestion(index) {
+    const buttons = $$(".suggestion", els.suggestions);
+    if (!buttons.length) return;
+    const clamped = Math.max(0, Math.min(index, buttons.length - 1));
+    state.suggestIndex = clamped;
+    buttons.forEach((button, i) => {
+      const active = i === clamped;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+      if (active) {
+        els.input.setAttribute("aria-activedescendant", button.id);
+        button.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
+  function renderSuggestions(words) {
+    if (!els.suggestions) return;
+    state.suggestions = words;
+    state.suggestIndex = -1;
+    if (!words.length) {
+      closeSuggestions();
+      return;
+    }
+    els.suggestions.innerHTML =
+      '<div class="suggestions-head">Did you mean</div>' +
+      words
+        .map(
+          (word, index) => `
+          <button class="suggestion" type="button" role="option" id="suggestion-${index}" data-suggest-index="${index}" aria-selected="false">
+            <span class="suggestion-word">${esc(word)}</span>
+            <span class="suggestion-meta" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </button>`,
+        )
+        .join("");
+    els.suggestions.hidden = false;
+    els.searchAnchor?.classList.add("has-suggestions");
+    els.input.setAttribute("aria-expanded", "true");
+  }
+
+  async function fetchSpellingSuggestions(query) {
+    const url = `${SUG_API}?s=${encodeURIComponent(query)}&max=8`;
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`Suggestions unavailable (${response.status})`);
+    const data = await response.json();
+    if (!Array.isArray(data)) return [];
+    return uniqueStrings(data.map((item) => item && item.word)).slice(0, 8);
+  }
+
+  function scheduleSuggestions() {
+    const query = els.input.value.trim();
+    state.suggestQuery = query;
+    updateClearButton();
+    clearTimeout(state.suggestTimer);
+    if (query.length < 2) {
+      closeSuggestions();
+      return;
+    }
+    state.suggestTimer = window.setTimeout(async () => {
+      const request = ++state.suggestRequest;
+      try {
+        const words = await fetchSpellingSuggestions(query);
+        if (request !== state.suggestRequest) return;
+        if (els.input.value.trim() !== query) return;
+        renderSuggestions(words.filter((word) => word.toLowerCase() !== query.toLowerCase()).slice(0, 7));
+      } catch {
+        if (request === state.suggestRequest) closeSuggestions();
+      }
+    }, 260);
+  }
+
+  function chooseSuggestion(index) {
+    const word = state.suggestions[index];
+    if (!word) return;
+    els.input.value = word;
+    updateClearButton();
+    closeSuggestions();
+    search(word);
+  }
+
+  /* ---------------------------------------------------------
+     Live spelling check
+     --------------------------------------------------------- */
+
+  function hideSpellcheck() {
+    if (!els.spellcheck) return;
+    els.spellcheck.className = "spellcheck is-empty";
+    els.spellcheck.replaceChildren();
+    state.spellWord = "";
+  }
+
+  function renderSpellcheck(kind, word, suggestions = []) {
+    if (!els.spellcheck) return;
+    els.spellcheck.className = `spellcheck is-${kind}`;
+    els.spellcheck.title =
+      kind === "correct"
+        ? "This word has an entry in the Free Dictionary."
+        : "No dictionary entry matched this spelling.";
+
+    if (kind === "correct") {
+      els.spellcheck.innerHTML = `
+        <svg class="icon spellcheck-icon" aria-hidden="true"><use href="#i-check"/></svg>
+        <span class="spellcheck-label">Correct spelling</span>`;
+      return;
+    }
+
+    const chips = Array.isArray(suggestions)
+      ? uniqueStrings(suggestions)
+          .filter((item) => item.toLowerCase() !== word.toLowerCase())
+          .slice(0, 4)
+      : [];
+
+    let more = "";
+    if (suggestions !== null) {
+      more = chips.length
+        ? `<span class="spellcheck-hint">— did you mean</span> ${chips
+            .map(
+              (item) =>
+                `<button class="spellcheck-suggestion" type="button" data-word="${esc(item)}">${esc(item)}</button>`,
+            )
+            .join(" ")}`
+        : '<span class="spellcheck-hint">— check the letters, or try a simpler form.</span>';
+    }
+
+    els.spellcheck.innerHTML = `
+      <svg class="icon spellcheck-icon" aria-hidden="true"><use href="#i-alert"/></svg>
+      <span class="spellcheck-label">Incorrect spelling</span>
+      ${more ? `<span class="spellcheck-more">${more}</span>` : ""}`;
+  }
+
+  function getLookupCache(word) {
+    const hit = state.lookupCache.get(word);
+    if (!hit) return null;
+    if (Date.now() - hit.at > LOOKUP_CACHE_TTL) {
+      state.lookupCache.delete(word);
+      return null;
+    }
+    return hit;
+  }
+
+  function setLookupCache(word, entry) {
+    if (!word) return;
+    state.lookupCache.delete(word);
+    state.lookupCache.set(word, { ...entry, at: Date.now() });
+    while (state.lookupCache.size > MAX_LOOKUP_CACHE) {
+      const oldest = state.lookupCache.keys().next().value;
+      state.lookupCache.delete(oldest);
+    }
+  }
+
+  function scheduleSpellcheck() {
+    if (!els.spellcheck) return;
+    const word = normalizeWord(els.input.value);
+
+    clearTimeout(state.spellTimer);
+    state.spellRequest += 1;
+    const request = state.spellRequest;
+    if (state.spellAbort) {
+      state.spellAbort.abort();
+      state.spellAbort = null;
+    }
+
+    if (!word || word.length > 64 || /\d/.test(word) || !/\p{L}/u.test(word)) {
+      hideSpellcheck();
+      return;
+    }
+
+    if (word === state.spellWord && !els.spellcheck.classList.contains("is-empty")) {
+      return;
+    }
+
+    hideSpellcheck();
+    state.spellWord = word;
+    state.spellTimer = window.setTimeout(() => runSpellcheck(word, request), SPELLCHECK_DELAY);
+  }
+
+  async function runSpellcheck(word, request) {
+    if (request !== state.spellRequest) return;
+    if (normalizeWord(els.input.value) !== word) return;
+
+    const cached = getLookupCache(word);
+    if (cached) {
+      if (cached.status === "ok") {
+        renderSpellcheck("correct", word);
+        if (state.suggestIndex < 0) closeSuggestions();
+      } else {
+        renderSpellcheck("incorrect", word, cached.suggestions || []);
+      }
+      return;
+    }
+
+    const controller = new AbortController();
+    state.spellAbort = controller;
+
+    try {
+      const response = await fetch(`${DICT_API}${encodeURIComponent(word)}`, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+
+      if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
+
+      if (response.status === 404) {
+        const suggestions = await fetchSpellingSuggestions(word).catch(() => []);
+        if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
+        setLookupCache(word, { status: "missing", suggestions });
+        renderSpellcheck("incorrect", word, suggestions);
+        return;
+      }
+
+      if (!response.ok) throw new Error(`Dictionary responded with ${response.status}`);
+
+      const data = await response.json();
+      if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
+      if (!Array.isArray(data) || !data.length) throw new Error("No dictionary entry was returned");
+
+      setLookupCache(word, { status: "ok", data });
+      renderSpellcheck("correct", word);
+      if (state.suggestIndex < 0) closeSuggestions();
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+      if (request === state.spellRequest && normalizeWord(els.input.value) === word) {
+        hideSpellcheck();
+      }
+    } finally {
+      if (state.spellAbort === controller) state.spellAbort = null;
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Search
+     --------------------------------------------------------- */
+
+  function updateDocumentTitle(word) {
+    document.title = word ? `${word} — Hari Dictionary` : DEFAULT_TITLE;
+  }
+
+  function updateUrl(word, push) {
+    try {
+      const url = new URL(window.location.href);
+      if (word) url.searchParams.set("w", word);
+      else url.searchParams.delete("w");
+      if (push) {
+        const current = new URL(window.location.href);
+        if (current.search !== url.search) {
+          window.history.pushState({ word }, "", url);
+        }
+      }
+    } catch {
+      /* file:// or unusual environments — search still works. */
+    }
+  }
+
+  function cancelTranslations() {
+    if (state.panel) {
+      state.panel.cancelled = true;
+      state.panel.aborters.forEach((controller) => controller.abort());
+      state.panel.aborters.clear();
+    }
+    state.panel = null;
+    translationQueue.length = 0;
+  }
+
+  function maybeScrollToResult() {
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.result.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }
+
+  async function search(raw, options = {}) {
+    const { push = true, autoSpeak = true, scroll = true } = options;
+    const word = normalizeWord(raw);
+
+    if (!word) {
+      els.form.classList.remove("shake");
+      void els.form.offsetWidth;
+      els.form.classList.add("shake");
+      toast("Type a word to look up.");
+      els.input.focus();
+      return;
+    }
+
+    if (word.length > 64) {
+      toast("That word is a little too long for the dictionary.");
+      return;
+    }
+
+    state.searchId += 1;
+    const requestId = state.searchId;
+    state.word = word;
+    state.data = null;
+
+    if (state.dictionaryAbort) state.dictionaryAbort.abort();
+    const controller = new AbortController();
+    state.dictionaryAbort = controller;
+
+    cancelTranslations();
+    closeSuggestions();
+    clearTimeout(state.suggestTimer);
+    clearTimeout(state.spellTimer);
+    state.spellRequest += 1;
+    if (state.spellAbort) {
+      state.spellAbort.abort();
+      state.spellAbort = null;
+    }
+
+    els.input.value = word;
+    updateClearButton();
+    document.body.classList.add("has-result");
+    updateDocumentTitle(word);
+    if (push) updateUrl(word, true);
+    if (state.spellWord !== word) hideSpellcheck();
+
+    const cached = getLookupCache(word);
+    if (cached) {
+      if (cached.status === "missing") {
+        state.spellWord = word;
+        renderSpellcheck("incorrect", word, null);
+        await renderNotFound(word, requestId, cached.suggestions || []);
+      } else if (Array.isArray(cached.data) && cached.data.length) {
+        if (requestId !== state.searchId) return;
+        state.data = cached.data;
+        const rendered = renderEntry(word, cached.data);
+        if (!rendered) return;
+        state.spellWord = word;
+        renderSpellcheck("correct", word);
+        pushRecent(word);
+        els.result.setAttribute("aria-busy", "false");
+        announce(`Showing the dictionary entry for ${word}.`);
+        if (autoSpeak && state.autoVoice) speak(word);
+      }
+      if (scroll) maybeScrollToResult();
+      return;
+    }
+
+    renderLoading(word);
+    if (scroll) maybeScrollToResult();
+
+    try {
+      const response = await fetch(`${DICT_API}${encodeURIComponent(word)}`, {
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+
+      if (requestId !== state.searchId) return;
+
+      if (response.status === 404) {
+        let suggestions = null;
+        const hit = getLookupCache(word);
+        if (hit && hit.status === "missing" && Array.isArray(hit.suggestions)) {
+          suggestions = hit.suggestions;
+        } else {
+          suggestions = await fetchSpellingSuggestions(word).catch(() => []);
+          if (requestId !== state.searchId) return;
+          setLookupCache(word, { status: "missing", suggestions });
+        }
+        state.spellWord = word;
+        renderSpellcheck("incorrect", word, null);
+        await renderNotFound(word, requestId, suggestions);
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(`Dictionary responded with ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (requestId !== state.searchId) return;
+
+      if (!Array.isArray(data) || !data.length) {
+        throw new Error("No dictionary entry was returned");
+      }
+
+      setLookupCache(word, { status: "ok", data });
+      state.data = data;
+      const rendered = renderEntry(word, data);
+      if (!rendered) return;
+
+      state.spellWord = word;
+      renderSpellcheck("correct", word);
+      pushRecent(word);
+      els.result.setAttribute("aria-busy", "false");
+      announce(`Showing the dictionary entry for ${word}.`);
+
+      if (autoSpeak && state.autoVoice) speak(word);
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+      if (requestId !== state.searchId) return;
+      hideSpellcheck();
+      renderError(word, error);
+    }
+  }
+
+  function announce(message) {
+    if (!els.resultStatus) return;
+    els.resultStatus.textContent = "";
+    els.resultStatus.textContent = message;
+  }
+
+  function renderLoading(word) {
+    els.result.setAttribute("aria-busy", "true");
+    announce(`Looking up ${word}.`);
+    els.result.innerHTML = `
+      <div class="entry-loading">
+        <div class="sk sk-kicker"></div>
+        <div class="sk sk-title"></div>
+        <div class="sk sk-meta"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line w-90"></div>
+        <div class="sk sk-line w-70"></div>
+        <p class="loading-label">Turning the pages for “${esc(word)}”…</p>
+      </div>`;
+  }
+
+  async function renderNotFound(word, requestId, suggestions = null) {
+    els.result.innerHTML = `
+      <div class="notice">
+        <span class="notice-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-alert"/></svg>
+        </span>
+        <h2>No entry for “${esc(word)}”</h2>
+        <p>It may be a proper noun, a very new word, or a small spelling slip. Try a different spelling — or wander to one of these instead.</p>
+        <div class="notice-suggestions" id="notFoundSuggestions">
+          <span class="label">Try</span>
+          <span class="side-empty">Looking for close matches…</span>
+        </div>
+        <div class="notice-actions">
+          <button class="solid-btn" type="button" data-action="retry-search">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            Try again
+          </button>
+          <button class="outline-btn" type="button" data-action="random-word">Surprise me</button>
+        </div>
+      </div>`;
+    els.result.setAttribute("aria-busy", "false");
+    announce(`No dictionary entry was found for ${word}.`);
+
+    let words;
+    if (Array.isArray(suggestions)) {
+      words = suggestions;
+    } else {
+      try {
+        words = await fetchSpellingSuggestions(word);
+      } catch {
+        words = [];
+      }
+      if (requestId !== state.searchId) return;
+      if (Array.isArray(words)) setLookupCache(word, { status: "missing", suggestions: words });
+    }
+    if (requestId !== state.searchId) return;
+
+    const box = $("#notFoundSuggestions");
+    if (!box) return;
+
+    const usable = words.filter((item) => item.toLowerCase() !== word.toLowerCase()).slice(0, 6);
+    const fallback = shuffle(CURATED.map((item) => item.word)).filter((item) => item !== word).slice(0, 4);
+    const chips = usable.length ? usable : fallback;
+
+    if (!chips.length) {
+      box.innerHTML = '<span class="label">Tip</span><span class="side-empty">Check the spelling, or try a simpler form of the word.</span>';
+      return;
+    }
+
+    box.innerHTML =
+      '<span class="label">Try</span>' +
+      chips
+        .map(
+          (item) =>
+            `<button class="suggestion-chip" type="button" data-word="${esc(item)}">${esc(item)}</button>`,
+        )
+        .join("");
+  }
+
+  function renderError(word, error) {
+    els.result.innerHTML = `
+      <div class="notice">
+        <span class="notice-icon" aria-hidden="true">
+          <svg class="icon"><use href="#i-alert"/></svg>
+        </span>
+        <h2>The dictionary is out of reach.</h2>
+        <p>We couldn't load “${esc(word)}” just now. Check your connection and give it another try${error && error.message ? ` — <span class="sr-only">${esc(error.message)}</span>` : ""}.</p>
+        <div class="notice-actions">
+          <button class="solid-btn" type="button" data-action="retry-search">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            Try again
+          </button>
+          <button class="outline-btn" type="button" data-action="random-word">Surprise me</button>
+        </div>
+      </div>`;
+    els.result.setAttribute("aria-busy", "false");
+    announce(`The dictionary entry for ${word} could not be loaded.`);
+  }
+
+  /* ---------------------------------------------------------
+     Dictionary entry rendering
+     --------------------------------------------------------- */
+
+  function pickPhonetic(entries) {
+    for (const entry of entries) {
+      if (typeof entry.phonetic === "string" && entry.phonetic.trim()) {
+        return entry.phonetic.trim();
+      }
+      for (const phonetic of entry.phonetics || []) {
+        if (typeof phonetic.text === "string" && phonetic.text.trim()) {
+          return phonetic.text.trim();
+        }
+      }
+    }
+    return "";
+  }
+
+  function formatIpa(text) {
+    const value = String(text || "").trim();
+    if (!value) return "";
+    if (value.startsWith("/") || value.startsWith("[")) return value;
+    return `/${value}/`;
+  }
+
+  function collectMeanings(entries) {
+    const groups = new Map();
+
+    for (const entry of entries) {
+      for (const meaning of entry.meanings || []) {
+        const pos = String(meaning.partOfSpeech || "unknown").toLowerCase();
+        if (!groups.has(pos)) {
+          groups.set(pos, {
+            partOfSpeech: pos,
+            definitions: [],
+            keys: new Set(),
+            synonyms: [],
+            antonyms: [],
+          });
+        }
+        const group = groups.get(pos);
+
+        for (const definition of meaning.definitions || []) {
+          const text = String(definition.definition || "").trim();
+          if (!text) continue;
+          const key = text.toLowerCase();
+          if (group.keys.has(key)) continue;
+          group.keys.add(key);
+          group.definitions.push({
+            definition: text,
+            example: String(definition.example || "").trim(),
+          });
+          group.synonyms.push(...(definition.synonyms || []));
+          group.antonyms.push(...(definition.antonyms || []));
+        }
+
+        group.synonyms.push(...(meaning.synonyms || []));
+        group.antonyms.push(...(meaning.antonyms || []));
+      }
+    }
+
+    return Array.from(groups.values()).map((group) => ({
+      ...group,
+      synonyms: uniqueStrings(group.synonyms).slice(0, 12),
+      antonyms: uniqueStrings(group.antonyms).slice(0, 8),
+    }));
+  }
+
+  function chipsMarkup(words) {
+    return words
+      .map(
+        (word) =>
+          `<button class="chip" type="button" data-word="${esc(word)}">${esc(word)}</button>`,
+      )
+      .join("");
+  }
+
+  function renderDefinitions(group) {
+    const visible = group.definitions.slice(0, 5);
+    const extra = group.definitions.slice(5);
+    const total = group.definitions.length;
+
+    const items = [...visible, ...extra];
+    const html = items
+      .map((definition, index) => {
+        const isExtra = index >= 5;
+        return `
+          <li class="def-item" ${isExtra ? "data-extra-def hidden" : ""}>
+            <span class="def-num">${index + 1}</span>
+            <div class="def-body">
+              <p class="def-text">${esc(definition.definition)}</p>
+              ${definition.example ? `<p class="example">“${esc(definition.example)}”</p>` : ""}
+            </div>
+          </li>`;
+      })
+      .join("");
+
+    const more =
+      extra.length > 0
+        ? `<button class="more-defs" type="button" data-more-defs data-more-count="${extra.length}" aria-expanded="false">
+             Show ${extra.length} more ${plural(extra.length, "definition")} ${chevronIcon()}
+           </button>`
+        : "";
+
+    return `<ol class="def-list">${html}</ol>${more}`;
+  }
+
+  function renderMeaning(group) {
+    const tagRows = [];
+    if (group.synonyms.length) {
+      tagRows.push(`
+        <div class="tag-row">
+          <span class="tag-row-label">Synonyms</span>
+          ${chipsMarkup(group.synonyms)}
+        </div>`);
+    }
+    if (group.antonyms.length) {
+      tagRows.push(`
+        <div class="tag-row">
+          <span class="tag-row-label">Antonyms</span>
+          ${chipsMarkup(group.antonyms)}
+        </div>`);
+    }
+
+    return `
+      <section class="pos-block">
+        <h3 class="pos-title">
+          <span class="pos-name">${esc(group.partOfSpeech)}</span>
+          <span class="pos-count">${group.definitions.length} ${plural(group.definitions.length, "sense")}</span>
+        </h3>
+        ${renderDefinitions(group)}
+        ${tagRows.join("")}
+      </section>`;
+  }
+
+  function renderOrigin(entries) {
+    const origin = entries.map((entry) => entry.origin).find((value) => typeof value === "string" && value.trim());
+    if (!origin) return "";
+    return `
+      <aside class="origin">
+        <span class="origin-label">Origin</span>
+        <p>${esc(origin.trim())}</p>
+      </aside>`;
+  }
+
+  function renderEntry(word, entries) {
+    const meanings = collectMeanings(entries);
+    if (!meanings.length) {
+      renderError(word, new Error("No definitions were listed for this word"));
+      return false;
+    }
+
+    const phonetic = formatIpa(pickPhonetic(entries));
+    const saved = isSaved(word);
+    const partCount = meanings.length;
+    const origin = renderOrigin(entries);
+
+    els.result.innerHTML = `
+      <article class="entry" data-entry-word="${esc(word)}">
+        <header class="entry-head">
+          <div class="entry-title">
+            <p class="entry-kicker">English <span>·</span> ${partCount} ${plural(partCount, "part")} of speech</p>
+            <h2 class="headword">${esc(word)}</h2>
+            <div class="pron-row">
+              ${phonetic ? `<span class="ipa" title="International Phonetic Alphabet">${esc(phonetic)}</span>` : ""}
+              <button class="listen-pill" type="button" data-action="speak" title="Hear this word">
+                <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+                Listen
+              </button>
+            </div>
+          </div>
+          <div class="entry-actions">
+            <button class="round-btn${saved ? " is-saved" : ""}" type="button" data-action="save" aria-pressed="${saved}" aria-label="${saved ? "Remove from saved words" : "Save word"}" title="${saved ? "Remove from saved words" : "Save word"}">
+              <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+            </button>
+            <button class="round-btn" type="button" data-action="share" aria-label="Copy link to this word" title="Copy link">
+              <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="meanings">
+          ${meanings.map(renderMeaning).join("")}
+          ${origin}
+        </div>
+
+        ${renderLangPanel(word)}
+      </article>`;
+
+    els.result.setAttribute("aria-busy", "false");
+    initializeTranslations(word, $(".lang-panel", els.result));
+    return true;
+  }
+
+  /* ---------------------------------------------------------
+     Multilingual panel
+     --------------------------------------------------------- */
+
+  function getOverride(word, code) {
+    const overrides = TRANSLATION_OVERRIDES[word];
+    return overrides && typeof overrides[code] === "string" ? overrides[code] : "";
+  }
+
+  function getCachedTranslation(word, code) {
+    const bucket = state.translations[word];
+    return bucket && typeof bucket[code] === "string" ? bucket[code] : "";
+  }
+
+  function getKnownTranslation(word, code) {
+    return getOverride(word, code) || getCachedTranslation(word, code);
+  }
+
+  function langCellMarkup(lang, index, known, curated) {
+    const featured = index < DEFAULT_VISIBLE_LANGS;
+    const extra = !featured;
+    const dir = lang.rtl ? ' dir="rtl"' : "";
+    const value = known
+      ? `<p class="lang-value is-ready" data-lang-value${dir}>${esc(known)}</p>`
+      : `<p class="lang-value is-loading" data-lang-value>
+           <span class="skeleton" aria-hidden="true"></span>
+           <span class="skeleton short" aria-hidden="true"></span>
+           <span class="sr-only">Loading ${esc(lang.name)} translation</span>
+         </p>`;
+
+    return `
+      <div class="lang-cell${index < 2 ? " is-featured" : ""}${curated ? " is-curated" : ""}" data-lang-cell="${lang.code}" lang="${lang.code}"${extra ? " hidden data-extra-lang" : ""}>
+        <div class="lang-cell-head">
+          <span class="lang-name">${esc(lang.name)} <span class="lang-native" lang="${lang.code}"${lang.rtl ? ' dir="rtl"' : ""}>${esc(lang.native)}</span></span>
+          ${curated ? '<span class="curated-tag" title="Hand-checked translation">curated</span>' : ""}
+        </div>
+        ${value}
+        <button class="lang-retry" type="button" data-retry-lang="${lang.code}" hidden>Retry</button>
+      </div>`;
+  }
+
+  function renderLangPanel(word) {
+    const override = TRANSLATION_OVERRIDES[word] || {};
+    const cells = LANGS.map((lang, index) =>
+      langCellMarkup(lang, index, getKnownTranslation(word, lang.code), Boolean(override[lang.code])),
+    ).join("");
+
+    const readyCount = LANGS.filter((lang) => getKnownTranslation(word, lang.code)).length;
+    const progress =
+      readyCount === LANGS.length
+        ? "All 30 ready"
+        : readyCount > 0
+          ? `${readyCount} of ${LANGS.length} ready`
+          : "Translating…";
+
+    return `
+      <section class="lang-panel" data-lang-word="${esc(word)}" aria-label="Meaning of ${esc(word)} in 30 languages">
+        <header class="lang-head">
+          <div class="lang-heading">
+            <span class="lang-globe" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <div>
+              <h3 class="lang-title">Meaning in 30 languages</h3>
+              <p class="lang-sub">The same word, around the world. Machine-translated, with <strong>Gujarati</strong> and <strong>Hindi</strong> hand-checked for selected words.</p>
+            </div>
+          </div>
+          <span class="lang-progress" data-lang-progress>${progress}</span>
+        </header>
+        <div class="lang-grid">${cells}</div>
+        <footer class="lang-foot">
+          <button class="lang-toggle" type="button" data-lang-toggle aria-expanded="false">
+            Show all 30 languages ${chevronIcon()}
+          </button>
+          <span class="lang-note">Machine translations may miss nuance.</span>
+          <button class="lang-retry-failed" type="button" data-retry-failed hidden>Retry failed</button>
+        </footer>
+      </section>`;
+  }
+
+  function initializeTranslations(word, panel) {
+    if (!panel) return;
+
+    const ps = {
+      word,
+      panel,
+      status: new Map(),
+      aborters: new Set(),
+      cancelled: false,
+    };
+    state.panel = ps;
+
+    const pending = [];
+    for (const lang of LANGS) {
+      if (getKnownTranslation(word, lang.code)) {
+        ps.status.set(lang.code, "ready");
+      } else {
+        ps.status.set(lang.code, "queued");
+        pending.push(lang);
+      }
+    }
+
+    updateLangProgress(ps);
+    for (const lang of pending) queueLang(ps, lang);
+  }
+
+  function queueLang(ps, lang) {
+    ps.status.set(lang.code, "queued");
+    translationQueue.push(async () => {
+      if (ps.cancelled || state.panel !== ps) return;
+      ps.status.set(lang.code, "loading");
+      const controller = new AbortController();
+      ps.aborters.add(controller);
+
+      try {
+        const text = await fetchTranslation(ps.word, lang.code, controller.signal);
+        if (ps.cancelled) return;
+        cacheTranslation(ps.word, lang.code, text);
+        if (state.panel !== ps) return;
+        ps.status.set(lang.code, "ready");
+        fillLangCell(ps, lang, text);
+        updateLangProgress(ps);
+      } catch (error) {
+        if (ps.cancelled || (error && error.name === "AbortError")) return;
+        if (state.panel !== ps) return;
+        ps.status.set(lang.code, "error");
+        fillLangError(ps, lang);
+        updateLangProgress(ps);
+      } finally {
+        ps.aborters.delete(controller);
+      }
+    });
+    pumpTranslations();
+  }
+
+  function pumpTranslations() {
+    while (translationActive < TRANSLATION_CONCURRENCY && translationQueue.length) {
+      const task = translationQueue.shift();
+      translationActive += 1;
+      Promise.resolve()
+        .then(task)
+        .catch(() => {})
+        .finally(() => {
+          translationActive -= 1;
+          pumpTranslations();
+        });
+    }
+  }
+
+  async function fetchTranslation(word, code, signal) {
+    const params = new URLSearchParams({
+      client: "dict-chrome-ex",
+      sl: "en",
+      tl: code,
+      q: word,
+    });
+    const response = await fetch(`${TRANS_API}?${params.toString()}`, {
+      signal,
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error(`Translation request failed (${response.status})`);
+    const data = await response.json();
+    const text = extractTranslation(data).trim().replace(/\s+/g, " ");
+    if (!text) throw new Error("Empty translation");
+    return text;
+  }
+
+  function extractTranslation(value) {
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) {
+      return value
+        .map(extractTranslation)
+        .filter(Boolean)
+        .join(" ");
+    }
+    return "";
+  }
+
+  function cacheTranslation(word, code, text) {
+    if (!state.translations[word]) state.translations[word] = {};
+    state.translations[word][code] = text;
+
+    clearTimeout(state.cacheTimer);
+    state.cacheTimer = window.setTimeout(() => {
+      const keys = Object.keys(state.translations);
+      if (keys.length > MAX_TRANSLATION_CACHE) {
+        keys.slice(0, keys.length - MAX_TRANSLATION_CACHE).forEach((key) => {
+          delete state.translations[key];
+        });
+      }
+      writeLS(STORAGE.translations, state.translations);
+    }, 450);
+  }
+
+  function langCellFor(ps, code) {
+    if (!ps || !ps.panel) return null;
+    return ps.panel.querySelector(`[data-lang-cell="${code}"]`);
+  }
+
+  function fillLangCell(ps, lang, text) {
+    const cell = langCellFor(ps, lang.code);
+    if (!cell) return;
+    cell.classList.add("is-ready");
+    cell.classList.remove("is-error");
+    const value = $("[data-lang-value]", cell);
+    if (!value) return;
+    value.className = "lang-value is-ready";
+    value.textContent = text;
+    if (lang.rtl) value.setAttribute("dir", "rtl");
+    else value.removeAttribute("dir");
+    const retry = $(".lang-retry", cell);
+    if (retry) retry.hidden = true;
+  }
+
+  function fillLangError(ps, lang) {
+    const cell = langCellFor(ps, lang.code);
+    if (!cell) return;
+    cell.classList.add("is-error");
+    cell.classList.remove("is-ready");
+    const value = $("[data-lang-value]", cell);
+    if (value) {
+      value.className = "lang-value";
+      value.removeAttribute("dir");
+      value.innerHTML = '<span class="lang-error">Couldn’t load</span>';
+    }
+    const retry = $(".lang-retry", cell);
+    if (retry) retry.hidden = false;
+  }
+
+  function resetLangCell(ps, lang) {
+    const cell = langCellFor(ps, lang.code);
+    if (!cell) return;
+    cell.classList.remove("is-error", "is-ready");
+    const value = $("[data-lang-value]", cell);
+    if (value) {
+      value.className = "lang-value is-loading";
+      value.removeAttribute("dir");
+      value.innerHTML = `
+        <span class="skeleton" aria-hidden="true"></span>
+        <span class="skeleton short" aria-hidden="true"></span>
+        <span class="sr-only">Loading ${esc(lang.name)} translation</span>`;
+    }
+    const retry = $(".lang-retry", cell);
+    if (retry) retry.hidden = true;
+  }
+
+  function updateLangProgress(ps) {
+    if (!ps || !ps.panel) return;
+    let ready = 0;
+    let failed = 0;
+    for (const lang of LANGS) {
+      const status = ps.status.get(lang.code);
+      if (status === "ready") ready += 1;
+      else if (status === "error") failed += 1;
+    }
+
+    const badge = $("[data-lang-progress]", ps.panel);
+    if (badge) {
+      badge.classList.toggle("is-done", ready === LANGS.length);
+      if (ready === LANGS.length) badge.textContent = "All 30 ready";
+      else if (failed) badge.textContent = `${ready} of ${LANGS.length} ready · ${failed} failed`;
+      else if (ready) badge.textContent = `${ready} of ${LANGS.length} ready`;
+      else badge.textContent = "Translating…";
+    }
+
+    const retryAll = $("[data-retry-failed]", ps.panel);
+    if (retryAll) {
+      retryAll.hidden = failed === 0;
+      if (failed) retryAll.textContent = `Retry ${failed} failed`;
+    }
+  }
+
+  function retryLang(code, button) {
+    const ps = state.panel;
+    const lang = LANG_BY_CODE.get(code);
+    if (!ps || !lang || ps.cancelled) return;
+    if (ps.status.get(code) === "queued" || ps.status.get(code) === "loading") return;
+    ps.status.set(code, "queued");
+    resetLangCell(ps, lang);
+    updateLangProgress(ps);
+    queueLang(ps, lang);
+    if (button) button.hidden = true;
+  }
+
+  function retryFailedTranslations() {
+    const ps = state.panel;
+    if (!ps) return;
+    const failed = LANGS.filter((lang) => ps.status.get(lang.code) === "error");
+    if (!failed.length) return;
+    for (const lang of failed) {
+      ps.status.set(lang.code, "queued");
+      resetLangCell(ps, lang);
+      queueLang(ps, lang);
+    }
+    updateLangProgress(ps);
+  }
+
+  function toggleLangPanel(button) {
+    const panel = button.closest(".lang-panel");
+    if (!panel) return;
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    $$("[data-extra-lang]", panel).forEach((cell) => {
+      cell.hidden = expanded;
+    });
+    button.setAttribute("aria-expanded", String(!expanded));
+    button.innerHTML = expanded
+      ? `Show all 30 languages ${chevronIcon()}`
+      : `Show fewer languages ${chevronIcon()}`;
+  }
+
+  function toggleMoreDefinitions(button) {
+    const block = button.closest(".pos-block");
+    if (!block) return;
+    const extras = $$("[data-extra-def]", block);
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    extras.forEach((item) => {
+      item.hidden = expanded;
+    });
+    button.setAttribute("aria-expanded", String(!expanded));
+    const count = Number(button.getAttribute("data-more-count")) || extras.length;
+    button.innerHTML = expanded
+      ? `Show ${count} more ${plural(count, "definition")} ${chevronIcon()}`
+      : `Show fewer ${chevronIcon()}`;
+  }
+
+  /* ---------------------------------------------------------
+     Share
+     --------------------------------------------------------- */
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        /* fall through */
+      }
+    }
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      textarea.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function shareWord() {
+    if (!state.word) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("w", state.word);
+      url.hash = "";
+      const ok = await copyText(url.toString());
+      toast(ok ? "Link copied to clipboard." : "Couldn't copy the link.");
+    } catch {
+      toast("Couldn't build a share link.");
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Reset (for back navigation without ?w)
+     --------------------------------------------------------- */
+
+  function resetView() {
+    state.searchId += 1;
+    if (state.dictionaryAbort) {
+      state.dictionaryAbort.abort();
+      state.dictionaryAbort = null;
+    }
+    cancelTranslations();
+    clearTimeout(state.spellTimer);
+    state.spellRequest += 1;
+    if (state.spellAbort) {
+      state.spellAbort.abort();
+      state.spellAbort = null;
+    }
+    hideSpellcheck();
+    state.word = "";
+    state.data = null;
+    els.result.innerHTML = "";
+    els.result.setAttribute("aria-busy", "false");
+    announce("");
+    document.body.classList.remove("has-result");
+    document.title = DEFAULT_TITLE;
+    els.input.value = "";
+    updateClearButton();
+    closeSuggestions();
+  }
+
+  /* ---------------------------------------------------------
+     Events
+     --------------------------------------------------------- */
+
+  function bindEvents() {
+    els.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      search(els.input.value);
+    });
+
+    els.input.addEventListener("input", () => {
+      scheduleSuggestions();
+      scheduleSpellcheck();
+    });
+
+    els.input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        if (els.suggestions.hidden) return;
+        event.preventDefault();
+        setActiveSuggestion(state.suggestIndex < 0 ? 0 : state.suggestIndex + 1);
+        return;
+      }
+      if (event.key === "ArrowUp") {
+        if (els.suggestions.hidden) return;
+        event.preventDefault();
+        setActiveSuggestion(state.suggestIndex <= 0 ? $$(".suggestion", els.suggestions).length - 1 : state.suggestIndex - 1);
+        return;
+      }
+      if (event.key === "Escape") {
+        if (!els.suggestions.hidden) {
+          event.preventDefault();
+          closeSuggestions();
+        }
+        return;
+      }
+      if (event.key === "Enter" && state.suggestIndex >= 0 && !els.suggestions.hidden) {
+        event.preventDefault();
+        chooseSuggestion(state.suggestIndex);
+      }
+    });
+
+    if (els.clearBtn) {
+      els.clearBtn.addEventListener("click", () => {
+        els.input.value = "";
+        updateClearButton();
+        closeSuggestions();
+        clearTimeout(state.spellTimer);
+        state.spellRequest += 1;
+        if (state.spellAbort) {
+          state.spellAbort.abort();
+          state.spellAbort = null;
+        }
+        hideSpellcheck();
+        els.input.focus();
+      });
+    }
+
+    if (els.autoVoiceBtn) els.autoVoiceBtn.addEventListener("click", toggleAutoVoice);
+    if (els.themeBtn) els.themeBtn.addEventListener("click", toggleTheme);
+    if (els.randomBtn) els.randomBtn.addEventListener("click", randomWord);
+    if (els.shuffleDiscover) els.shuffleDiscover.addEventListener("click", shuffleDiscovery);
+
+    if (els.clearRecent) {
+      els.clearRecent.addEventListener("click", () => {
+        state.recent = [];
+        writeLS(STORAGE.recent, state.recent);
+        renderRecent();
+        toast("Recent words cleared.");
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+
+      const suggestion = target.closest("[data-suggest-index]");
+      if (suggestion) {
+        event.preventDefault();
+        chooseSuggestion(Number(suggestion.getAttribute("data-suggest-index")));
+        return;
+      }
+
+      if (!target.closest(".search-anchor")) closeSuggestions();
+
+      const retryButton = target.closest("[data-retry-lang]");
+      if (retryButton) {
+        event.preventDefault();
+        retryLang(retryButton.getAttribute("data-retry-lang"), retryButton);
+        return;
+      }
+
+      const retryFailed = target.closest("[data-retry-failed]");
+      if (retryFailed) {
+        event.preventDefault();
+        retryFailedTranslations();
+        return;
+      }
+
+      const langToggle = target.closest("[data-lang-toggle]");
+      if (langToggle) {
+        event.preventDefault();
+        toggleLangPanel(langToggle);
+        return;
+      }
+
+      const moreDefs = target.closest("[data-more-defs]");
+      if (moreDefs) {
+        event.preventDefault();
+        toggleMoreDefinitions(moreDefs);
+        return;
+      }
+
+      const removeSaved = target.closest("[data-remove-saved]");
+      if (removeSaved) {
+        event.preventDefault();
+        toggleSaved(removeSaved.getAttribute("data-remove-saved"));
+        return;
+      }
+
+      const speakButton = target.closest("[data-speak]");
+      if (speakButton) {
+        event.preventDefault();
+        speak(speakButton.getAttribute("data-speak"));
+        return;
+      }
+
+      const wordButton = target.closest("[data-word]");
+      if (wordButton) {
+        event.preventDefault();
+        search(wordButton.getAttribute("data-word"));
+        return;
+      }
+
+      const actionButton = target.closest("[data-action]");
+      if (actionButton) {
+        const action = actionButton.getAttribute("data-action");
+        if (action === "speak") {
+          event.preventDefault();
+          speak(state.word);
+          return;
+        }
+        if (action === "save") {
+          event.preventDefault();
+          toggleSaved(state.word);
+          return;
+        }
+        if (action === "share") {
+          event.preventDefault();
+          shareWord();
+          return;
+        }
+        if (action === "retry-search") {
+          event.preventDefault();
+          search(state.word || els.input.value);
+          return;
+        }
+        if (action === "random-word") {
+          event.preventDefault();
+          randomWord();
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (event.key === "/" && !typing) {
+        event.preventDefault();
+        els.input.focus();
+        els.input.select();
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      const word = normalizeWord(new URLSearchParams(window.location.search).get("w"));
+      if (word) search(word, { push: false, autoSpeak: false, scroll: false });
+      else resetView();
+    });
+
+    if (synth) {
+      synth.addEventListener?.("voiceschanged", () => {
+        /* Prime the voice list. */
+        synth.getVoices();
+      });
+    }
+
+    const colorQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSchemeChange = (event) => {
+      if (!state.themeStored) applyTheme(event.matches ? "dark" : "light");
+    };
+    if (typeof colorQuery.addEventListener === "function") {
+      colorQuery.addEventListener("change", onSchemeChange);
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Boot
+     --------------------------------------------------------- */
+
+  function init() {
+    migrateStorage();
+    state.themeStored = Boolean(storedTheme());
+    applyTheme(storedTheme() || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    state.autoVoice = readLS(STORAGE.autoVoice, true) !== false;
+    renderAutoVoice();
+
+    const saved = readLS(STORAGE.saved, []);
+    state.saved = Array.isArray(saved) ? uniqueStrings(saved).slice(0, 60) : [];
+    const recent = readLS(STORAGE.recent, []);
+    state.recent = Array.isArray(recent) ? uniqueStrings(recent).slice(0, 12) : [];
+    const translations = readLS(STORAGE.translations, {});
+    state.translations = translations && typeof translations === "object" && !Array.isArray(translations) ? translations : {};
+
+    renderRecent();
+    renderSaved();
+    renderWotd();
+    renderDiscovery(pickDiscovery(6));
+    updateClearButton();
+    setupVoiceSearch();
+    bindEvents();
+
+    const initialWord = normalizeWord(new URLSearchParams(window.location.search).get("w"));
+    if (initialWord) {
+      search(initialWord, { push: false, autoSpeak: false, scroll: false });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

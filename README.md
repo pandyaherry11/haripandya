@@ -1,21 +1,38 @@
 # haripandya.com
 
-**Live:** https://pandyaherry11.github.io/haripandya/ (free GitHub Pages)
+**Live:** https://pandyaherry11.github.io/haripandya/ (GitHub Pages)
 
-Hari Pandya ka personal portfolio — plain HTML, CSS aur JavaScript. Koi framework,
-koi build step nahi. Bas file kholo aur chalao.
+## Hari Dictionary — site root
 
-> Note: `haripandya.com` domain abhi kharida nahi gaya hai. Domain lene ke baad
-> `index.html` ke OG tags, `robots.txt` aur `sitemap.xml` me URL badalna hoga,
-> aur root me `CNAME` file (`haripandya.com`) wapas add karni hogi.
+The site root now hosts **Hari Dictionary** — an English dictionary with live spell
+check, IPA, voice pronunciation and meanings in 30 languages, with Gujarati first.
+
+- `index.html`, `styles.css`, `app.js` — the dictionary app
+- `hari-dictionary.html` — standalone single-file build
+- Instagram: [@hari_pandya](https://instagram.com/hari_pandya)
+
+## Original portfolio
+
+The original Hari Pandya portfolio is preserved at **`home.html`**, along with its
+`style.css`, `script.js` and `assets/`. Nothing was deleted.
+
+> Note: `haripandya.com` domain abhi kharida nahi gaya hai, isliye dead domain
+> redirect hatane ke liye `CNAME` file remove ki gayi hai. GitHub Pages URL ab
+> direct khulta hai. Domain lene ke baad `home.html` ke OG tags, `robots.txt`
+> aur `sitemap.xml` me URL badalna hoga, aur Pages settings me custom domain
+> dobara add karna hoga.
 
 ## Files
 
 ```
-index.html   → saara page content (sections, text, links)
-share.html   → URL + QR share page (application form me paste karne ke liye)
-style.css    → design, layout, animations, light/dark theme
-script.js    → theme toggle, mobile menu, scroll animations, contact form
+index.html            → Hari Dictionary (site root)
+home.html             → original portfolio page
+styles.css            → dictionary design, light/dark theme
+app.js                → dictionary search, voice, history, translations
+hari-dictionary.html  → single-file dictionary build
+share.html            → URL + QR share page (application form me paste karne ke liye)
+style.css             → original portfolio design
+script.js             → original portfolio interactions
 ```
 
 ## Local pe kaise chalao
@@ -23,7 +40,8 @@ script.js    → theme toggle, mobile menu, scroll animations, contact form
 Option 1 — file ko browser me kholo:
 
 ```bash
-open index.html
+open index.html   # Hari Dictionary
+open home.html    # original portfolio
 ```
 
 Option 2 — local server (better, kyunki fonts aur paths sahi load hote hain):
@@ -37,12 +55,13 @@ python3 -m http.server 8000
 
 | Kya badalna hai | Kahan |
 | --- | --- |
-| Naam, intro, tagline | `index.html` → hero section |
-| About text aur skills | `index.html` → `#about` |
-| Services | `index.html` → `#services` |
-| Application form | `index.html` → `#apply` (service dropdown options bhi wahin) |
-| Email address | `index.html` + `script.js` (`pandyaherry11@gmail.com` ko replace karo) |
-| Social links | `index.html` → `.socials` me `href` |
+| Dictionary app | `index.html`, `styles.css`, `app.js` |
+| Naam, intro, tagline | `home.html` → hero section |
+| About text aur skills | `home.html` → `#about` |
+| Services | `home.html` → `#services` |
+| Application form | `home.html` → `#apply` (service dropdown options bhi wahin) |
+| Email address | `home.html` + `script.js` (`pandyaherry11@gmail.com` ko replace karo) |
+| Social links | `home.html` → `.socials` me `href` |
 | Profile photo | `assets/hari-pandya.jpg` (replace karo, same naam rakho) |
 | Bhajan video | `assets/video/hanuman-chalisa.mp4` + poster `assets/video/hanuman-poster.jpg` |
 | Colors | `style.css` → `:root` me `--accent`, `--accent-2`, `--accent-3` |
@@ -74,7 +93,8 @@ git remote add origin https://github.com/<username>/<repo>.git
 git push -u origin main
 ```
 Phir repo → Settings → Pages → source `main` / root select karo.
-`CNAME` file banao jisme sirf `haripandya.com` likha ho, aur registrar me
+Custom domain abhi mat add karo — domain pehle kharidna hoga. Jab domain aa jaye,
+tab `CNAME` file banao jisme sirf `haripandya.com` likha ho, aur registrar me
 GitHub ke A records / CNAME set karo.
 
 ## Note

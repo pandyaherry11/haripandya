@@ -1,493 +1,219 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hari Pandya — Developer &amp; Designer</title>
-  <meta name="description" content="Hari Pandya (haripandya47) — full-stack developer and designer building fast, accessible and beautiful digital experiences. Based in India, working worldwide." />
-  <meta name="author" content="Hari Pandya" />
-  <meta name="theme-color" content="#08080c" />
-  <link rel="canonical" href="https://haripandya.com/" />
-
-  <!-- Open Graph / social preview -->
-  <meta property="og:title" content="Hari Pandya — Developer &amp; Designer" />
-  <meta property="og:description" content="Full-stack developer & designer crafting fast, accessible and beautiful digital experiences." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Hari Pandya" />
-  <meta property="og:locale" content="en_IN" />
-  <meta property="og:url" content="https://haripandya.com/" />
-  <meta property="og:image" content="https://haripandya.com/assets/hari-pandya.jpg" />
-  <meta property="og:image:alt" content="Portrait of Hari Pandya" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hari Pandya — Developer &amp; Designer" />
-  <meta name="twitter:description" content="Full-stack developer & designer crafting fast, accessible and beautiful digital experiences." />
-  <meta name="twitter:image" content="https://haripandya.com/assets/hari-pandya.jpg" />
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='bold' fill='white' text-anchor='middle'%3EHP%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Google Search Console verification: paste the meta tag from Search Console here -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Hari Pandya",
-      "alternateName": "haripandya47",
-      "url": "https://haripandya.com/",
-      "image": "https://haripandya.com/assets/hari-pandya.jpg",
-      "jobTitle": "Full-Stack Developer & Designer",
-      "description": "Full-stack developer and designer building fast, accessible and beautiful digital experiences.",
-      "sameAs": [
-        "https://github.com/pandyaherry11",
-        "https://www.instagram.com/pandyaherry11",
-        "https://www.youtube.com/@haripandya"
-      ]
-    }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hari Dictionary — An English dictionary, out loud</title>
+  <meta name="description" content="A proper English dictionary with live spell check, meanings, IPA, voice pronunciation and translations in 30 languages.">
+  <meta name="author" content="Hari Pandya">
+  <meta name="theme-color" content="#f5f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23211d17'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23f5f0e6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hari.theme.v1") || localStorage.getItem("lexica.theme.v1");
+        if (saved) {
+          try { saved = JSON.parse(saved); } catch (error) {}
+        }
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#14110c" : "#f4efe5");
+      } catch (error) {}
+    })();
   </script>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Hari Pandya",
-      "alternateName": "haripandya47",
-      "url": "https://haripandya.com/"
-    }
-  </script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8.5 22h7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.3 4.6"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.6 2.6 4.9-5.4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.4 6.3"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/><path d="M5.2 7.5a15 15 0 0 0 13.6 0M5.2 16.5a15 15 0 0 1 13.6 0"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  </svg>
 
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="logo" aria-label="Hari Pandya — home">
-        <span class="logo-mark">HP</span>
-        <span class="logo-text">haripandya<span class="logo-dot">.com</span></span>
-      </a>
-
-      <nav class="nav" id="nav" aria-label="Main navigation">
-        <a href="#apply" class="nav-link">Apply</a>
-        <a href="#video" class="nav-link">Bhajan</a>
-        <a href="#news" class="nav-link">Live News</a>
-        <a href="https://pandyaherry11.github.io/maltu-app-store/" class="nav-link" target="_blank" rel="noopener">Store</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />
-          </svg>
-        </button>
-
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-          <span></span><span></span>
-        </button>
-      </div>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark">H</span>
+      <span class="brand-name">Hari Dictionary<span class="brand-dot">.</span></span>
+      <span class="sr-only"> home</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="ghost-btn auto-voice-btn" id="autoVoiceBtn" type="button" aria-label="Auto voice, currently on" aria-pressed="true" title="Auto-pronounce: on">
+        <svg class="icon icon-voice-on" aria-hidden="true"><use href="#i-speaker"/></svg>
+        <svg class="icon icon-voice-off" aria-hidden="true"><use href="#i-speaker-off"/></svg>
+        <span>Auto voice</span>
+      </button>
+      <button class="ghost-btn" id="randomBtn" type="button" title="Discover a random word">
+        <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+        <span>Surprise me</span>
+      </button>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home">
-      <div class="hero-bg" aria-hidden="true">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-        <span class="grid-lines"></span>
-      </div>
-
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <h1 class="sr-only">Hari Pandya (haripandya47) — Full-Stack Developer &amp; Designer</h1>
-          <div class="cta">
-            <a href="#apply" class="btn btn-primary">
-              Apply now
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-ghost">Let's talk</a>
-          </div>
-
-          <ul class="socials" aria-label="Social links">
-            <li>
-              <a href="https://github.com/pandyaherry11" target="_blank" rel="noopener" aria-label="GitHub">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:pandyaherry11@gmail.com" aria-label="Email">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/pandyaherry11" target="_blank" rel="noopener" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@haripandya" target="_blank" rel="noopener" aria-label="YouTube">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.2 3.5 12 3.5 12 3.5s-4.2 0-7.7.4c-.5.1-1.5.1-2.4 1C1.2 5.6 1 7.2 1 7.2S.8 9.1.8 11v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8.2.4 8.2.4s4.2 0 7.7-.4c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="hero-visual reveal">
-          <div class="orbit">
-            <span class="ring ring-1" aria-hidden="true"></span>
-            <span class="ring ring-2" aria-hidden="true"></span>
-            <span class="ring ring-3" aria-hidden="true"></span>
-
-            <figure class="portrait">
-              <img
-                src="assets/hari-pandya.jpg"
-                srcset="assets/hari-pandya-720.jpg 720w, assets/hari-pandya.jpg 1024w"
-                sizes="(max-width: 980px) 240px, 260px"
-                alt="Hari Pandya"
-                width="1024"
-                height="1536"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </figure>
-
-            <span class="chip chip-1" aria-hidden="true">React</span>
-            <span class="chip chip-2" aria-hidden="true">UI / UX</span>
-            <span class="chip chip-3" aria-hidden="true">Node.js</span>
-            <span class="chip chip-4" aria-hidden="true">TypeScript</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>TypeScript</span><span>·</span><span>React</span><span>·</span><span>Next.js</span><span>·</span><span>Node.js</span><span>·</span><span>PostgreSQL</span><span>·</span><span>Figma</span><span>·</span><span>Tailwind CSS</span><span>·</span><span>UI/UX</span><span>·</span>
-          <span>TypeScript</span><span>·</span><span>React</span><span>·</span><span>Next.js</span><span>·</span><span>Node.js</span><span>·</span><span>PostgreSQL</span><span>·</span><span>Figma</span><span>·</span><span>Tailwind CSS</span><span>·</span><span>UI/UX</span><span>·</span>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============ APPLICATION ============ -->
-    <section class="section" id="apply">
-      <div class="container">
-        <div class="apply-panel reveal">
-          <div class="apply-copy">
-            <p class="label">02 — Application</p>
-            <h2 class="section-title">Let's work<br />together.</h2>
-            <p>
-              Tell me what you're building. Pick a service, share a few details,
-              and I'll reply within 24 hours with the next steps.
-            </p>
-
-            <ul class="apply-points">
-              <li><span>1</span> Choose the service you need</li>
-              <li><span>2</span> Share your idea and timeline</li>
-              <li><span>3</span> Get a reply within 24 hours</li>
-            </ul>
-
-            <p class="apply-note">
-              Prefer email? Write to
-              <a href="mailto:pandyaherry11@gmail.com">pandyaherry11@gmail.com</a>
-            </p>
-          </div>
-
-          <form class="apply-form" id="apply-form" novalidate>
-            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="field">
-              <label for="apply-name">Full name</label>
-              <input
-                type="text"
-                id="apply-name"
-                name="name"
-                placeholder="Your full name"
-                required
-                autocomplete="name"
-              />
-            </div>
-
-            <div class="field">
-              <label for="apply-email">Email</label>
-              <input
-                type="email"
-                id="apply-email"
-                name="email"
-                placeholder="you@example.com"
-                required
-                autocomplete="email"
-              />
-            </div>
-
-            <div class="field">
-              <label for="apply-service">Service you need</label>
-              <select id="apply-service" name="service" required>
-                <option value="" selected>Select a service…</option>
-                <option value="Website development">Website development</option>
-                <option value="Mobile app">Mobile app</option>
-                <option value="UI / UX design">UI / UX design</option>
-                <option value="SEO &amp; performance">SEO &amp; performance</option>
-                <option value="Custom software">Custom software</option>
-                <option value="Something else">Something else</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="apply-message">Project details</label>
-              <textarea
-                id="apply-message"
-                name="message"
-                rows="4"
-                placeholder="What are you building? Timeline, budget, links…"
-                required
-              ></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-block">
-              Submit application
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </button>
-
-            <p class="form-hint">Goes straight to my inbox — I'll reply within 24 hours.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ VIDEO ============ -->
-    <section class="section" id="video">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="label">03 — Bhajan</p>
-          <h2 class="section-title">Hanuman Chalisa</h2>
-          <p class="section-sub">
-            Shree Hanuman Chalisa — a little devotion between the code and the coffee.
-          </p>
-        </div>
-
-        <div class="video-card reveal">
-          <video
-            class="video-player"
-            controls
-            playsinline
-            preload="none"
-            poster="assets/video/hanuman-poster.jpg"
-            aria-label="Hanuman Chalisa video"
-          >
-            <source src="assets/video/hanuman-chalisa.mp4" type="video/mp4" />
-            Tumhara browser video support nahi karta —
-            <a href="assets/video/hanuman-chalisa.mp4">video download karo</a>.
-          </video>
-
-          <div class="video-meta">
-            <p>
-              <em>Hanuman Chalisa</em> · from HanuMan (2024) · Prasanth Varma
-            </p>
-            <span class="video-time">4:12</span>
-          </div>
-        </div>
-
-        <p class="video-credit reveal">
-          Video: <em>Hanuman Chalisa</em> — HanuMan (2024), PrimeShow Entertainment.
-          All rights belong to their respective owners.
+  <main class="layout">
+    <section class="main-col" aria-label="Dictionary">
+      <div class="hero" id="hero">
+        <p class="eyebrow"><span class="eyebrow-star">✳</span> An English dictionary, out loud</p>
+        <h1>Look it up.<br><em>Hear it live.</em></h1>
+        <p class="hero-sub">Meanings, phonetics, a voice for every word — and its meaning in <strong>30 languages</strong>.</p>
+        <p class="hero-langs" aria-label="Languages include Gujarati, Hindi, Urdu, Japanese and 26 more">
+          <span class="lang-chip" lang="gu">ગુજરાતી</span>
+          <span class="lang-chip" lang="hi">हिन्दी</span>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <span class="lang-chip" lang="ur" dir="rtl">اردو</span>
+          <span class="lang-sep" aria-hidden="true">·</span>
+          <span class="lang-chip" lang="ja">日本語</span>
+          <span class="more-langs">+ 26 more languages</span>
         </p>
       </div>
-    </section>
 
-    <!-- ============ LIVE NEWS ============ -->
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="label">04 — Live News</p>
-          <h2 class="section-title">Gujarat Live News</h2>
-          <p class="section-sub">
-            Watch leading Gujarati news channels live — TV9 Gujarati, ABP Asmita,
-            Divya Bhaskar and Kutch Uday — right here.
-          </p>
-        </div>
-
-        <div class="news-grid">
-          <article class="news-card reveal">
-            <div class="news-head">
-              <h3>TV9 Gujarati</h3>
-              <a class="news-link" href="https://www.youtube.com/@TV9GujaratiNews/live" target="_blank" rel="noopener">Open on YouTube ↗</a>
-            </div>
-            <div class="news-frame">
-              <iframe
-                src="https://www.youtube.com/embed/live_stream?channel=UCeJWZgSMlzqYEDytDnvzHnw"
-                title="TV9 Gujarati Live"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-          </article>
-
-          <article class="news-card reveal">
-            <div class="news-head">
-              <h3>ABP Asmita</h3>
-              <a class="news-link" href="https://www.youtube.com/@ABPAsmitaTV/live" target="_blank" rel="noopener">Open on YouTube ↗</a>
-            </div>
-            <div class="news-frame">
-              <iframe
-                src="https://www.youtube.com/embed/live_stream?channel=UC3C6_1ETXfE807LltDbKYxg"
-                title="ABP Asmita Live"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-          </article>
-
-          <article class="news-card reveal">
-            <div class="news-head">
-              <h3>Divya Bhaskar</h3>
-              <a class="news-link" href="https://www.youtube.com/@DivyaBhaskarGroup/live" target="_blank" rel="noopener">Open on YouTube ↗</a>
-            </div>
-            <div class="news-frame">
-              <iframe
-                src="https://www.youtube.com/embed/live_stream?channel=UCUEKJWwvJiUU_uenEWfEKug"
-                title="Divya Bhaskar Live"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-          </article>
-
-          <article class="news-card reveal">
-            <div class="news-head">
-              <h3>Kutch Uday</h3>
-              <a class="news-link" href="https://www.youtube.com/@kutchudaynews/live" target="_blank" rel="noopener">Open on YouTube ↗</a>
-            </div>
-            <div class="news-frame">
-              <iframe
-                src="https://www.youtube.com/embed/live_stream?channel=UCmJTFAVtNb3kRQsis3RVhug"
-                title="Kutch Uday Live"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                referrerpolicy="strict-origin-when-cross-origin"
-              ></iframe>
-            </div>
-          </article>
-        </div>
-
-        <p class="video-credit reveal" style="margin-top:24px">
-          Live streams are embedded from the official YouTube channels of the respective news outlets.
-          Availability depends on the channel being live.
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ APP STORE ============ -->
-    <section class="section" id="app">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="label">05 — App Store</p>
-          <h2 class="section-title">Maltu App Store</h2>
-          <p class="section-sub">
-            My own Android app store — music player, video converters, image tools and more.
-            Download any app free via email.
-          </p>
-        </div>
-
-        <div class="app-card reveal">
-          <img class="app-icon" src="assets/family-map-icon.png" alt="Maltu App Store" width="72" height="72" />
-          <div class="app-info">
-            <h3>Maltu App Store</h3>
-            <p>Music, video to audio, video to images and more — all built in Android Studio. Free, no ads.</p>
-            <p class="app-note">Android · All apps free · Email download</p>
-          </div>
-          <div class="app-downloads">
-            <a class="btn btn-primary app-download" href="https://pandyaherry11.github.io/maltu-app-store/" target="_blank" rel="noopener">
-              Open Store
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-copy">
-            <p class="label">06 — Contact</p>
-            <h2 class="section-title">Let's build something<br />great together.</h2>
-            <p>
-              Have a project in mind, or just want to say hi? My inbox is always open —
-              I usually reply within a day.
-            </p>
-            <a class="mail-link" href="mailto:pandyaherry11@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-              pandyaherry11@gmail.com
-            </a>
-            <p class="location">
-              <span class="dot"></span> India · working worldwide (IST, UTC+5:30)
-            </p>
-          </div>
-
-          <form class="contact-form" id="contact-form" novalidate>
-            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
-            </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">
-              Send message
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <div class="search-zone">
+        <div class="search-anchor">
+          <form class="searchbar" id="searchForm" role="search" novalidate>
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input
+              id="wordInput"
+              class="word-input"
+              type="text"
+              name="word"
+              placeholder="Type any English word…"
+              aria-label="Search for an English word"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="suggestions"
+              aria-autocomplete="list"
+            >
+            <button class="icon-btn clear-btn" id="clearBtn" type="button" aria-label="Clear search" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
             </button>
-            <p class="form-hint">Goes straight to my inbox — I usually reply within a day.</p>
+            <button class="icon-btn mic-btn" id="micBtn" type="button" aria-label="Search by voice" title="Say a word" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+            </button>
+            <button class="go-btn" type="submit">
+              <span>Search</span>
+              <kbd class="go-kbd">↵</kbd>
+            </button>
           </form>
+          <div class="suggestions" id="suggestions" role="listbox" aria-label="Word suggestions" hidden></div>
+          <p class="spellcheck is-empty" id="spellcheck" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+
+        <div class="quick-links" aria-label="Suggested words">
+          <span class="quick-label">Wander</span>
+          <button type="button" class="quick-chip" data-word="serendipity">serendipity</button>
+          <button type="button" class="quick-chip" data-word="ephemeral">ephemeral</button>
+          <button type="button" class="quick-chip" data-word="eloquent">eloquent</button>
+          <button type="button" class="quick-chip" data-word="petrichor">petrichor</button>
         </div>
       </div>
+
+      <section class="result" id="result" aria-label="Dictionary result"></section>
+      <p class="sr-only" id="resultStatus" role="status" aria-live="polite"></p>
+
+      <div id="discovery" class="discovery">
+        <div class="section-head">
+          <div>
+            <h2>Wander through words</h2>
+            <p>Six lovely places to begin.</p>
+          </div>
+          <button class="text-btn" id="shuffleDiscover" type="button">
+            Shuffle
+            <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
+          </button>
+        </div>
+        <div class="discover-grid" id="discoverGrid"></div>
+        <p class="tip"><kbd>/</kbd> jumps to the search bar. <span class="tip-sep">·</span> Press <kbd>Enter</kbd> to hear a word.</p>
+      </div>
     </section>
+
+    <aside class="sidebar" aria-label="Discover">
+      <section class="side-card wotd" id="wotdCard">
+        <h2 class="side-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          Word of the day
+        </h2>
+        <div id="wotdBody"></div>
+      </section>
+
+      <section class="side-card" id="recentCard" hidden>
+        <div class="side-head">
+          <h2 class="side-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            Recently explored
+          </h2>
+          <button class="mini-btn" id="clearRecent" type="button">Clear</button>
+        </div>
+        <div class="chip-row" id="recentList"></div>
+      </section>
+
+      <section class="side-card" id="savedCard" hidden>
+        <div class="side-head">
+          <h2 class="side-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+            Saved words
+          </h2>
+          <span class="side-count" id="savedCount"></span>
+        </div>
+        <ul class="saved-list" id="savedList"></ul>
+      </section>
+
+      <p class="side-note">
+        Definitions from the <a href="https://dictionaryapi.dev" target="_blank" rel="noopener noreferrer">Free Dictionary API</a>.
+        Word translations by <a href="https://translate.google.com" target="_blank" rel="noopener noreferrer">Google Translate</a>.
+        Pronunciations use your browser's voice.
+      </p>
+    </aside>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="#home" class="logo" aria-label="Back to top">
-        <span class="logo-mark">HP</span>
-        <span class="logo-text">haripandya<span class="logo-dot">.com</span></span>
+  <footer class="footer">
+    <p><span class="brand-mark small">H</span> Hari Dictionary — made for word lovers.</p>
+    <p class="footer-fine">
+      <a class="footer-link" href="https://instagram.com/hari_pandya" target="_blank" rel="noopener noreferrer" aria-label="Hari Pandya on Instagram, @hari_pandya" title="Hari Pandya on Instagram">
+        <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+        <span>@hari_pandya</span>
       </a>
-      <p class="copyright">© <span id="year">2026</span> Hari Pandya (haripandya47). Built from scratch.</p>
-      <div class="footer-links">
-        <a class="back-top" href="share.html">Share / QR</a>
-        <a class="back-top" href="#home">Back to top ↑</a>
-      </div>
-    </div>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>Voice playback works best in English.</span>
+    </p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <noscript>
+    <div class="noscript">Hari Dictionary needs JavaScript to look up words. Please enable it and reload.</div>
+  </noscript>
+
+  <script src="app.js"></script>
 </body>
 </html>
