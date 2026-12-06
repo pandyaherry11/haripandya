@@ -352,6 +352,32 @@
     );
   }
 
+  const TTS_LANGUAGE_MAP = {
+    gu: "gu-IN",
+    hi: "hi-IN",
+    bn: "bn-IN",
+    pa: "pa-IN",
+    ta: "ta-IN",
+    te: "te-IN",
+    kn: "kn-IN",
+    ml: "ml-IN",
+    mr: "mr-IN",
+    ur: "ur-PK",
+    ar: "ar",
+    fa: "fa",
+    sw: "sw",
+    th: "th",
+    vi: "vi",
+    id: "id",
+    ja: "ja-JP",
+    zh: "zh-CN",
+    ko: "ko",
+    ru: "ru",
+    el: "el",
+    he: "he",
+    tr: "tr",
+  };
+
   function speak(text, langCode) {
     if (!text) return;
     if (!synth) {
@@ -360,8 +386,10 @@
     }
     try {
       synth.cancel();
+      const requested = String(langCode || "en-US").toLowerCase();
+      const language =
+        TTS_LANGUAGE_MAP[requested] || (requested.length === 2 ? `${requested}-IN` : requested);
       const utterance = new SpeechSynthesisUtterance(text);
-      const language = langCode || "en-US";
       utterance.lang = language;
       utterance.rate = 0.92;
       utterance.pitch = 1;
