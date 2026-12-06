@@ -1,6 +1,6 @@
 /* =========================================================
    Hari Dictionary — dictionary logic
-   Definitions: dictionaryapi.dev
+   Definitions: dictionaryapi.dev, then Wiktionary
    Suggestions: Datamuse
    Translations: Google Translate (dict-chrome-ex endpoint)
    ========================================================= */
@@ -9,6 +9,7 @@
   "use strict";
 
   const DICT_API = "https://api.dictionaryapi.dev/api/v2/entries/en/";
+  const WIKT_API = "https://en.wiktionary.org/api/rest_v1/page/definition/";
   const SUG_API = "https://api.datamuse.com/sug";
   const TRANS_API = "https://clients5.google.com/translate_a/t";
   const DEFAULT_TITLE = "Hari Dictionary — An English dictionary, out loud";
@@ -691,7 +692,7 @@
     els.spellcheck.className = `spellcheck is-${kind}`;
     els.spellcheck.title =
       kind === "correct"
-        ? "This word has an entry in the Free Dictionary."
+        ? "This word has a dictionary entry."
         : "No dictionary entry matched this spelling.";
 
     if (kind === "correct") {
@@ -745,6 +746,266 @@
     }
   }
 
+  /* ---------------------------------------------------------
+     Dictionary lookup — primary API, then Wiktionary
+     --------------------------------------------------------- */
+
+  function isUsablePrimary(data) {
+    return Array.isArray(data) && data.length > 0 && collectMeanings(data).length > 0;
+  }
+
+  function entryIsMisspelling(entries) {
+    return (
+      Array.isArray(entries) &&
+      entries.length > 0 &&
+      entries.every((entry) => entry && entry.misspelling === true)
+    );
+  }
+
+  /* The APIs are case-sensitive in different ways. Try the typed form,
+     then a title-cased form, so names such as "London" still resolve. */
+  function candidateForms(term) {
+    const base = String(term || "").trim();
+    if (!base) return [];
+    const forms = [base];
+    const title = base.replace(/(^|\s)(\p{L})/gu, (match, sep, letter) => sep + letter.toUpperCase());
+    if (title !== base) forms.push(title);
+    const first = base.charAt(0).toUpperCase() + base.slice(1);
+    if (first !== base && !forms.includes(first)) forms.push(first);
+    return forms;
+  }
+
+  async function fetchPrimary(term, signal) {
+    for (const candidate of candidateForms(term)) {
+      const response = await fetch(`${DICT_API}${encodeURIComponent(candidate)}`, {
+        signal,
+        headers: { Accept: "application/json" },
+      });
+      if (response.status === 404) continue;
+      if (!response.ok) throw new Error(`Dictionary responded with ${response.status}`);
+      const data = await response.json();
+      if (isUsablePrimary(data)) return data;
+    }
+    return null;
+  }
+
+  function wiktionaryText(html) {
+    const raw = String(html || "")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ");
+    if (!raw.trim()) return "";
+    const doc = new DOMParser().parseFromString(raw, "text/html");
+    return (doc.body.textContent || "")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([,.;:!?)\]])/g, "$1")
+      .replace(/([(\[])\s+/g, "$1")
+      .trim();
+  }
+
+  /* Wiktionary returns HTML definitions grouped by language and part of
+     speech. Keep English first, use language-neutral symbols only when no
+     English entry exists, then reshape the result into the same structure
+     the primary API uses. */
+  function convertWiktionary(term, payload) {
+    const blocks = Array.isArray(payload && payload.en) ? payload.en : [];
+
+    const build = (sourceBlocks) => {
+      const groups = new Map();
+      let total = 0;
+      let misspellings = 0;
+      let correction = "";
+
+      for (const block of sourceBlocks) {
+        if (!block) continue;
+        const pos = String(block.partOfSpeech || "unknown").toLowerCase() || "unknown";
+        if (!groups.has(pos)) groups.set(pos, { partOfSpeech: pos, definitions: [] });
+        const group = groups.get(pos);
+
+        for (const item of block.definitions || []) {
+          const definition = wiktionaryText(item && item.definition);
+          if (!definition) continue;
+
+          const exampleBlock = (item.parsedExamples || [])[0];
+          const example =
+            wiktionaryText(exampleBlock && typeof exampleBlock === "object" ? exampleBlock.example : exampleBlock) ||
+            wiktionaryText((item.examples || [])[0]);
+
+          group.definitions.push({ definition, example });
+          total += 1;
+
+          const misspelling = definition.match(/^(?:common )?misspelling of (.+?)\.?$/i);
+          if (misspelling) {
+            misspellings += 1;
+            if (!correction) correction = misspelling[1].trim();
+          }
+        }
+      }
+
+      return {
+        meanings: Array.from(groups.values()).filter((group) => group.definitions.length),
+        total,
+        misspellings,
+        correction,
+      };
+    };
+
+    const english = blocks.filter((block) => block && block.language === "English");
+    let language = "English";
+    let result = build(english);
+
+    if (!result.meanings.length) {
+      language = "Translingual";
+      result = build(blocks.filter((block) => block && block.language === "Translingual"));
+    }
+
+    if (!result.meanings.length) return [];
+
+    return [
+      {
+        word: term,
+        source: "Wiktionary",
+        language,
+        misspelling: result.misspellings > 0 && result.misspellings * 2 >= result.total,
+        correction: result.correction,
+        meanings: result.meanings,
+      },
+    ];
+  }
+
+  async function fetchWiktionary(term, signal) {
+    for (const candidate of candidateForms(term)) {
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const response = await fetch(`${WIKT_API}${encodeURIComponent(candidate)}`, {
+          signal,
+          headers: { Accept: "application/json" },
+        });
+
+        if (response.status === 429 && attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          continue;
+        }
+        if (response.status === 404) break;
+        if (!response.ok) throw new Error(`Wiktionary responded with ${response.status}`);
+
+        const payload = await response.json();
+        const data = convertWiktionary(candidate, payload);
+        return data.length ? data : null;
+      }
+    }
+    return null;
+  }
+
+  /* One shared lookup path for the search page and the live spell check.
+     A primary hit wins; otherwise Wiktionary fills the gap. */
+  async function lookupWord(term, signal) {
+    const word = normalizeWord(term);
+    if (!word) return { status: "missing" };
+
+    const cached = getLookupCache(word);
+    if (cached) return cached;
+
+    let networkError = null;
+
+    try {
+      const data = await fetchPrimary(word, signal);
+      if (data) {
+        const record = { status: "ok", data, misspelling: false };
+        setLookupCache(word, record);
+        return record;
+      }
+    } catch (error) {
+      if (error && error.name === "AbortError") throw error;
+      networkError = error;
+    }
+
+    try {
+      const data = await fetchWiktionary(word, signal);
+      if (data) {
+        const record = { status: "ok", data, misspelling: entryIsMisspelling(data) };
+        setLookupCache(word, record);
+        return record;
+      }
+    } catch (error) {
+      if (error && error.name === "AbortError") throw error;
+      if (!networkError) networkError = error;
+    }
+
+    if (networkError) throw networkError;
+    return { status: "missing" };
+  }
+
+  function splitPhrase(word) {
+    return uniqueStrings(
+      String(word || "")
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+  }
+
+  /* Look up every word of a phrase with a small concurrency limit, so a
+     four-word search does not fire a burst at the APIs. */
+  async function lookupTokens(tokens, signal, onResult) {
+    const results = new Array(tokens.length);
+    let cursor = 0;
+
+    const workers = Array.from({ length: Math.min(4, tokens.length) }, async () => {
+      while (cursor < tokens.length) {
+        const index = cursor;
+        cursor += 1;
+        const token = tokens[index];
+
+        let result;
+        try {
+          const record = await lookupWord(token, signal);
+          if (record.status === "ok") {
+            let suggestions = Array.isArray(record.suggestions) ? record.suggestions : null;
+            if (record.misspelling) {
+              if (!suggestions) suggestions = await fetchSpellingSuggestions(token).catch(() => []);
+              suggestions = uniqueStrings([...correctionSuggestions(record), ...suggestions]).slice(0, 8);
+              setLookupCache(normalizeWord(token), { ...record, suggestions });
+            }
+            result = { token, record, suggestions: suggestions || [] };
+          } else {
+            let suggestions = Array.isArray(record.suggestions) ? record.suggestions : null;
+            if (!suggestions) {
+              suggestions = await fetchSpellingSuggestions(token).catch(() => []);
+              setLookupCache(normalizeWord(token), { status: "missing", suggestions });
+            }
+            result = { token, record, suggestions };
+          }
+        } catch (error) {
+          if (error && error.name === "AbortError") throw error;
+          result = { token, error };
+        }
+
+        results[index] = result;
+        if (onResult) onResult(result, index);
+      }
+    });
+
+    await Promise.all(workers);
+    return results;
+  }
+
+  function firstInvalidToken(results) {
+    return results.find(
+      (result) =>
+        !(result && result.record && result.record.status === "ok" && !result.record.misspelling),
+    );
+  }
+
+  function correctionSuggestions(record) {
+    const corrections = [];
+    if (record && Array.isArray(record.data)) {
+      for (const entry of record.data) {
+        if (entry && typeof entry.correction === "string" && entry.correction.trim()) {
+          corrections.push(entry.correction.trim());
+        }
+      }
+    }
+    return uniqueStrings(corrections);
+  }
+
   function scheduleSpellcheck() {
     if (!els.spellcheck) return;
     const word = normalizeWord(els.input.value);
@@ -775,45 +1036,29 @@
     if (request !== state.spellRequest) return;
     if (normalizeWord(els.input.value) !== word) return;
 
-    const cached = getLookupCache(word);
-    if (cached) {
-      if (cached.status === "ok") {
-        renderSpellcheck("correct", word);
-        if (state.suggestIndex < 0) closeSuggestions();
-      } else {
-        renderSpellcheck("incorrect", word, cached.suggestions || []);
-      }
-      return;
-    }
+    const tokens = splitPhrase(word);
+    if (!tokens.length) return;
 
     const controller = new AbortController();
     state.spellAbort = controller;
 
     try {
-      const response = await fetch(`${DICT_API}${encodeURIComponent(word)}`, {
-        signal: controller.signal,
-        headers: { Accept: "application/json" },
-      });
+      const results = await lookupTokens(tokens, controller.signal);
 
       if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
-
-      if (response.status === 404) {
-        const suggestions = await fetchSpellingSuggestions(word).catch(() => []);
-        if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
-        setLookupCache(word, { status: "missing", suggestions });
-        renderSpellcheck("incorrect", word, suggestions);
+      if (results.some((result) => !result || result.error)) {
+        hideSpellcheck();
         return;
       }
 
-      if (!response.ok) throw new Error(`Dictionary responded with ${response.status}`);
+      const bad = firstInvalidToken(results);
+      if (!bad) {
+        renderSpellcheck("correct", word);
+        if (state.suggestIndex < 0) closeSuggestions();
+        return;
+      }
 
-      const data = await response.json();
-      if (request !== state.spellRequest || normalizeWord(els.input.value) !== word) return;
-      if (!Array.isArray(data) || !data.length) throw new Error("No dictionary entry was returned");
-
-      setLookupCache(word, { status: "ok", data });
-      renderSpellcheck("correct", word);
-      if (state.suggestIndex < 0) closeSuggestions();
+      renderSpellcheck("incorrect", bad.token, Array.isArray(bad.suggestions) ? bad.suggestions : []);
     } catch (error) {
       if (error && error.name === "AbortError") return;
       if (request === state.spellRequest && normalizeWord(els.input.value) === word) {
@@ -865,6 +1110,45 @@
     }
   }
 
+  /* Keep the verdict line honest for entries that are themselves
+     misspellings (Wiktionary records those, e.g. "dont"). */
+  function revealSpellVerdict(word, record, requestId) {
+    if (!els.spellcheck) return;
+    state.spellWord = word;
+
+    if (record.status !== "ok") {
+      renderSpellcheck("incorrect", word, record.suggestions || null);
+      return;
+    }
+
+    if (!record.misspelling) {
+      renderSpellcheck("correct", word);
+      if (state.suggestIndex < 0) closeSuggestions();
+      return;
+    }
+
+    if (Array.isArray(record.suggestions)) {
+      renderSpellcheck(
+        "incorrect",
+        word,
+        uniqueStrings([...correctionSuggestions(record), ...record.suggestions]).slice(0, 8),
+      );
+      return;
+    }
+
+    renderSpellcheck("incorrect", word, null);
+    fetchSpellingSuggestions(word)
+      .then((suggestions) => {
+        if (requestId !== state.searchId) return;
+        if (normalizeWord(els.input.value) !== word) return;
+        const merged = uniqueStrings([...correctionSuggestions(record), ...suggestions]).slice(0, 8);
+        const hit = getLookupCache(word);
+        if (hit && hit.status === "ok") setLookupCache(word, { ...hit, suggestions: merged });
+        renderSpellcheck("incorrect", word, merged);
+      })
+      .catch(() => {});
+  }
+
   async function search(raw, options = {}) {
     const { push = true, autoSpeak = true, scroll = true } = options;
     const word = normalizeWord(raw);
@@ -909,19 +1193,20 @@
     if (push) updateUrl(word, true);
     if (state.spellWord !== word) hideSpellcheck();
 
+    const tokens = splitPhrase(word);
+
     const cached = getLookupCache(word);
     if (cached) {
       if (cached.status === "missing") {
         state.spellWord = word;
-        renderSpellcheck("incorrect", word, null);
-        await renderNotFound(word, requestId, cached.suggestions || []);
+        renderSpellcheck("incorrect", word, cached.suggestions || null);
+        await renderNotFound(word, requestId, cached.suggestions || null);
       } else if (Array.isArray(cached.data) && cached.data.length) {
         if (requestId !== state.searchId) return;
         state.data = cached.data;
         const rendered = renderEntry(word, cached.data);
         if (!rendered) return;
-        state.spellWord = word;
-        renderSpellcheck("correct", word);
+        revealSpellVerdict(word, cached, requestId);
         pushRecent(word);
         els.result.setAttribute("aria-busy", "false");
         announce(`Showing the dictionary entry for ${word}.`);
@@ -935,52 +1220,44 @@
     if (scroll) maybeScrollToResult();
 
     try {
-      const response = await fetch(`${DICT_API}${encodeURIComponent(word)}`, {
-        signal: controller.signal,
-        headers: { Accept: "application/json" },
-      });
-
+      const record = await lookupWord(word, controller.signal);
       if (requestId !== state.searchId) return;
 
-      if (response.status === 404) {
-        let suggestions = null;
-        const hit = getLookupCache(word);
-        if (hit && hit.status === "missing" && Array.isArray(hit.suggestions)) {
-          suggestions = hit.suggestions;
-        } else {
-          suggestions = await fetchSpellingSuggestions(word).catch(() => []);
-          if (requestId !== state.searchId) return;
-          setLookupCache(word, { status: "missing", suggestions });
-        }
-        state.spellWord = word;
-        renderSpellcheck("incorrect", word, null);
-        await renderNotFound(word, requestId, suggestions);
+      if (record.status === "ok") {
+        state.data = record.data;
+        const rendered = renderEntry(word, record.data);
+        if (!rendered) return;
+
+        revealSpellVerdict(word, record, requestId);
+        pushRecent(word);
+        els.result.setAttribute("aria-busy", "false");
+        announce(`Showing the dictionary entry for ${word}.`);
+        if (autoSpeak && state.autoVoice) speak(word);
         return;
       }
 
-      if (!response.ok) {
-        throw new Error(`Dictionary responded with ${response.status}`);
+      /* A phrase such as "hi hello" rarely has its own entry. Rather than
+         showing an error, show every word in the phrase separately. */
+      if (tokens.length > 1) {
+        await renderPhraseResult(word, requestId, tokens, controller.signal);
+        if (requestId !== state.searchId) return;
+        pushRecent(word);
+        return;
       }
 
-      const data = await response.json();
-      if (requestId !== state.searchId) return;
-
-      if (!Array.isArray(data) || !data.length) {
-        throw new Error("No dictionary entry was returned");
+      let suggestions = null;
+      const hit = getLookupCache(word);
+      if (hit && hit.status === "missing" && Array.isArray(hit.suggestions)) {
+        suggestions = hit.suggestions;
+      } else {
+        suggestions = await fetchSpellingSuggestions(word).catch(() => []);
+        if (requestId !== state.searchId) return;
+        setLookupCache(word, { status: "missing", suggestions });
       }
-
-      setLookupCache(word, { status: "ok", data });
-      state.data = data;
-      const rendered = renderEntry(word, data);
-      if (!rendered) return;
 
       state.spellWord = word;
-      renderSpellcheck("correct", word);
-      pushRecent(word);
-      els.result.setAttribute("aria-busy", "false");
-      announce(`Showing the dictionary entry for ${word}.`);
-
-      if (autoSpeak && state.autoVoice) speak(word);
+      renderSpellcheck("incorrect", word, suggestions);
+      await renderNotFound(word, requestId, suggestions);
     } catch (error) {
       if (error && error.name === "AbortError") return;
       if (requestId !== state.searchId) return;
@@ -1087,6 +1364,148 @@
       </div>`;
     els.result.setAttribute("aria-busy", "false");
     announce(`The dictionary entry for ${word} could not be loaded.`);
+  }
+
+  /* ---------------------------------------------------------
+     Phrase results (for multi-word searches)
+     --------------------------------------------------------- */
+
+  function phrasePlaceholder(token, index) {
+    return `
+      <article class="phrase-card is-loading" id="phrase-part-${index}">
+        <div class="phrase-card-head">
+          <span class="phrase-word">${esc(token)}</span>
+          <span class="phrase-pos">looking up…</span>
+        </div>
+        <div class="sk sk-line w-90"></div>
+        <div class="sk sk-line w-70"></div>
+      </article>`;
+  }
+
+  function phraseCardMarkup(result, index) {
+    const token = result.token;
+    const id = `phrase-part-${index}`;
+
+    if (result.record && result.record.status === "ok") {
+      const meanings = collectMeanings(result.record.data);
+      const first = meanings[0];
+      const posList = meanings
+        .slice(0, 3)
+        .map((meaning) => meaning.partOfSpeech)
+        .join(" · ");
+      const definition = first && first.definitions[0] ? first.definitions[0].definition : "";
+      const example = first && first.definitions[0] ? first.definitions[0].example : "";
+      const flag = result.record.misspelling ? '<span class="phrase-flag">misspelling</span>' : "";
+
+      return `
+        <article class="phrase-card" id="${id}">
+          <div class="phrase-card-head">
+            <button class="phrase-word" type="button" data-word="${esc(token)}" title="Open the full entry for ${esc(token)}">${esc(token)}</button>
+            <span class="phrase-pos">${esc(posList || "entry")}${flag}</span>
+          </div>
+          <p class="phrase-def">${esc(definition)}</p>
+          ${example ? `<p class="phrase-example">“${esc(example)}”</p>` : ""}
+          <button class="phrase-open" type="button" data-word="${esc(token)}">
+            Open full entry
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </article>`;
+    }
+
+    if (result.error) {
+      return `
+        <article class="phrase-card is-missing" id="${id}">
+          <div class="phrase-card-head">
+            <span class="phrase-word">${esc(token)}</span>
+            <span class="phrase-pos">unavailable</span>
+          </div>
+          <p class="phrase-def">This word could not be checked just now.</p>
+          <button class="phrase-open" type="button" data-action="retry-search">
+            Try again
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+        </article>`;
+    }
+
+    const chips = (Array.isArray(result.suggestions) ? result.suggestions : [])
+      .filter((item) => item.toLowerCase() !== token.toLowerCase())
+      .slice(0, 3);
+
+    return `
+      <article class="phrase-card is-missing" id="${id}">
+        <div class="phrase-card-head">
+          <span class="phrase-word">${esc(token)}</span>
+          <span class="phrase-pos">no entry</span>
+        </div>
+        <p class="phrase-def">No dictionary entry for this word on its own.</p>
+        ${
+          chips.length
+            ? `<div class="phrase-suggestions">
+                 <span class="phrase-suggestions-label">Try</span>
+                 ${chips
+                   .map(
+                     (item) =>
+                       `<button class="suggestion-chip" type="button" data-word="${esc(item)}">${esc(item)}</button>`,
+                   )
+                   .join("")}
+               </div>`
+            : ""
+        }
+      </article>`;
+  }
+
+  function applyPhraseVerdict(word, results) {
+    state.spellWord = word;
+    const bad = firstInvalidToken(results);
+
+    if (!bad) {
+      renderSpellcheck("correct", word);
+      return;
+    }
+    if (bad.error && !Array.isArray(bad.suggestions)) {
+      hideSpellcheck();
+      return;
+    }
+
+    renderSpellcheck("incorrect", bad.token, Array.isArray(bad.suggestions) ? bad.suggestions : []);
+  }
+
+  async function renderPhraseResult(word, requestId, tokens, signal) {
+    els.result.setAttribute("aria-busy", "true");
+    announce(`No single entry was found for ${word}. Looking up each word.`);
+
+    els.result.innerHTML = `
+      <div class="phrase">
+        <header class="entry-head phrase-head">
+          <div class="entry-title">
+            <p class="entry-kicker">Phrase <span>·</span> ${tokens.length} ${plural(tokens.length, "word")}</p>
+            <h2 class="headword">${esc(word)}</h2>
+            <p class="phrase-sub">No single dictionary entry covers this phrase, so here is each word on its own.</p>
+          </div>
+          <div class="entry-actions">
+            <button class="listen-pill" type="button" data-action="speak" title="Hear this phrase">
+              <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
+              Listen
+            </button>
+          </div>
+        </header>
+        <div class="phrase-list">
+          ${tokens.map((token, index) => phrasePlaceholder(token, index)).join("")}
+        </div>
+        <p class="phrase-note">Open any word for its full entry, pronunciation and translations in 30 languages.</p>
+      </div>`;
+
+    const results = await lookupTokens(tokens, signal, (result, index) => {
+      if (requestId !== state.searchId) return;
+      const slot = document.getElementById(`phrase-part-${index}`);
+      if (slot) slot.outerHTML = phraseCardMarkup(result, index);
+    });
+
+    if (requestId !== state.searchId) return;
+
+    applyPhraseVerdict(word, results);
+    els.result.setAttribute("aria-busy", "false");
+    announce(`Showing separate entries for the words in ${word}.`);
   }
 
   /* ---------------------------------------------------------
@@ -1245,12 +1664,14 @@
     const saved = isSaved(word);
     const partCount = meanings.length;
     const origin = renderOrigin(entries);
+    const source = entries.map((entry) => entry && entry.source).find(Boolean);
+    const language = entries.map((entry) => entry && entry.language).find(Boolean) || "English";
 
     els.result.innerHTML = `
       <article class="entry" data-entry-word="${esc(word)}">
         <header class="entry-head">
           <div class="entry-title">
-            <p class="entry-kicker">English <span>·</span> ${partCount} ${plural(partCount, "part")} of speech</p>
+            <p class="entry-kicker">${esc(language)} <span>·</span> ${partCount} ${plural(partCount, "part")} of speech${source ? ` <span>·</span> via ${esc(source)}` : ""}</p>
             <h2 class="headword">${esc(word)}</h2>
             <div class="pron-row">
               ${phonetic ? `<span class="ipa" title="International Phonetic Alphabet">${esc(phonetic)}</span>` : ""}

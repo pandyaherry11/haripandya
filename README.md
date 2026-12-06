@@ -7,6 +7,10 @@
 The site root now hosts **Hari Dictionary** — an English dictionary with live spell
 check, IPA, voice pronunciation and meanings in 30 languages, with Gujarati first.
 
+- Definitions come from the Free Dictionary API, with **Wiktionary as a fallback**
+  for contractions, slang, names and newer words.
+- Multi-word searches such as “hi hello” fall back to **word-by-word results**
+  instead of showing an error.
 - `index.html`, `styles.css`, `app.js` — the dictionary app
 - `hari-dictionary.html` — standalone single-file build
 - Footer links to the original portfolio at `home.html`

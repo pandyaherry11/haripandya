@@ -1410,6 +1410,197 @@ html[data-theme="dark"] .curated-tag {
   font-size: 11px;
 }
 
+/* ---------- Phrase results (multi-word searches) ---------- */
+
+.phrase {
+  margin-top: 34px;
+  scroll-margin-top: 98px;
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.phrase-sub {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: var(--ink-faint);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.phrase .listen-pill {
+  flex: none;
+}
+
+.phrase-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.phrase-card {
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.phrase-card.is-loading {
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+
+.phrase-card.is-missing {
+  border-style: dashed;
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+
+.phrase-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.phrase-word {
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+button.phrase-word {
+  padding: 0;
+  text-underline-offset: 4px;
+}
+
+button.phrase-word:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.phrase-pos {
+  flex: none;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.phrase-flag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  letter-spacing: 0.04em;
+}
+
+.phrase-def {
+  max-width: 70ch;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.phrase-example {
+  max-width: 70ch;
+  margin-top: 7px;
+  padding-left: 11px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-faint);
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.phrase-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.phrase-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phrase-open .icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.18s ease;
+}
+
+.phrase-open:hover .icon {
+  transform: translateX(2px);
+}
+
+.phrase-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.phrase-suggestions-label {
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.phrase-note {
+  margin-top: 16px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .phrase .entry-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .phrase .entry-actions {
+    flex-direction: row;
+    padding-top: 0;
+  }
+
+  .phrase-card {
+    padding: 16px 15px 14px;
+  }
+
+  .phrase-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .phrase-word {
+    font-size: 22px;
+  }
+
+  .phrase-pos {
+    text-align: left;
+  }
+}
+
 /* ---------- Notices (not found / error) ---------- */
 
 .notice {
