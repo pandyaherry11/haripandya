@@ -33,6 +33,7 @@
   <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8.5 22h7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-3.5-3.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
@@ -127,6 +128,9 @@
             </button>
             <button class="icon-btn mic-btn" id="micBtn" type="button" aria-label="Search by voice" title="Say a word" hidden>
               <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+            </button>
+            <button class="icon-btn camera-btn" id="cameraBtn" type="button" aria-label="Scan a photo with the camera" title="Scan a photo">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
             </button>
             <button class="go-btn" type="submit">
               <span>Search</span>
@@ -223,6 +227,7 @@
     <div class="noscript">Hari Dictionary needs JavaScript to look up words. Please enable it and reload.</div>
   </noscript>
 
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js" crossorigin="anonymous"></script>
   <script src="app.js"></script>
 </body>
 </html>

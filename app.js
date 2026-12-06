@@ -253,6 +253,10 @@
     spellAbort: null,
     spellWord: "",
     lookupCache: new Map(),
+    cameraActive: false,
+    cameraStream: null,
+    cameraVideo: null,
+    cameraBusy: false,
   };
 
   const els = {
@@ -260,6 +264,7 @@
     input: $("#wordInput"),
     clearBtn: $("#clearBtn"),
     micBtn: $("#micBtn"),
+    cameraBtn: $("#cameraBtn"),
     suggestions: $("#suggestions"),
     searchAnchor: $(".search-anchor"),
     spellcheck: $("#spellcheck"),
@@ -347,7 +352,7 @@
     );
   }
 
-  function speak(text) {
+  function speak(text, langCode) {
     if (!text) return;
     if (!synth) {
       toast("This browser can't speak words aloud.");
@@ -356,15 +361,122 @@
     try {
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
+      const language = langCode || "en-US";
+      utterance.lang = language;
       utterance.rate = 0.92;
       utterance.pitch = 1;
       utterance.volume = 1;
-      const voice = pickEnglishVoice();
+      const voices = synth.voices || [];
+      const voice = voices.find((candidate) => candidate.lang && candidate.lang.toLowerCase().startsWith(`${language.toLowerCase().slice(0, 2)}-`)) || null;
       if (voice) utterance.voice = voice;
       synth.speak(utterance);
     } catch {
       toast("Pronunciation couldn't start. Try again.");
+    }
+  }
+
+  function setCameraActive(active) {
+    state.cameraActive = active;
+    const overlay = document.getElementById("cameraOverlay");
+    if (!overlay) return;
+    overlay.hidden = !active;
+    if (!active) {
+      state.cameraStream?.getTracks?.().forEach((track) => track.stop().catch(() => {}));
+      state.cameraStream = null;
+      state.cameraVideo = null;
+    }
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast("Camera is not available in this browser.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false,
+      });
+      state.cameraStream = stream;
+      if (state.cameraActive === false) {
+        // The overlay is not open yet; start it once the stream is ready.
+        state.cameraActive = true;
+        ensureCameraOverlay();
+        state.cameraVideo = overlayVideo();
+      }
+      const video = state.cameraVideo;
+      if (video) {
+        video.srcObject = stream;
+        await video.play().catch(() => {});
+      }
+    } catch {
+      state.cameraStream = null;
+      toast("Camera permission was denied or no camera is available.");
+    }
+  }
+
+  function stopCamera() {
+    state.cameraStream?.getTracks?.().forEach((track) => track.stop().catch(() => {}));
+    state.cameraStream = null;
+    const video = state.cameraVideo;
+    if (video) video.srcObject = null;
+    state.cameraVideo = null;
+    setCameraActive(false);
+  }
+
+  function ensureCameraOverlay() {
+    let overlay = document.getElementById("cameraOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "cameraOverlay";
+      overlay.hidden = true;
+      overlay.className = "camera-overlay";
+      overlay.innerHTML = `
+        <video class="camera-video" id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-hint">Point the camera at the text you want to read aloud.</div>
+        <button class="camera-close" type="button" id="cameraClose" aria-label="Close camera scan">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>`;
+      document.body.appendChild(overlay);
+    }
+    return overlay;
+  }
+
+  function overlayVideo() {
+    const overlay = document.getElementById("cameraOverlay");
+    if (!overlay) return null;
+    return overlay.querySelector("video");
+  }
+
+  async function scanPhotoAndSpeak() {
+    const video = state.cameraVideo;
+    if (!video || !video.videoWidth) {
+      toast("Camera is not ready yet.");
+      return;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      toast("This browser can't scan photos right now.");
+      return;
+    }
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    state.cameraBusy = true;
+    try {
+      const result = await window.Tesseract?.recognize?.(canvas, "eng");
+      state.cameraBusy = false;
+      const text = String(result?.data?.text || "").trim();
+      if (text) {
+        speak(text, "en");
+        toast("Scanned and read aloud.");
+      } else {
+        toast("No text was found in that photo.");
+      }
+    } catch {
+      state.cameraBusy = false;
+      toast("Photo scan is not available right now.");
     }
   }
 
@@ -442,6 +554,29 @@
         toast("Voice search is already starting. Try again.");
       }
     });
+
+    if (els.cameraBtn) {
+      els.cameraBtn.addEventListener("click", () => {
+        if (state.cameraBusy) return;
+        if (state.cameraActive) {
+          stopCamera();
+          return;
+        }
+        void startCamera();
+      });
+    }
+
+    const cameraClose = document.getElementById("cameraClose");
+    if (cameraClose) {
+      cameraClose.addEventListener("click", () => stopCamera());
+    }
+
+    const cameraOverlay = document.getElementById("cameraOverlay");
+    if (cameraOverlay) {
+      cameraOverlay.addEventListener("click", (event) => {
+        if (event.target === overlay || event.target.id === "cameraOverlay") stopCamera();
+      });
+    }
   }
 
   /* ---------------------------------------------------------
@@ -1741,6 +1876,7 @@
           ${curated ? '<span class="curated-tag" title="Hand-checked translation">curated</span>' : ""}
         </div>
         ${value}
+        ${known ? `<button class="lang-speaker" type="button" data-lang-speaker="${lang.code}" aria-label="Hear the ${esc(lang.name)} translation"><svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg></button>` : ""}
         <button class="lang-retry" type="button" data-retry-lang="${lang.code}" hidden>Retry</button>
       </div>`;
   }
@@ -2214,6 +2350,16 @@
       if (removeSaved) {
         event.preventDefault();
         toggleSaved(removeSaved.getAttribute("data-remove-saved"));
+        return;
+      }
+
+      const langSpeaker = target.closest("[data-lang-speaker]");
+      if (langSpeaker) {
+        event.preventDefault();
+        const code = langSpeaker.getAttribute("data-lang-speaker");
+        const cell = langSpeaker.closest(".lang-cell");
+        const valueEl = cell ? cell.querySelector("[data-lang-value]") : null;
+        speak(valueEl ? valueEl.textContent : "", code);
         return;
       }
 
