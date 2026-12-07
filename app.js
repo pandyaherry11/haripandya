@@ -1,5 +1,5 @@
 /* =========================================================
-   Hari Dictionary — dictionary logic
+   haripandya47 — dictionary logic
    Definitions: dictionaryapi.dev, then Wiktionary
    Suggestions: Datamuse
    Translations: Google Translate (dict-chrome-ex endpoint)
@@ -12,7 +12,7 @@
   const WIKT_API = "https://en.wiktionary.org/api/rest_v1/page/definition/";
   const SUG_API = "https://api.datamuse.com/sug";
   const TRANS_API = "https://clients5.google.com/translate_a/t";
-  const DEFAULT_TITLE = "Hari Dictionary — An English dictionary, out loud";
+  const DEFAULT_TITLE = "haripandya47 — An English dictionary, out loud";
   const DEFAULT_VISIBLE_LANGS = 10;
   const MAX_TRANSLATION_CACHE = 120;
   const TRANSLATION_CONCURRENCY = 4;
@@ -1338,7 +1338,7 @@
      --------------------------------------------------------- */
 
   function updateDocumentTitle(word) {
-    document.title = word ? `${word} — Hari Dictionary` : DEFAULT_TITLE;
+    document.title = word ? `${word} — haripandya47` : DEFAULT_TITLE;
   }
 
   function updateUrl(word, push) {
