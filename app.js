@@ -234,6 +234,7 @@
     saved: [],
     theme: "light",
     autoVoice: true,
+    speakLang: "en",
     translations: {},
     panel: null,
     searchId: 0,
@@ -376,6 +377,11 @@
     el: "el",
     he: "he",
     tr: "tr",
+    es: "es-ES",
+    fr: "fr-FR",
+    de: "de-DE",
+    it: "it-IT",
+    pt: "pt-PT",
   };
 
   function scriptLanguageForWord(text) {
@@ -975,12 +981,78 @@
       .trim();
   }
 
-  /* Wiktionary returns HTML definitions grouped by language and part of
-     speech. Keep English first, use language-neutral symbols only when no
-     English entry exists, then reshape the result into the same structure
-     the primary API uses. */
+  /* Wiktionary answers can come back keyed by several languages at once
+     (en, fr, ha, ...) with each block naming its own language. Collect every
+     block instead of only the English bucket so real foreign words — Spanish,
+     Hindi, Gujarati, ... — still resolve instead of falling through to "No
+     entry". */
+  function collectWiktionaryBlocks(payload) {
+    const blocks = [];
+    const visit = (value) => {
+      if (!value) return;
+      if (Array.isArray(value)) {
+        for (const block of value) {
+          if (block && typeof block === "object") blocks.push(block);
+        }
+        return;
+      }
+      if (typeof value === "object") {
+        for (const child of Object.values(value)) visit(child);
+      }
+    };
+    visit(payload);
+    return blocks;
+  }
+
+  function langCodeForLanguage(name) {
+    const key = String(name || "").trim().toLowerCase();
+    const map = {
+      english: "en",
+      spanish: "es",
+      french: "fr",
+      german: "de",
+      italian: "it",
+      portuguese: "pt",
+      hindi: "hi",
+      gujarati: "gu",
+      bengali: "bn",
+      punjabi: "pa",
+      tamil: "ta",
+      telugu: "te",
+      kannada: "kn",
+      malayalam: "ml",
+      marathi: "mr",
+      urdu: "ur",
+      arabic: "ar",
+      persian: "fa",
+      farsi: "fa",
+      swahili: "sw",
+      thai: "th",
+      vietnamese: "vi",
+      indonesian: "id",
+      japanese: "ja",
+      chinese: "zh",
+      mandarin: "zh",
+      korean: "ko",
+      russian: "ru",
+      greek: "el",
+      turkish: "tr",
+      hebrew: "he",
+    };
+    return map[key] || "";
+  }
+
+  function languageCodeOf(entries) {
+    const entry = Array.isArray(entries) ? entries[0] : null;
+    const name = String((entry && entry.language) || "English");
+    const direct = String((entry && entry.langCode) || "").trim().toLowerCase();
+    const code = String(direct || langCodeForLanguage(name) || name || "en").toLowerCase();
+    if (!code || code === "tl" || code === "translingual") return "en";
+    return code;
+  }
+
   function convertWiktionary(term, payload) {
-    const blocks = Array.isArray(payload && payload.en) ? payload.en : [];
+    const blocks = collectWiktionaryBlocks(payload);
 
     const build = (sourceBlocks) => {
       const groups = new Map();
@@ -1031,6 +1103,22 @@
       result = build(blocks.filter((block) => block && block.language === "Translingual"));
     }
 
+    if (!result.meanings.length) {
+      /* Real words in other languages — Spanish, Hindi, Gujarati, ... — live in
+         the same Wiktionary. Keep them instead of falling through to "No
+         entry" when English has nothing. */
+      for (const block of blocks) {
+        if (!block || !block.language) continue;
+        if (block.language === "English" || block.language === "Translingual") continue;
+        const candidate = build([block]);
+        if (candidate.meanings.length) {
+          language = block.language;
+          result = candidate;
+          break;
+        }
+      }
+    }
+
     if (!result.meanings.length) return [];
 
     return [
@@ -1038,6 +1126,7 @@
         word: term,
         source: "Wiktionary",
         language,
+        langCode: langCodeForLanguage(language),
         misspelling: result.misspellings > 0 && result.misspellings * 2 >= result.total,
         correction: result.correction,
         meanings: result.meanings,
@@ -1094,7 +1183,7 @@
     try {
       const data = await fetchWiktionary(word, signal);
       if (data) {
-        const record = { status: "ok", data, misspelling: entryIsMisspelling(data) };
+        const record = { status: "ok", data, misspelling: entryIsMisspelling(data), language: data[0]?.language, langCode: data[0]?.langCode };
         setLookupCache(word, record);
         return record;
       }
@@ -1399,13 +1488,14 @@
       } else if (Array.isArray(cached.data) && cached.data.length) {
         if (requestId !== state.searchId) return;
         state.data = cached.data;
+        state.speakLang = languageCodeOf(cached.data);
         const rendered = renderEntry(word, cached.data);
         if (!rendered) return;
         revealSpellVerdict(word, cached, requestId);
         pushRecent(word);
         els.result.setAttribute("aria-busy", "false");
         announce(`Showing the dictionary entry for ${word}.`);
-        if (autoSpeak && state.autoVoice) speak(word);
+        if (autoSpeak && state.autoVoice) speak(word, state.speakLang);
       }
       if (scroll) maybeScrollToResult();
       return;
@@ -1420,6 +1510,7 @@
 
       if (record.status === "ok") {
         state.data = record.data;
+        state.speakLang = languageCodeOf(record.data);
         const rendered = renderEntry(word, record.data);
         if (!rendered) return;
 
@@ -1427,7 +1518,7 @@
         pushRecent(word);
         els.result.setAttribute("aria-busy", "false");
         announce(`Showing the dictionary entry for ${word}.`);
-        if (autoSpeak && state.autoVoice) speak(word);
+        if (autoSpeak && state.autoVoice) speak(word, state.speakLang);
         return;
       }
 
@@ -2471,7 +2562,7 @@
         const action = actionButton.getAttribute("data-action");
         if (action === "speak") {
           event.preventDefault();
-          speak(state.word);
+          speak(state.word, state.speakLang);
           return;
         }
         if (action === "save") {
