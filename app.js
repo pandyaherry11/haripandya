@@ -1038,6 +1038,8 @@
       greek: "el",
       turkish: "tr",
       hebrew: "he",
+      chavacano: "es",
+      ladino: "es",
     };
     return map[key] || "";
   }
