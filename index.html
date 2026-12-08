@@ -1,242 +1,87 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>haripandya47 — An English dictionary, out loud</title>
-  <meta name="description" content="A proper English dictionary with live spell check, meanings, IPA, voice pronunciation and translations in 30 languages.">
-  <meta name="author" content="Hari Pandya">
-  <meta name="theme-color" content="#f5f0e6">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23211d17'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23f5f0e6' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("hari.theme.v1") || localStorage.getItem("lexica.theme.v1");
-        if (saved) {
-          try { saved = JSON.parse(saved); } catch (error) {}
-        }
-        var theme = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#14110c" : "#f4efe5");
-      } catch (error) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HariPandya — All Apps</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="All Apps">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #fff;
+  padding: 32px 20px 48px;
+}
+.wrap { max-width: 900px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 28px; }
+h1 { font-size: 2rem; margin-bottom: 8px; }
+.sub { opacity: 0.85; font-size: 0.95rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+.app {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+  transition: all 0.2s;
+}
+.app:hover { background: rgba(255,255,255,0.3); transform: translateY(-4px); }
+.app:active { transform: translateY(0); }
+.icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+}
+.name { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+.desc { font-size: 0.78rem; opacity: 0.8; line-height: 1.4; min-height: 34px; }
+.hint {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  background: rgba(0,0,0,0.2);
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+code { background: rgba(0,0,0,0.25); padding: 2px 6px; border-radius: 5px; }
+</style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8.5 22h7"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-3.5-3.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
-    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L13 5v14l-5.5-4.5H4z"/><path d="m17 9 4 6M21 9l-4 6"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.3 4.6"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.6 2.6 4.9-5.4"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.4 6.3"/><path d="M20 4v7h-7"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/><path d="M5.2 7.5a15 15 0 0 0 13.6 0M5.2 16.5a15 15 0 0 1 13.6 0"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="brand-row">
-      <a class="brand" href="./">
-        <span class="brand-mark">H</span>
-        <span class="brand-name">haripandya47</span>
-        <span class="sr-only"> home</span>
-      </a>
-      <a class="ghost-btn" href="home.html" target="_blank" rel="noopener" title="Hari Pandya — portfolio" aria-label="Hari Pandya — portfolio">
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        <span>Portfolio</span>
-      </a>
-      <a class="ghost-btn" href="apps.html" title="All HariPandya apps" aria-label="All HariPandya apps">
-        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
-        <span>All Apps</span>
-      </a>
-
-    </div>
-    <div class="topbar-actions">
-      <button class="ghost-btn auto-voice-btn" id="autoVoiceBtn" type="button" aria-label="Auto voice, currently on" aria-pressed="true" title="Auto-pronounce: on">
-        <svg class="icon icon-voice-on" aria-hidden="true"><use href="#i-speaker"/></svg>
-        <svg class="icon icon-voice-off" aria-hidden="true"><use href="#i-speaker-off"/></svg>
-        <span>Auto voice</span>
-      </button>
-      <button class="ghost-btn" id="randomBtn" type="button" title="Discover a random word">
-        <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
-        <span>Surprise me</span>
-      </button>
-      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Toggle theme">
-        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
-    </div>
+<div class="wrap">
+  <header>
+    <h1>📱 HariPandya Apps</h1>
+    <div class="sub">सारी ऐप एक जगह — Dictionary, Typo Highlighter, App और भी बहुत कुछ</div>
   </header>
-
-  <main class="layout">
-    <section class="main-col" aria-label="Dictionary">
-      <div class="hero" id="hero">
-        <p class="eyebrow"><span class="eyebrow-star">✳</span> An English dictionary, out loud</p>
-        <h1>Look it up.<br><em>Hear it live.</em></h1>
-        <p class="hero-sub">Meanings, phonetics, a voice for every word — and its meaning in <strong>30 languages</strong>.</p>
-        <p class="hero-langs" aria-label="Languages include Gujarati, Hindi, Urdu, Japanese and 26 more">
-          <span class="lang-chip" lang="gu">ગુજરાતી</span>
-          <span class="lang-chip" lang="hi">हिन्दी</span>
-          <span class="lang-sep" aria-hidden="true">·</span>
-          <span class="lang-chip" lang="ur" dir="rtl">اردو</span>
-          <span class="lang-sep" aria-hidden="true">·</span>
-          <span class="lang-chip" lang="ja">日本語</span>
-          <span class="more-langs">+ 26 more languages</span>
-        </p>
-      </div>
-
-      <div class="search-zone">
-        <div class="search-anchor">
-          <form class="searchbar" id="searchForm" role="search" novalidate>
-            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input
-              id="wordInput"
-              class="word-input"
-              type="text"
-              name="word"
-              placeholder="Type any English word…"
-              aria-label="Search for an English word"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              enterkeyhint="search"
-              role="combobox"
-              aria-haspopup="listbox"
-              aria-expanded="false"
-              aria-controls="suggestions"
-              aria-autocomplete="list"
-            >
-            <button class="icon-btn clear-btn" id="clearBtn" type="button" aria-label="Clear search" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
-            </button>
-            <button class="icon-btn mic-btn" id="micBtn" type="button" aria-label="Search by voice" title="Say a word" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
-            </button>
-            <button class="icon-btn camera-btn" id="cameraBtn" type="button" aria-label="Scan a photo with the camera" title="Scan a photo">
-              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
-            </button>
-            <button class="go-btn" type="submit">
-              <span>Search</span>
-              <kbd class="go-kbd">↵</kbd>
-            </button>
-          </form>
-          <div class="suggestions" id="suggestions" role="listbox" aria-label="Word suggestions" hidden></div>
-          <p class="spellcheck is-empty" id="spellcheck" role="status" aria-live="polite" aria-atomic="true"></p>
-        </div>
-
-        <div class="quick-links" aria-label="Suggested words">
-          <span class="quick-label">Wander</span>
-          <button type="button" class="quick-chip" data-word="serendipity">serendipity</button>
-          <button type="button" class="quick-chip" data-word="ephemeral">ephemeral</button>
-          <button type="button" class="quick-chip" data-word="eloquent">eloquent</button>
-          <button type="button" class="quick-chip" data-word="petrichor">petrichor</button>
-        </div>
-      </div>
-
-      <section class="result" id="result" aria-label="Dictionary result"></section>
-      <p class="sr-only" id="resultStatus" role="status" aria-live="polite"></p>
-
-      <div id="discovery" class="discovery">
-        <div class="section-head">
-          <div>
-            <h2>Wander through words</h2>
-            <p>Six lovely places to begin.</p>
-          </div>
-          <button class="text-btn" id="shuffleDiscover" type="button">
-            Shuffle
-            <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>
-          </button>
-        </div>
-        <div class="discover-grid" id="discoverGrid"></div>
-        <p class="tip"><kbd>/</kbd> jumps to the search bar. <span class="tip-sep">·</span> Press <kbd>Enter</kbd> to hear a word.</p>
-      </div>
-    </section>
-
-    <aside class="sidebar" aria-label="Discover">
-      <section class="side-card wotd" id="wotdCard">
-        <h2 class="side-title">
-          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
-          Word of the day
-        </h2>
-        <div id="wotdBody"></div>
-      </section>
-
-      <section class="side-card" id="recentCard" hidden>
-        <div class="side-head">
-          <h2 class="side-title">
-            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-            Recently explored
-          </h2>
-          <button class="mini-btn" id="clearRecent" type="button">Clear</button>
-        </div>
-        <div class="chip-row" id="recentList"></div>
-      </section>
-
-      <section class="side-card" id="savedCard" hidden>
-        <div class="side-head">
-          <h2 class="side-title">
-            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
-            Saved words
-          </h2>
-          <span class="side-count" id="savedCount"></span>
-        </div>
-        <ul class="saved-list" id="savedList"></ul>
-      </section>
-
-      <p class="side-note">
-        Definitions from the <a href="https://dictionaryapi.dev" target="_blank" rel="noopener noreferrer">Free Dictionary API</a>
-        and <a href="https://en.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>.
-        Word translations by <a href="https://translate.google.com" target="_blank" rel="noopener noreferrer">Google Translate</a>.
-        Pronunciations use your browser's voice.
-      </p>
-    </aside>
-  </main>
-
-  <footer class="footer">
-    <p><span class="brand-mark small">H</span> haripandya47 — made for word lovers.</p>
-    <p class="footer-fine">
-      <a class="footer-link" href="home.html" title="Hari Pandya — portfolio">
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        <span>Portfolio</span>
-      </a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a class="footer-link" href="apps.html" title="All HariPandya apps">
-        <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
-        <span>All Apps</span>
-      </a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <span>Voice playback works best in English.</span>
-    </p>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <noscript>
-    <div class="noscript">haripandya47 needs JavaScript to look up words. Please enable it and reload.</div>
-  </noscript>
-
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js" crossorigin="anonymous"></script>
-  <script src="app.js"></script>
+  <div class="grid" id="grid"></div>
+  <div class="hint">नई ऐप जोड़ने के लिये <code>apps-data.js</code> में <code>APPS</code> सूची में एक लाइन जोड़ें।</div>
+</div>
+<script src="apps-data.js"></script>
+<script>
+const grid = document.getElementById('grid');
+APPS.forEach(function(a){
+  const el = document.createElement('a');
+  el.className = 'app';
+  el.href = a.url;
+  el.innerHTML = '<div class="icon" style="background:' + a.color + '">' + a.icon + '</div>' +
+                 '<div class="name">' + a.title + '</div>' +
+                 '<div class="desc">' + a.desc + '</div>';
+  grid.appendChild(el);
+});
+</script>
 </body>
 </html>
