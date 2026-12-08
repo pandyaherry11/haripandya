@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HariPandya App</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HariPandya">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  padding: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.2);
+  max-width: 400px;
+  width: 100%;
+}
+h1 { font-size: 2rem; margin-bottom: 12px; font-weight: 700; }
+.platform {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+.btn-group { display: flex; flex-direction: column; gap: 14px; }
+button {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+button:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+button.mac { border-left: 5px solid #ff9500; }
+button.ios { border-left: 5px solid #007aff; }
+.status {
+  margin-top: 28px;
+  font-size: 0.95rem;
+  opacity: 0.95;
+  background: rgba(0,0,0,0.2);
+  padding: 12px 20px;
+  border-radius: 12px;
+  display: inline-block;
+}
+.note {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>HariPandya App</h1>
+  <div class="platform" id="platform">चल रहा है...</div>
+  <div class="btn-group">
+    <button class="mac" onclick="setTarget('macOS')">macOS (Mac App)</button>
+    <button class="ios" onclick="setTarget('iOS')">iOS (iPhone App)</button>
+  </div>
+  <div class="status" id="status">कोई टारगेट सेलेक्ट नहीं किया</div>
+  <div class="note">कोई Xcode या Unity ज़रूरी नहीं। सीधे वेबसाइट पर खुलेगा।</div>
+</div>
+<script>
+function getPlatform(){
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
+  if (/Mac/.test(ua)) return 'macOS';
+  return 'अन्य';
+}
+document.getElementById('platform').textContent = 'चल रहा है: ' + getPlatform();
+function setTarget(target){
+  document.getElementById('status').textContent = 'टारगेट सेट: ' + target;
+}
+</script>
+</body>
+</html>
