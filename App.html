@@ -57,6 +57,7 @@ button.mac { border-left: 5px solid #ff9500; }
 button.ios { border-left: 5px solid #007aff; }
 button.web { border-left: 5px solid #34c759; }
 button.file { border-left: 5px solid #ffe13e; }
+button.hub { border-left: 5px solid #bf5af2; }
 .status {
   margin-top: 28px;
   font-size: 0.95rem;
@@ -83,6 +84,7 @@ button.file { border-left: 5px solid #ffe13e; }
     <button class="ios" onclick="setTarget('iOS')">iOS (iPhone App)</button>
     <button class="web" onclick="openApp()">Open Typo Highlighter</button>
     <button class="file" onclick="document.getElementById('fileInput').click()">Choose File (local HTML)</button>
+    <button class="hub" onclick="openHub()">All Apps (App Launcher)</button>
     <input type="file" id="fileInput" accept=".html,text/html" style="display:none" onchange="openLocalFile(this)">
   </div>
   <div class="status" id="status">कोई टारगेट सेलेक्ट नहीं किया</div>
@@ -103,6 +105,10 @@ function setTarget(target){
 function openApp(){
   document.getElementById('status').textContent = 'टारगेट सेट: Web App (Typo Highlighter)';
   window.location.href = APP_URL;
+}
+function openHub(){
+  document.getElementById('status').textContent = 'सारी ऐप खोली जा रही हैं...';
+  window.location.href = 'apps.html';
 }
 function openLocalFile(input){
   const file = input.files && input.files[0];
