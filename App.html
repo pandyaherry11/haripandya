@@ -55,6 +55,8 @@ button:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); 
 button:active { transform: translateY(0); }
 button.mac { border-left: 5px solid #ff9500; }
 button.ios { border-left: 5px solid #007aff; }
+button.web { border-left: 5px solid #34c759; }
+button.file { border-left: 5px solid #ffe13e; }
 .status {
   margin-top: 28px;
   font-size: 0.95rem;
@@ -79,11 +81,15 @@ button.ios { border-left: 5px solid #007aff; }
   <div class="btn-group">
     <button class="mac" onclick="setTarget('macOS')">macOS (Mac App)</button>
     <button class="ios" onclick="setTarget('iOS')">iOS (iPhone App)</button>
+    <button class="web" onclick="openApp()">Open Typo Highlighter</button>
+    <button class="file" onclick="document.getElementById('fileInput').click()">Choose File (local HTML)</button>
+    <input type="file" id="fileInput" accept=".html,text/html" style="display:none" onchange="openLocalFile(this)">
   </div>
   <div class="status" id="status">कोई टारगेट सेलेक्ट नहीं किया</div>
   <div class="note">कोई Xcode या Unity ज़रूरी नहीं। सीधे वेबसाइट पर खुलेगा।</div>
 </div>
 <script>
+const APP_URL = 'typo-highlighter.html';
 function getPlatform(){
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
@@ -93,6 +99,19 @@ function getPlatform(){
 document.getElementById('platform').textContent = 'चल रहा है: ' + getPlatform();
 function setTarget(target){
   document.getElementById('status').textContent = 'टारगेट सेट: ' + target;
+}
+function openApp(){
+  document.getElementById('status').textContent = 'टारगेट सेट: Web App (Typo Highlighter)';
+  window.location.href = APP_URL;
+}
+function openLocalFile(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('status').textContent = 'फ़ाइल खोली जा रही है: ' + file.name;
+  const win = window.open(url, '_blank');
+  if (!win) window.location.href = url;
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
 }
 </script>
 </body>
