@@ -1,6 +1,5 @@
 // यहीं नई ऐप जोड़ें: { icon, title, desc, url, color }
 const APPS = [
-  { icon: '✍️', title: 'Typing Testing', desc: 'Spelling + grammar checker और typing test', url: 'typo-highlighter.html', color: '#ff9500' },
   { icon: '📖', title: 'Hari Dictionary', desc: '30 भाषाओं में मतलब, IPA और आवाज़', url: 'dictionary.html', color: '#34c759' },
   { icon: '📕', title: 'Dictionary (Offline)', desc: 'सिंगल-फ़ाइल शब्दकोश, बिना इंटरनेट', url: 'hari-dictionary.html', color: '#5ac8fa' },
   { icon: '📱', title: 'HariPandya App', desc: 'मुख्य ऐप — macOS / iOS / Open / Choose File', url: 'App.html', color: '#af52de' },

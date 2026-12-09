@@ -55,7 +55,6 @@ button:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); 
 button:active { transform: translateY(0); }
 button.mac { border-left: 5px solid #ff9500; }
 button.ios { border-left: 5px solid #007aff; }
-button.web { border-left: 5px solid #34c759; }
 button.file { border-left: 5px solid #ffe13e; }
 button.hub { border-left: 5px solid #bf5af2; }
 .status {
@@ -82,7 +81,6 @@ button.hub { border-left: 5px solid #bf5af2; }
   <div class="btn-group">
     <button class="mac" onclick="setTarget('macOS')">macOS (Mac App)</button>
     <button class="ios" onclick="setTarget('iOS')">iOS (iPhone App)</button>
-    <button class="web" onclick="openApp()">Open Typo Highlighter</button>
     <button class="file" onclick="document.getElementById('fileInput').click()">Choose File (local HTML)</button>
     <button class="hub" onclick="openHub()">All Apps (App Launcher)</button>
     <input type="file" id="fileInput" accept=".html,text/html" style="display:none" onchange="openLocalFile(this)">
@@ -91,7 +89,6 @@ button.hub { border-left: 5px solid #bf5af2; }
   <div class="note">कोई Xcode या Unity ज़रूरी नहीं। सीधे वेबसाइट पर खुलेगा।</div>
 </div>
 <script>
-const APP_URL = 'typo-highlighter.html';
 function getPlatform(){
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
@@ -101,10 +98,6 @@ function getPlatform(){
 document.getElementById('platform').textContent = 'चल रहा है: ' + getPlatform();
 function setTarget(target){
   document.getElementById('status').textContent = 'टारगेट सेट: ' + target;
-}
-function openApp(){
-  document.getElementById('status').textContent = 'टारगेट सेट: Web App (Typo Highlighter)';
-  window.location.href = APP_URL;
 }
 function openHub(){
   document.getElementById('status').textContent = 'सारी ऐप खोली जा रही हैं...';

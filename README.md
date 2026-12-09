@@ -2,19 +2,23 @@
 
 **Live:** https://pandyaherry11.github.io/haripandya/ (GitHub Pages)
 
-## Hari Dictionary — site root
+## Site root — All Apps launcher
 
-The site root now hosts **Hari Dictionary** — an English dictionary with live spell
-check, IPA, voice pronunciation and meanings in 30 languages, with Gujarati first.
+The site root (`index.html`) hosts the **HariPandya All Apps** launcher. The cards
+come from `apps-data.js` — add or remove one line there to update both `index.html`
+and `apps.html`.
 
-- Definitions come from the Free Dictionary API, with **Wiktionary as a fallback**
-  for contractions, slang, names and newer words.
-- Multi-word searches such as “hi hello” fall back to **word-by-word results**
-  instead of showing an error.
-- `index.html`, `styles.css`, `app.js` — the dictionary app
-- `hari-dictionary.html` — standalone single-file build
-- Footer links to the original portfolio at `home.html`
-- Instagram: [@hari_pandya](https://instagram.com/hari_pandya)
+Current apps:
+
+- `dictionary.html` — Hari Dictionary (30 languages, IPA, voice, Wiktionary fallback)
+- `hari-dictionary.html` — standalone single-file dictionary build
+- `App.html` — HariPandya app (macOS / iOS / Choose File / All Apps)
+- `fastshare/index.html` — FastShare PWA
+- `shabd-rush/index.html` — Shabd Rush word game
+- `share.html` — share links and tools
+- `home.html` — original Hari Pandya portfolio
+
+Instagram: [@hari_pandya](https://instagram.com/hari_pandya)
 
 ## Original portfolio
 
@@ -30,7 +34,10 @@ The original Hari Pandya portfolio is preserved at **`home.html`**, along with i
 ## Files
 
 ```
-index.html            → Hari Dictionary (site root)
+index.html            → All Apps launcher (site root)
+apps.html             → All Apps launcher (alternate URL)
+apps-data.js          → app card list (single source of truth)
+dictionary.html       → Hari Dictionary app
 home.html             → original portfolio page
 styles.css            → dictionary design, light/dark theme
 app.js                → dictionary search, voice, history, translations
@@ -45,8 +52,9 @@ script.js             → original portfolio interactions
 Option 1 — file ko browser me kholo:
 
 ```bash
-open index.html   # Hari Dictionary
-open home.html    # original portfolio
+open index.html      # All Apps launcher
+open dictionary.html # Hari Dictionary
+open home.html       # original portfolio
 ```
 
 Option 2 — local server (better, kyunki fonts aur paths sahi load hote hain):
@@ -60,7 +68,8 @@ python3 -m http.server 8000
 
 | Kya badalna hai | Kahan |
 | --- | --- |
-| Dictionary app | `index.html`, `styles.css`, `app.js` |
+| Apps list (cards) | `apps-data.js` |
+| Dictionary app | `dictionary.html`, `styles.css`, `app.js` |
 | Naam, intro, tagline | `home.html` → hero section |
 | About text aur skills | `home.html` → `#about` |
 | Services | `home.html` → `#services` |
