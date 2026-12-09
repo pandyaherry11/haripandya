@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haripandya.com/sitemap.xml
+Sitemap: https://pandyaherry11.github.io/haripandya/sitemap.xml

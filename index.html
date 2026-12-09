@@ -1,87 +1,206 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HariPandya — All Apps</title>
+<title>HariPandya Apps — All apps, one place</title>
+<meta name="description" content="HariPandya ka personal app suite — 30+ languages dictionary, offline tools, FastShare, Shabd Rush aur portfolio. Ek clean, fast dashboard mein sab apps.">
+<meta name="author" content="Hari Pandya">
+<meta name="theme-color" content="#07070c">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="HariPandya Apps">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="All Apps">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  color: #fff;
-  padding: 32px 20px 48px;
-}
-.wrap { max-width: 900px; margin: 0 auto; }
-header { text-align: center; margin-bottom: 28px; }
-h1 { font-size: 2rem; margin-bottom: 8px; }
-.sub { opacity: 0.85; font-size: 0.95rem; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 16px;
-}
-.app {
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 20px;
-  padding: 24px 16px;
-  text-align: center;
-  text-decoration: none;
-  color: #fff;
-  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
-  transition: all 0.2s;
-}
-.app:hover { background: rgba(255,255,255,0.3); transform: translateY(-4px); }
-.app:active { transform: translateY(0); }
-.icon {
-  width: 64px; height: 64px;
-  margin: 0 auto 14px;
-  border-radius: 18px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 2rem;
-  box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
-}
-.name { font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
-.desc { font-size: 0.78rem; opacity: 0.8; line-height: 1.4; min-height: 34px; }
-.hint {
-  margin-top: 28px;
-  text-align: center;
-  font-size: 0.8rem;
-  opacity: 0.75;
-  background: rgba(0,0,0,0.2);
-  padding: 14px 18px;
-  border-radius: 12px;
-}
-code { background: rgba(0,0,0,0.25); padding: 2px 6px; border-radius: 5px; }
-</style>
+<meta name="apple-mobile-web-app-title" content="HariPandya Apps">
+<link rel="canonical" href="https://pandyaherry11.github.io/haripandya/">
+
+<!-- Open Graph / social preview -->
+<meta property="og:title" content="HariPandya Apps — All apps, one place">
+<meta property="og:description" content="Dictionary, offline tools, FastShare, games aur portfolio — sab ek clean dashboard mein.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HariPandya Apps">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:url" content="https://pandyaherry11.github.io/haripandya/">
+<meta property="og:image" content="https://pandyaherry11.github.io/haripandya/assets/hari-pandya-720.jpg">
+<meta property="og:image:alt" content="Hari Pandya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HariPandya Apps — All apps, one place">
+<meta name="twitter:description" content="Dictionary, offline tools, FastShare, games aur portfolio — sab ek clean dashboard mein.">
+<meta name="twitter:image" content="https://pandyaherry11.github.io/haripandya/assets/hari-pandya-720.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'%3EHP%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="launcher.css">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("hp-apps-theme");
+      var theme = saved === "light" || saved === "dark"
+        ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f7f6fb" : "#07070c");
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "HariPandya Apps",
+    "url": "https://pandyaherry11.github.io/haripandya/",
+    "description": "A personal app suite with a 30+ language dictionary, offline tools, file sharing, games and portfolio.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "HariPandya",
+      "url": "https://pandyaherry11.github.io/haripandya/"
+    }
+  }
+</script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>📱 HariPandya Apps</h1>
-    <div class="sub">सारी ऐप एक जगह — Dictionary, App और भी बहुत कुछ</div>
-  </header>
-  <div class="grid" id="grid"></div>
-  <div class="hint">नई ऐप जोड़ने के लिये <code>apps-data.js</code> में <code>APPS</code> सूची में एक लाइन जोड़ें।</div>
+<a class="skip-link" href="#apps">Skip to apps</a>
+
+<div class="page-bg" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="grid-lines"></span>
 </div>
-<script src="apps-data.js"></script>
-<script>
-const grid = document.getElementById('grid');
-APPS.forEach(function(a){
-  const el = document.createElement('a');
-  el.className = 'app';
-  el.href = a.url;
-  el.innerHTML = '<div class="icon" style="background:' + a.color + '">' + a.icon + '</div>' +
-                 '<div class="name">' + a.title + '</div>' +
-                 '<div class="desc">' + a.desc + '</div>';
-  grid.appendChild(el);
-});
-</script>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="HariPandya Apps — home">
+      <span class="brand-mark" aria-hidden="true">HP</span>
+      <span class="brand-text">HariPandya <span>Apps</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#apps" aria-current="page">Apps</a>
+      <a href="home.html">Portfolio</a>
+      <a href="https://github.com/pandyaherry11" target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span> Personal app suite</div>
+
+      <h1 id="hero-title">All your apps.<br><span class="gradient-text">One beautiful place.</span></h1>
+
+      <p class="hero-sub">
+        Dictionary se lekar games tak — HariPandya ka poora app suite, ek clean aur fast
+        dashboard mein. Sab kuch ek click door.
+      </p>
+
+      <div class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4.5 4.5"/>
+        </svg>
+        <input id="app-search" type="search" placeholder="Search apps — dictionary, game, tools…" aria-label="Search apps" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </div>
+
+      <div class="hero-meta">
+        <span><strong id="stat-apps">7</strong> apps</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span><strong id="stat-categories">4</strong> categories</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>30+ languages</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="apps-section" id="apps" aria-labelledby="apps-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="apps-title">App library</h2>
+          <p class="section-sub" id="apps-summary" aria-live="polite">7 apps across 4 categories</p>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter apps by category"></div>
+      </div>
+
+      <div class="app-grid" id="app-grid"></div>
+
+      <div class="empty" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="m16 16 4.5 4.5"/>
+          </svg>
+        </div>
+        <h3>Koi app nahi mila</h3>
+        <p>Search ya filter badal ke dobara try karein.</p>
+        <button class="btn btn-ghost" id="empty-reset" type="button">Clear filters</button>
+      </div>
+
+      <noscript>
+        <p class="noscript">Apps dekhne ke liye JavaScript enable karein.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="creator-section" aria-labelledby="creator-title">
+    <div class="container">
+      <div class="creator-card">
+        <div class="creator-avatar">
+          <img src="assets/hari-pandya-720.jpg" alt="Hari Pandya" width="64" height="64" loading="lazy">
+        </div>
+        <div class="creator-copy">
+          <p class="creator-eyebrow">Behind the apps</p>
+          <h2 id="creator-title">Built by Hari Pandya</h2>
+          <p>Developer &amp; designer — fast, accessible aur beautiful digital experiences banata hoon. Yeh dashboard un sab chhote tools ka ghar hai.</p>
+        </div>
+        <div class="creator-actions">
+          <a class="btn btn-primary" href="home.html">
+            View portfolio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/pandyaherry11" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2026</span> HariPandya. All apps, one place.</p>
+    <div class="footer-links">
+      <a href="home.html">Portfolio</a>
+      <a href="apps.html">All Apps</a>
+      <a href="https://github.com/pandyaherry11/haripandya" target="_blank" rel="noopener">Source</a>
+    </div>
+  </div>
+</footer>
+
+<script src="apps-data.js" defer></script>
+<script src="launcher.js" defer></script>
 </body>
 </html>

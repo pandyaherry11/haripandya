@@ -6,7 +6,8 @@
 
 The site root (`index.html`) hosts the **HariPandya All Apps** launcher. The cards
 come from `apps-data.js` — add or remove one line there to update both `index.html`
-and `apps.html`.
+and `apps.html`. The launcher includes live search, category filters, a light/dark
+theme toggle, keyboard shortcut (`/`) and a responsive app-library layout.
 
 Current apps:
 
@@ -37,6 +38,8 @@ The original Hari Pandya portfolio is preserved at **`home.html`**, along with i
 index.html            → All Apps launcher (site root)
 apps.html             → All Apps launcher (alternate URL)
 apps-data.js          → app card list (single source of truth)
+launcher.css          → launcher design system (themes, cards, responsive layout)
+launcher.js           → launcher rendering, search, filters, theme + shortcuts
 dictionary.html       → Hari Dictionary app
 home.html             → original portfolio page
 styles.css            → dictionary design, light/dark theme
