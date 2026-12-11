@@ -56,6 +56,15 @@ const APPS = [
     tags: ['links', 'qr', 'tools', 'share']
   },
   {
+    icon: '🎭',
+    title: 'FaceFit',
+    desc: 'Photo se video me face replace karein (100% identity)',
+    url: 'facefit.html',
+    color: '#f472b6',
+    category: 'AI',
+    tags: ['face swap', 'hyper swap', 'gfpgan', 'macos', 'realistic']
+  },
+  {
     icon: '🏠',
     title: 'Portfolio',
     desc: 'Hari Pandya की असली वेबसाइट',

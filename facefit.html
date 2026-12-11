@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceFit — 100% Face Replacement</title>
+  <meta name="description" content="FaceFit macOS app — select a photo and a video, and the selected person's face is replaced 100% with realistic motion. Original audio and video quality are preserved." />
+  <meta name="theme-color" content="#08080c" />
+  <meta name="robots" content="index" />
+
+  <meta property="og:title" content="FaceFit — 100% Face Replacement" />
+  <meta property="og:description" content="Realistic 100% face replacement for photos and videos. macOS app." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b5cf6'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='bold' fill='white' text-anchor='middle'%3EHP%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .ff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 6px;
+    }
+    .ff-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+    .ff-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 16px 0;
+    }
+    .ff-status .ff-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+      background: #6b677a;
+    }
+    .ff-status.ready .ff-dot { background: var(--success); }
+    .ff-status.busy .ff-dot { background: #ffcc00; animation: ff-pulse 1s infinite; }
+    .ff-status.down .ff-dot { background: #ff453a; }
+    @keyframes ff-pulse { 50% { opacity: 0.35; } }
+    .ff-block {
+      margin-top: 26px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .ff-block h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .ff-steps { display: grid; gap: 10px; }
+    .ff-step { display: flex; gap: 12px; align-items: flex-start; }
+    .ff-step .n {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .ff-list { display: grid; gap: 8px; }
+    .ff-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+    .ff-list li::before {
+      content: "✦";
+      color: var(--accent-2);
+      flex: none;
+      margin-top: 3px;
+    }
+    .ff-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--faint);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="share-page">
+  <a class="skip-link" href="#ff-main">Skip to content</a>
+
+  <header class="share-header">
+    <div class="container share-header-inner">
+      <a href="index.html" class="logo" aria-label="Hari Pandya — home">
+        <span class="logo-mark">HP</span>
+        <span class="logo-text">haripandya<span class="logo-dot">.com</span></span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">Open website</a>
+    </div>
+  </header>
+
+  <main id="ff-main" class="share-main">
+    <span class="share-orb share-orb-1" aria-hidden="true"></span>
+    <span class="share-orb share-orb-2" aria-hidden="true"></span>
+
+    <div class="container">
+      <section class="share-card">
+        <p class="pill"><span class="dot"></span> macOS · AI · Realistic</p>
+
+        <h1 class="share-title">FaceFit <span class="grad">AI</span></h1>
+        <p class="share-sub">
+          Select a photo and a video — the selected person's face is replaced 100%
+          with realistic motion. Original body, motion and audio are preserved.
+        </p>
+
+        <div id="ff-status" class="ff-status" role="status">
+          <span class="ff-dot"></span>
+          <span id="ff-status-text">Checking FaceFit engine…</span>
+        </div>
+
+        <div class="ff-actions">
+          <a class="btn btn-primary" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">
+            Open FaceFit Web
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/pandyaherry11/haripandya/releases/latest/download/FaceFit-1.0.dmg">
+            Download DMG for Mac
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v13m0 0l-6-6m6 6l6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="ff-block">
+          <h2>How to use</h2>
+          <ol class="ff-steps">
+            <li class="ff-step"><span class="n">1</span><span>Install the Mac app (DMG) or open it while running on your Mac.</span></li>
+            <li class="ff-step"><span class="n">2</span><span>Open the FaceFit web UI at <code>http://127.0.0.1:8765/</code> — pick a photo and a video.</span></li>
+            <li class="ff-step"><span class="n">3</span><span>In the video, click the frame where the target person is. Their face gets replaced everywhere.</span></li>
+            <li class="ff-step"><span class="n">4</span><span>Choose a quality preset (Basic ~8 min, Pro ~11 min, Studio ~16 min) and run.</span></li>
+            <li class="ff-step"><span class="n">5</span><span>Download the output video — original audio is preserved.</span></li>
+          </ol>
+        </div>
+
+        <div class="ff-block">
+          <h2>Features</h2>
+          <ul class="ff-list">
+            <li>100% face identity replacement (HyperSwap 1c at weight 1.0 + GFPGAN 1.4 enhancement)</li>
+            <li>Realistic skin, motion and lighting; no ghosting, occlusion or flicker</li>
+            <li>Original audio and video quality are preserved</li>
+            <li>Simple photo + video flow — one selected person per video</li>
+          </ul>
+        </div>
+
+        <p class="ff-note">
+          Note: the FaceFusion engine runs locally on macOS (Apple Silicon recommended).
+          A static browser page cannot run it directly; the "Open FaceFit Web" button
+          works only when the app is running on your Mac (http://127.0.0.1:8765/).
+          Full body / outfit replacement is not supported by the local engine —
+          use a cloud tool such as Viggle Remake for that.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="share-footer">
+    <div class="container share-footer-inner">
+      <p>© <span id="year">2026</span> Hari Pandya</p>
+      <a href="index.html">Back to website ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var statusEl = document.getElementById("ff-status");
+      var statusText = document.getElementById("ff-status-text");
+      var yearEl = document.getElementById("year");
+
+      if (yearEl) yearEl.textContent = new Date().getYear ? new Date().getFullYear() : new Date().getFullYear();
+
+      function setStatus(state, message) {
+        statusEl.className = "ff-status " + state;
+        statusText.textContent = message;
+      }
+
+      // Reachability check of the local FaceFit engine (works on the Mac that serves it).
+      var probe = "http://127.0.0.1:8765/api/health";
+      setStatus("busy", "Checking FaceFit engine…");
+      fetch(probe, { mode: "no-cors" })
+        .then(function () {
+          setStatus("ready", "FaceFit Mac Engine ready — ab Open FaceFit Web dabayein.");
+        })
+        .catch(function () {
+          setStatus("down", "FaceFit Mac Engine band hai. Mac par app open karein.");
+        });
+    })();
+  </script>
+</body>
+</html>
