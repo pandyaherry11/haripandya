@@ -46,7 +46,7 @@
       flex: none;
       background: #6b677a;
     }
-    .ff-status.ready .ff-dot { background: var(--success); }
+    .ff-status.ready .ff-dot { background: var(--success, #34d399); }
     .ff-status.busy .ff-dot { background: #ffcc00; animation: ff-pulse 1s infinite; }
     .ff-status.down .ff-dot { background: #ff453a; }
     @keyframes ff-pulse { 50% { opacity: 0.35; } }
@@ -72,7 +72,7 @@
       place-items: center;
       font-size: 0.82rem;
       font-weight: 700;
-      background: var(--accent-soft);
+      background: var(--accent-soft, rgba(139, 92, 246, 0.16));
       color: var(--text);
     }
     .ff-list { display: grid; gap: 8px; }
@@ -86,7 +86,7 @@
     .ff-note {
       margin-top: 18px;
       font-size: 0.82rem;
-      color: var(--faint);
+      color: var(--faint, #87839a);
       line-height: 1.6;
     }
   </style>
@@ -184,7 +184,7 @@
       var statusText = document.getElementById("ff-status-text");
       var yearEl = document.getElementById("year");
 
-      if (yearEl) yearEl.textContent = new Date().getYear ? new Date().getFullYear() : new Date().getFullYear();
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       function setStatus(state, message) {
         statusEl.className = "ff-status " + state;
