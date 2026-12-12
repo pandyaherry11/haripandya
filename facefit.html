@@ -120,7 +120,7 @@
 
         <div id="ff-status" class="ff-status" role="status">
           <span class="ff-dot"></span>
-          <span id="ff-status-text">Checking FaceFit engine…</span>
+          <span id="ff-status-text">FaceFit Mac Engine band hai — Mac par app open karein (http://127.0.0.1:8765/).</span>
         </div>
 
         <div class="ff-actions">
@@ -180,27 +180,8 @@
   <script>
     (function () {
       "use strict";
-      var statusEl = document.getElementById("ff-status");
-      var statusText = document.getElementById("ff-status-text");
       var yearEl = document.getElementById("year");
-
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      function setStatus(state, message) {
-        statusEl.className = "ff-status " + state;
-        statusText.textContent = message;
-      }
-
-      // Reachability check of the local FaceFit engine (works on the Mac that serves it).
-      var probe = "http://127.0.0.1:8765/api/health";
-      setStatus("busy", "Checking FaceFit engine…");
-      fetch(probe, { mode: "no-cors" })
-        .then(function () {
-          setStatus("ready", "FaceFit Mac Engine ready — ab Open FaceFit Web dabayein.");
-        })
-        .catch(function () {
-          setStatus("down", "FaceFit Mac Engine band hai. Mac par app open karein.");
-        });
     })();
   </script>
 </body>
