@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HariPandya Apps">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="canonical" href="https://pandyaherry11.github.io/haripandya/apps.html">
 
 <!-- Open Graph / social preview -->
@@ -202,5 +204,6 @@
 
 <script src="apps-data.js" defer></script>
 <script src="launcher.js" defer></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
 </body>
 </html>
