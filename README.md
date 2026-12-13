@@ -21,9 +21,10 @@ Current apps:
 - `faceswap.html` — FaceSwap Studio (secure local HTTPS, Android/iPhone install)
 - `home.html` — original Hari Pandya portfolio
 
-FaceSwap HTTPS uses `assets/faceswap-local-ca.crt` and
-`assets/faceswap-local-ca.mobileconfig`. They contain only the public local CA
-certificate — never the private key. Copy them again from
+FaceSwap HTTPS uses `assets/faceswap-local-ca.crt` (PEM),
+`assets/faceswap-local-ca.cer` (DER, best for iPhone) and
+`assets/faceswap-local-ca.mobileconfig` (alternate profile). They contain only
+the public local CA certificate — never the private key. Copy them again from
 `~/FaceSwapStudio/.faceswap-tls/` if that CA is ever regenerated.
 
 Instagram: [@hari_pandya](https://instagram.com/hari_pandya)

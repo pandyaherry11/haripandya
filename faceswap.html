@@ -103,6 +103,12 @@
       line-height: 1.6;
     }
     .fsw-mini-steps li { margin: 6px 0; }
+    .fsw-mini-hint {
+      margin: 0 0 10px;
+      color: var(--faint, #87839a);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
     .fsw-fallback {
       margin-top: 12px;
       font-size: 0.84rem;
@@ -193,7 +199,7 @@
         </div>
 
         <div class="fsw-actions">
-          <a class="btn btn-primary" href="assets/faceswap-local-ca.mobileconfig">
+          <a class="btn btn-primary" href="assets/faceswap-local-ca.cer">
             1. Download iPhone certificate
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="10" width="16" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" />
@@ -215,7 +221,7 @@
 
         <p class="fsw-fallback">
           <strong>Stable secure link:</strong> <code>https://haris-Mac-mini.local:8770</code>.
-          iPhone/iPad certificate: <a href="assets/faceswap-local-ca.mobileconfig"><code>download profile</code></a>.
+          iPhone/iPad certificate: <a href="assets/faceswap-local-ca.cer"><code>download certificate</code></a>.
           Mac/Android certificate: <a href="assets/faceswap-local-ca.crt"><code>download CA</code></a>.
           Local fallback setup page: <a href="http://haris-Mac-mini.local:8771/" target="_blank" rel="noopener"><code>http://haris-Mac-mini.local:8771</code></a>.
           Agar iPhone par <code>.local</code> address na khule, to Mac par
@@ -233,9 +239,10 @@
                 <li><strong>Download certificate</strong> dabao aur profile allow karo.</li>
                 <li><strong>Settings → General → VPN &amp; Device Management</strong> me profile install karo.</li>
                 <li><strong>Settings → General → About → Certificate Trust Settings</strong> me <em>FaceSwap Studio Local CA</em> ko full trust do.</li>
-                <li><strong>Secure app</strong> kholo → Safari <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
+                <li><strong>Secure app</strong> kholo → Safari <strong>Share</strong> → <strong>Add to Home Screen</strong>. Purana FaceSwap icon ho to pehle delete karo.</li>
               </ol>
-              <a class="btn btn-primary btn-sm" href="assets/faceswap-local-ca.mobileconfig">1. Download certificate</a>
+              <p class="fsw-mini-hint">Agar Safari file download kar de, <strong>Files</strong> app me <code>faceswap-local-ca.cer</code> tap karke install karo.</p>
+              <a class="btn btn-primary btn-sm" href="assets/faceswap-local-ca.cer">1. Download certificate</a>
               <a class="btn btn-ghost btn-sm" href="https://haris-Mac-mini.local:8770/" target="_blank" rel="noopener">2. Open secure app</a>
             </div>
             <div class="fsw-install-card">
@@ -260,6 +267,12 @@
               <p><strong>2. Secure app</strong><br />After trust, scan → open → Add to Home Screen.</p>
             </div>
           </div>
+
+          <p class="fsw-note">
+            <strong>Purana icon?</strong> Agar aapne pehle HTTP wala FaceSwap icon add kiya tha,
+            usse delete karke naya secure link se dobara <strong>Add to Home Screen</strong> karo.
+            Warna woh purana icon band server ko kholne ki koshish karega.
+          </p>
 
           <p class="fsw-note">
             Phone par render nahi hota — phone sirf control screen hai. Asli rendering
