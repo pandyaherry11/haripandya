@@ -11,15 +11,6 @@ const APPS = [
     tags: ['dictionary', 'languages', 'voice', 'translate']
   },
   {
-    icon: '📕',
-    title: 'Dictionary (Offline)',
-    desc: 'सिंगल-फ़ाइल शब्दकोश, बिना इंटरनेट',
-    url: 'hari-dictionary.html',
-    color: '#5ac8fa',
-    category: 'Learning',
-    tags: ['dictionary', 'offline', 'single file']
-  },
-  {
     icon: '🎮',
     title: 'Shabd Rush',
     desc: 'शब्दों का गेम',
@@ -54,14 +45,5 @@ const APPS = [
     color: '#9333ea',
     category: 'AI',
     tags: ['video editor', 'face swap', 'body replace', 'ai', 'macos', 'real face', 'inswapper']
-  },
-  {
-    icon: '🏠',
-    title: 'Portfolio',
-    desc: 'Hari Pandya की असली वेबसाइट',
-    url: 'home.html',
-    color: '#8e8e93',
-    category: 'Personal',
-    tags: ['about', 'portfolio', 'hari pandya', 'contact']
   }
 ];
