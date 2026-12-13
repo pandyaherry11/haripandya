@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadCertificateFileName</key>
+			<string>FaceSwap-Local-CA.cer</string>
+			<key>PayloadContent</key>
+			<data>
+			MIIFfTCCA2WgAwIBAgIUe1CQjCpIrsfoDY9QNro9LdbywY0wDQYJ
+			KoZIhvcNAQELBQAwVTEhMB8GA1UEAwwYRmFjZVN3YXAgU3R1ZGlv
+			IExvY2FsIENBMRgwFgYDVQQKDA9GYWNlU3dhcCBTdHVkaW8xFjAU
+			BgNVBAsMDUxvY2FsIE5ldHdvcmswHhcNMjYxMjEyMTI1ODMzWhcN
+			MzYxMjEwMTI1ODMzWjBVMSEwHwYDVQQDDBhGYWNlU3dhcCBTdHVk
+			aW8gTG9jYWwgQ0ExGDAWBgNVBAoMD0ZhY2VTd2FwIFN0dWRpbzEW
+			MBQGA1UECwwNTG9jYWwgTmV0d29yazCCAiIwDQYJKoZIhvcNAQEB
+			BQADggIPADCCAgoCggIBALGFEbC3TOpDakTONvgGvsQpeAIWSjhr
+			NkPEYPrSHpLI11FBUECBxQ5IoCIbME0mlT4AE08IxrouRmGXis9M
+			2jc9TzKkSGGQeW87OHMsr0QKFJ+GOW2yN3ZzYwcvG050jkBBYB2J
+			ZLCKji4/yBd5DN+RZdR3xhkWo/bYurtHxd5wgmkLxPxwIEqqhXPJ
+			WbutizgW0JOhvs9UATb77d7DgF5s2sUh0Wt6jURaV4AO6pprLpJR
+			ANo9uHG+OhtRSrnRrL9GKHHxUPsRuOyhSuTVMXM/zjEKpahUQzyO
+			GN3Qlo9b2RBxV10qwAr13AVht1ENFuulI8YqQitjLnMoAKwen8XW
+			tNLvh3l73udTznx2rRWKjFkp+Ng0DGB3xjKUWv1YMuSN37NvWoyt
+			OcHNTRUHKm98JV8oD21BtXCf2y94tVuTv5T5qC0EXvEt3a905VN+
+			/tq1C72EIJyeLvgA1oJTbyVYgurkzt4T3IKKh8WmmMjAjJF4S/z0
+			ryt5udSR8os00oRcEK1G5SiehXGC12uDSCabmoC3UjbhKXeEIWMs
+			j8QfgGFc7Vix2q15vt2l+z8a0iYxjXeGep+MwCt0k0BO6rn49vxM
+			/ODNVlMsGoqRXG+GHBfzE+J4JtzmPMq8UEb1Tu5zP4uNGEIptzJn
+			RjIllUwwU60GwnYqBfWxxV6QY1iHAgMBAAGjRTBDMBIGA1UdEwEB
+			/wQIMAYBAf8CAQAwDgYDVR0PAQH/BAQDAgGGMB0GA1UdDgQWBBR+
+			TlxBu1Jr2bHPf4Nt/YT1RyC/yTANBgkqhkiG9w0BAQsFAAOCAgEA
+			pPgQJccL17pFQ1jAhxKdIeidFoknWUvyTp4pSPenXjVIOk/JRmtt
+			BWp8YOsFlk78qmf+kipOKZmMESIdYQdPsR/EPqK5UH6cL9YXTRhd
+			Mzmo8TSiZNG+gXwtRN1W26a5gD4QzVkhBvt8y+hBzwx/w9ohcxiN
+			ottHVBlX00/STLtLiLPIPT18j2l6f3Up4w1YSAZA/r3ht1T1gAbh
+			hoDGIk8ya1rV+v5LmMI0oTBtIIKo7KiRmVgbSSIXR6GW2nUbj7Ax
+			UWwVvdvVMxYERUAr00zD8XNmDu8H37FgchV90DBAQKMTwPYFdeWd
+			ohzKVB3xeYUyoO2xDbJ6apoku+KAHtfEooSkosQvrx9nh1irpHOb
+			/x/b60zrDooChrd+3dcw6lCMe64qQ4+bwVa9Log1fPdw44adcJ92
+			SPp+MemX6ihJG7ks8pg4gAXVAMxJPR6frqvCcYBmW5GyU+tZFTQt
+			VGY4pbS/TbyMgXgZC605G4EM0JQStfGbRQDAKq27sn9wqs1jsj+2
+			agRs/O3HNHqXwDILgS8ts0AQ7RrQ+FuuXTyGOUAKbEvbq8N19XdN
+			/KMYi9Ph6pvrO+y/y+AuCYGpIvx//GVGqa+UEqwvh+0I/n80enH8
+			D4EzcgFiwN8t4cf89lFQHGNt4G5M4vTqjIbEL8AjWwhcpjZcsV7a
+			cjS0Uxc=
+			</data>
+			<key>PayloadDescription</key>
+			<string>Installs the FaceSwap Studio local certificate authority.</string>
+			<key>PayloadDisplayName</key>
+			<string>FaceSwap Studio Local CA</string>
+			<key>PayloadIdentifier</key>
+			<string>com.haripandya.faceswap.ca</string>
+			<key>PayloadType</key>
+			<string>com.apple.security.root</string>
+			<key>PayloadUUID</key>
+			<string>4C3A057E-3467-4CF8-A1FD-95504A881DE6</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>One-time certificate for FaceSwap Studio HTTPS on your local network.</string>
+	<key>PayloadDisplayName</key>
+	<string>FaceSwap Studio Local CA</string>
+	<key>PayloadIdentifier</key>
+	<string>com.haripandya.faceswap.profile</string>
+	<key>PayloadOrganization</key>
+	<string>Hari Pandya</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>B008F38C-D420-4A32-B1CC-A3C7065AD6C7</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

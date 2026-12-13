@@ -67,7 +67,7 @@ const APPS = [
   {
     icon: '🔄',
     title: 'FaceSwap Studio',
-    desc: 'Local face swap — hero clip, photo/video donor, phone install',
+    desc: 'Local face swap — secure HTTPS phone link, photo/video donor',
     url: 'faceswap.html',
     color: '#ff9c5a',
     category: 'AI',
