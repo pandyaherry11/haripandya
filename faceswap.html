@@ -94,6 +94,18 @@
     }
     .fsw-install-card h3 { font-size: 0.95rem; margin-bottom: 8px; }
     .fsw-install-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+    .fsw-install-card .btn { margin-top: 12px; }
+    .fsw-fallback {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .fsw-fallback code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+    }
     .fsw-qr {
       display: flex;
       gap: 18px;
@@ -159,7 +171,7 @@
         </div>
 
         <div class="fsw-actions">
-          <a class="btn btn-primary" href="http://172.20.10.2:8770/" target="_blank" rel="noopener">
+          <a class="btn btn-primary" href="http://haris-Mac-mini.local:8770/" target="_blank" rel="noopener">
             Open on phone / Wi-Fi
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
@@ -173,28 +185,37 @@
           </a>
         </div>
 
+        <p class="fsw-fallback">
+          <strong>Stable phone link:</strong> <code>http://haris-Mac-mini.local:8770</code>.
+          Agar iPhone par <code>.local</code> address na khule, to Mac par
+          <code>ipconfig getifaddr en0</code> chala kar current IP lo — abhi fallback
+          <code>http://172.20.10.2:8770</code> hai.
+        </p>
+
         <div class="fsw-block">
           <h2>Install on your phone</h2>
           <div class="fsw-install">
             <div class="fsw-install-card">
               <h3>🤖 Android</h3>
               <p>
-                Chrome me <strong>Open on phone / Wi-Fi</strong> kholo → ⋮ menu →
-                <strong>Add to Home screen</strong> (ya <strong>Install app</strong>).
-                Home screen par FaceSwap icon aa jayega.
+                Chrome me link kholo → ⋮ menu → <strong>Add to Home screen</strong>
+                (ya <strong>Install app</strong>). Home screen par FaceSwap icon aa jayega.
               </p>
+              <a class="btn btn-primary btn-sm" href="http://haris-Mac-mini.local:8770/" target="_blank" rel="noopener">Open on Android</a>
             </div>
             <div class="fsw-install-card">
               <h3>🍎 iPhone / iPad</h3>
               <p>
                 Safari me link kholo → <strong>Share</strong> button →
-                <strong>Add to Home Screen</strong> → Add. App ki tarah full-screen khulega.
+                <strong>Add to Home Screen</strong> → Add. App Store ki zaroorat nahi —
+                icon seedha home screen par aa jayega.
               </p>
+              <a class="btn btn-primary btn-sm" href="http://haris-Mac-mini.local:8770/" target="_blank" rel="noopener">Open on iPhone</a>
             </div>
           </div>
 
           <div class="fsw-qr">
-            <img src="assets/qr-faceswap.png" alt="QR code for FaceSwap Studio on local Wi-Fi" width="132" height="132" loading="lazy" />
+            <img src="assets/qr-faceswap.png" alt="QR code for FaceSwap Studio at haris-Mac-mini.local:8770" width="132" height="132" loading="lazy" />
             <p>
               Phone se yeh QR scan karo — FaceSwap Studio seedha khul jayega
               (Mac aur phone same Wi-Fi par hone chahiye).
@@ -203,16 +224,17 @@
 
           <p class="fsw-note">
             Phone par render nahi hota — phone sirf control screen hai. Asli rendering
-            aapke Mac par hoti hai, isliye Mac jaagta rehna chahiye. Agar Wi-Fi IP badal
-            jaye to Mac par <code>ipconfig getifaddr en0</code> chala kar naya address
-            dekho aur is page ke button update kar do.
+            aapke Mac par hoti hai. Server launchd se auto-start hota hai aur
+            <code>caffeinate</code> ke saath chalta hai, isliye Mac idle hone par bhi
+            so nahi jayega. Mac ko manually sleep ya shutdown mat karo. Agar
+            <code>.local</code> link kaam na kare to current IP use karo.
           </p>
         </div>
 
         <div class="fsw-block">
           <h2>How to use</h2>
           <ol class="fsw-steps">
-            <li class="fsw-step"><span class="n">1</span><span>Mac par <strong>FaceSwap Studio.command</strong> double-click karo — local server start hota hai.</span></li>
+            <li class="fsw-step"><span class="n">1</span><span>Mac par FaceSwap server automatic chalta hai (launchd). Manual start ke liye <strong>FaceSwap Studio.command</strong> double-click karo.</span></li>
             <li class="fsw-step"><span class="n">2</span><span><strong>Donor Video</strong> ya <strong>Photo</strong> upload karo — app face frames scan karke dikhata hai, unme se best pick karo. Video ke baad <strong>Changing donors ⟳</strong> har 5 second face badalta hai.</span></li>
             <li class="fsw-step"><span class="n">3</span><span><strong>Coverage</strong> chuno — One hero (sirf selected person), Selected windows (75-frame picker), ya Every face (sab faces).</span></li>
             <li class="fsw-step"><span class="n">4</span><span><strong>Start render</strong> dabao — progress, console aur preview right rail me dikhta hai.</span></li>
@@ -229,7 +251,8 @@
             <li>Photo / Video donor upload + auto best-frame scan</li>
             <li>Changing donors — har 5s naya donor face</li>
             <li>75-frame target picker — kaunsa face, kis second par</li>
-            <li>Android &amp; iPhone home-screen install (web app)</li>
+            <li>Android &amp; iPhone home-screen install (no App Store / Play Store)</li>
+            <li>Stable phone link — <code>haris-Mac-mini.local:8770</code></li>
           </ul>
         </div>
 
