@@ -20,24 +20,6 @@ const APPS = [
     tags: ['dictionary', 'offline', 'single file']
   },
   {
-    icon: '📱',
-    title: 'HariPandya App',
-    desc: 'मुख्य ऐप — macOS / iOS / Open / Choose File',
-    url: 'App.html',
-    color: '#af52de',
-    category: 'Tools',
-    tags: ['app', 'macos', 'ios', 'pwa']
-  },
-  {
-    icon: '⚡',
-    title: 'FastShare',
-    desc: 'तेज़ फ़ाइल शेयरिंग PWA',
-    url: 'fastshare/index.html',
-    color: '#ffcc00',
-    category: 'Tools',
-    tags: ['share', 'files', 'pwa', 'transfer']
-  },
-  {
     icon: '🎮',
     title: 'Shabd Rush',
     desc: 'शब्दों का गेम',
