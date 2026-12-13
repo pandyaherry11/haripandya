@@ -29,15 +29,6 @@ const APPS = [
     tags: ['game', 'words', 'hindi', 'quiz']
   },
   {
-    icon: '🔗',
-    title: 'Share',
-    desc: 'शेयर लिंक और टूल्स',
-    url: 'share.html',
-    color: '#007aff',
-    category: 'Tools',
-    tags: ['links', 'qr', 'tools', 'share']
-  },
-  {
     icon: '🎭',
     title: 'FaceFit',
     desc: 'Photo se video me face replace karein (100% identity)',
