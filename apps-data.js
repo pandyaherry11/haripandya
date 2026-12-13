@@ -65,6 +65,15 @@ const APPS = [
     tags: ['face swap', 'hyper swap', 'gfpgan', 'macos', 'realistic']
   },
   {
+    icon: '🔄',
+    title: 'FaceSwap Studio',
+    desc: 'Local face swap — hero clip, photo/video donor, phone install',
+    url: 'faceswap.html',
+    color: '#ff9c5a',
+    category: 'AI',
+    tags: ['face swap', 'inswapper', 'macos', 'local', 'pwa', 'android', 'ios']
+  },
+  {
     icon: '🏠',
     title: 'Portfolio',
     desc: 'Hari Pandya की असली वेबसाइट',

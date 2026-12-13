@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceSwap Studio — Local Face Swap for Mac &amp; Phone</title>
+  <meta name="description" content="FaceSwap Studio — choose a donor face, pick the target person, and render a clean face replacement locally on your Mac. Installable on Android and iPhone as a web app." />
+  <meta name="theme-color" content="#0a0a0d" />
+  <meta name="robots" content="index" />
+
+  <meta property="og:title" content="FaceSwap Studio — Local Face Swap" />
+  <meta property="og:description" content="Local face replacement studio for Mac, installable on Android and iPhone. No cloud, no API key." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pandyaherry11.github.io/haripandya/assets/qr-faceswap.png" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff9c5a'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='42' font-weight='bold' fill='%230a0a0d' text-anchor='middle'%3EFS%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .fsw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 6px;
+    }
+    .fsw-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+    .fsw-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 16px 0;
+    }
+    .fsw-status .fsw-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+      background: #ff9c5a;
+      box-shadow: 0 0 12px rgba(255, 156, 90, 0.8);
+    }
+    .fsw-block {
+      margin-top: 26px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .fsw-block h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .fsw-steps { display: grid; gap: 10px; }
+    .fsw-step { display: flex; gap: 12px; align-items: flex-start; }
+    .fsw-step .n {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 156, 90, 0.16);
+      color: var(--text);
+    }
+    .fsw-list { display: grid; gap: 8px; padding: 0; list-style: none; }
+    .fsw-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+    .fsw-list li::before {
+      content: "✦";
+      color: #ff9c5a;
+      flex: none;
+      margin-top: 3px;
+    }
+    .fsw-install {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .fsw-install-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .fsw-install-card h3 { font-size: 0.95rem; margin-bottom: 8px; }
+    .fsw-install-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+    .fsw-qr {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .fsw-qr img {
+      width: 132px;
+      height: 132px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+    }
+    .fsw-qr p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; max-width: 340px; }
+    .fsw-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--faint, #87839a);
+      line-height: 1.6;
+    }
+    .fsw-note code, .fsw-block code {
+      font-size: 0.82em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="share-page">
+  <a class="skip-link" href="#fsw-main">Skip to content</a>
+
+  <header class="share-header">
+    <div class="container share-header-inner">
+      <a href="index.html" class="logo" aria-label="Hari Pandya — home">
+        <span class="logo-mark">HP</span>
+        <span class="logo-text">haripandya<span class="logo-dot">.com</span></span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">Open website</a>
+    </div>
+  </header>
+
+  <main id="fsw-main" class="share-main">
+    <span class="share-orb share-orb-1" aria-hidden="true"></span>
+    <span class="share-orb share-orb-2" aria-hidden="true"></span>
+
+    <div class="container">
+      <section class="share-card">
+        <p class="pill"><span class="dot"></span> macOS · 100% local · Face swap</p>
+
+        <h1 class="share-title">FaceSwap <span class="grad">Studio</span></h1>
+        <p class="share-sub">
+          Donor face choose karo, target person chuno, aur clean face replacement
+          render karo — sab kuch aapke Mac par. No cloud, no API key, no upload.
+        </p>
+
+        <div class="fsw-status" role="status">
+          <span class="fsw-dot"></span>
+          <span>FaceSwap engine aapke Mac par chalta hai. Phone se use karne ke liye same Wi-Fi par yeh page kholo.</span>
+        </div>
+
+        <div class="fsw-actions">
+          <a class="btn btn-primary" href="http://172.20.10.2:8770/" target="_blank" rel="noopener">
+            Open on phone / Wi-Fi
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="http://127.0.0.1:8770/" target="_blank" rel="noopener">
+            Open on this Mac
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="fsw-block">
+          <h2>Install on your phone</h2>
+          <div class="fsw-install">
+            <div class="fsw-install-card">
+              <h3>🤖 Android</h3>
+              <p>
+                Chrome me <strong>Open on phone / Wi-Fi</strong> kholo → ⋮ menu →
+                <strong>Add to Home screen</strong> (ya <strong>Install app</strong>).
+                Home screen par FaceSwap icon aa jayega.
+              </p>
+            </div>
+            <div class="fsw-install-card">
+              <h3>🍎 iPhone / iPad</h3>
+              <p>
+                Safari me link kholo → <strong>Share</strong> button →
+                <strong>Add to Home Screen</strong> → Add. App ki tarah full-screen khulega.
+              </p>
+            </div>
+          </div>
+
+          <div class="fsw-qr">
+            <img src="assets/qr-faceswap.png" alt="QR code for FaceSwap Studio on local Wi-Fi" width="132" height="132" loading="lazy" />
+            <p>
+              Phone se yeh QR scan karo — FaceSwap Studio seedha khul jayega
+              (Mac aur phone same Wi-Fi par hone chahiye).
+            </p>
+          </div>
+
+          <p class="fsw-note">
+            Phone par render nahi hota — phone sirf control screen hai. Asli rendering
+            aapke Mac par hoti hai, isliye Mac jaagta rehna chahiye. Agar Wi-Fi IP badal
+            jaye to Mac par <code>ipconfig getifaddr en0</code> chala kar naya address
+            dekho aur is page ke button update kar do.
+          </p>
+        </div>
+
+        <div class="fsw-block">
+          <h2>How to use</h2>
+          <ol class="fsw-steps">
+            <li class="fsw-step"><span class="n">1</span><span>Mac par <strong>FaceSwap Studio.command</strong> double-click karo — local server start hota hai.</span></li>
+            <li class="fsw-step"><span class="n">2</span><span><strong>Donor face</strong> chuno — built-in frames, apni <strong>Photo</strong>, ya donor <strong>Video</strong> upload karke best frame pick karo. <strong>Changing donors ⟳</strong> har 5 second face badalta hai.</span></li>
+            <li class="fsw-step"><span class="n">3</span><span><strong>Coverage</strong> chuno — One hero (sirf selected person), Selected windows (75-frame picker), ya Every face (sab faces).</span></li>
+            <li class="fsw-step"><span class="n">4</span><span><strong>Start render</strong> dabao — progress, console aur preview right rail me dikhta hai.</span></li>
+            <li class="fsw-step"><span class="n">5</span><span>Render complete hone par MP4 <strong>download</strong> karo — original audio, FPS aur resolution preserved.</span></li>
+          </ol>
+        </div>
+
+        <div class="fsw-block">
+          <h2>Features</h2>
+          <ul class="fsw-list">
+            <li>100% local — InsightFace <em>buffalo_l</em> + <em>inswapper_128</em>, CoreML par render</li>
+            <li>Teen modes: One hero, Selected windows, Every face</li>
+            <li>Photo / Video donor upload + auto best-frame scan</li>
+            <li>Changing donors — har 5s naya donor face</li>
+            <li>75-frame target picker — kaunsa face, kis second par</li>
+            <li>Android &amp; iPhone home-screen install (web app)</li>
+          </ul>
+        </div>
+
+        <p class="fsw-note">
+          Note: replacement face-only hai — hair, body, clothing aur background original
+          clip se aate hain. 128px swapper hone ki wajah se profile shots, sunglasses aur
+          bahut chhote faces par result limited hota hai. Har face aur clip ke liye consent
+          aur rights aapki zimmedari hai.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="share-footer">
+    <div class="container share-footer-inner">
+      <p>© <span id="year">2026</span> Hari Pandya</p>
+      <a href="index.html">Back to website ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
