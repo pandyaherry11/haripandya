@@ -240,9 +240,9 @@
         <div class="fsw-block" id="live-link">
           <h2>Live link · anywhere</h2>
           <p class="fsw-mini-hint" style="font-size: 0.88rem; color: var(--muted);">
-            Yeh public HTTPS link internet se khulta hai — same Wi-Fi ki zaroorat nahi.
-            Free Cloudflare tunnel aapke Mac par chal raha hai. Link password-protected
-            hai; password alag se share karo.
+            Yeh public HTTPS link internet se khulta hai — same Wi-Fi ki zaroorat nahi,
+            koi password bhi nahi. Free Cloudflare tunnel aapke Mac par chal raha hai;
+            link kholte hi app turant khul jata hai.
           </p>
           <div class="fsw-actions" style="margin-top: 14px;">
             <a class="btn btn-primary" data-live-app href="#" target="_blank" rel="noopener" hidden>
@@ -385,8 +385,8 @@
         if (liveStatus) {
           var when = updated ? new Date(updated).toLocaleString() : "";
           liveStatus.textContent = when
-            ? "Live · updated " + when + " · password protected"
-            : "Live · password protected";
+            ? "Live · updated " + when + " · open to everyone"
+            : "Live · open to everyone";
         }
         if (liveCopy) {
           liveCopy.hidden = false;
