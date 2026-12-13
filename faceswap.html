@@ -28,6 +28,7 @@
       margin: 22px 0 6px;
     }
     .fsw-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+    [hidden] { display: none !important; }
     .fsw-status {
       display: flex;
       align-items: center;
@@ -211,6 +212,12 @@
               <path d="M5 12h14" /><path d="M13 6l6 6-6 6" />
             </svg>
           </a>
+          <a class="btn btn-primary" data-live-app href="#" target="_blank" rel="noopener" hidden>
+            Live anywhere
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+          </a>
           <a class="btn btn-ghost" href="https://127.0.0.1:8770/" target="_blank" rel="noopener">
             Open on this Mac
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -229,6 +236,28 @@
           setup <a href="http://172.20.10.2:8771/" target="_blank" rel="noopener"><code>http://172.20.10.2:8771</code></a>
           aur secure app <a href="https://172.20.10.2:8770/" target="_blank" rel="noopener"><code>https://172.20.10.2:8770</code></a> hai.
         </p>
+
+        <div class="fsw-block" id="live-link">
+          <h2>Live link · anywhere</h2>
+          <p class="fsw-mini-hint" style="font-size: 0.88rem; color: var(--muted);">
+            Yeh public HTTPS link internet se khulta hai — same Wi-Fi ki zaroorat nahi.
+            Free Cloudflare tunnel aapke Mac par chal raha hai. Link password-protected
+            hai; password alag se share karo.
+          </p>
+          <div class="fsw-actions" style="margin-top: 14px;">
+            <a class="btn btn-primary" data-live-app href="#" target="_blank" rel="noopener" hidden>
+              Open live app
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+              </svg>
+            </a>
+            <button class="btn btn-ghost" id="liveCopyBtn" type="button" hidden>Copy live link</button>
+          </div>
+          <p class="fsw-mini-hint" id="liveStatus">Live link load ho raha hai…</p>
+          <p class="fsw-mini-hint">
+            Mac on hona chahiye. Tunnel restart hone par link automatically update hota hai.
+          </p>
+        </div>
 
         <div class="fsw-block" id="secure-setup">
           <h2>Phone install · one-time certificate</h2>
@@ -342,6 +371,66 @@
       "use strict";
       var yearEl = document.getElementById("year");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      var liveLinks = document.querySelectorAll("[data-live-app]");
+      var liveStatus = document.getElementById("liveStatus");
+      var liveCopy = document.getElementById("liveCopyBtn");
+      if (!liveLinks.length) return;
+
+      function showLive(url, updated) {
+        liveLinks.forEach(function (link) {
+          link.href = url;
+          link.hidden = false;
+        });
+        if (liveStatus) {
+          var when = updated ? new Date(updated).toLocaleString() : "";
+          liveStatus.textContent = when
+            ? "Live · updated " + when + " · password protected"
+            : "Live · password protected";
+        }
+        if (liveCopy) {
+          liveCopy.hidden = false;
+          liveCopy.addEventListener("click", function () {
+            var copied = function () {
+              liveCopy.textContent = "Copied!";
+              setTimeout(function () {
+                liveCopy.textContent = "Copy live link";
+              }, 1600);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(url).then(copied).catch(function () {});
+              return;
+            }
+            var field = document.createElement("textarea");
+            field.value = url;
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            try {
+              document.execCommand("copy");
+              copied();
+            } catch (error) {}
+            document.body.removeChild(field);
+          });
+        }
+      }
+
+      fetch("assets/faceswap-live.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("live link unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || !data.url) throw new Error("live link unavailable");
+          showLive(data.url, data.updated);
+        })
+        .catch(function () {
+          if (liveStatus) {
+            liveStatus.textContent = "Live link abhi available nahi hai — local secure link use karo.";
+          }
+        });
     })();
   </script>
 </body>
