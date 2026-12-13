@@ -74,6 +74,15 @@ const APPS = [
     tags: ['face swap', 'inswapper', 'macos', 'local', 'pwa', 'android', 'ios']
   },
   {
+    icon: '🎬',
+    title: 'Video Editor',
+    desc: 'Video me character ka face/body 100% real AI se replace — stable 1·2·3 target, audio same',
+    url: 'video-editor.html',
+    color: '#9333ea',
+    category: 'AI',
+    tags: ['video editor', 'face swap', 'body replace', 'ai', 'macos', 'real face', 'inswapper']
+  },
+  {
     icon: '🏠',
     title: 'Portfolio',
     desc: 'Hari Pandya की असली वेबसाइट',
