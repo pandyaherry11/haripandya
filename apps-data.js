@@ -38,6 +38,15 @@ const APPS = [
     tags: ['face swap', 'inswapper', 'macos', 'local', 'pwa', 'android', 'ios']
   },
   {
+    icon: '🪄',
+    title: 'FaceFunction 2',
+    desc: 'Video ka character badlo — real face transfer + body replace, 100% local',
+    url: 'facefunction.html',
+    color: '#7c5cff',
+    category: 'AI',
+    tags: ['face transfer', 'body replace', 'inswapper', 'macos', 'local', 'ios']
+  },
+  {
     icon: '🎬',
     title: 'Video Editor',
     desc: 'Video me character ka face/body 100% real AI se replace — stable 1·2·3 target, audio same',
