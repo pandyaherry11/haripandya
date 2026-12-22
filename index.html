@@ -1,35 +1,164 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>SnapchatClone</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-    </style>
-  <link rel="icon" href="/haripandya/favicon.ico"/></head>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HariPandya Apps — सारे ऐप्स एक जगह</title>
+<meta name="description" content="Hari Pandya का व्यक्तिगत ऐप सूट — 30+ भाषाओं का डिक्शनरी, ऑफलाइन टूल्स, शब्‍द्रश, स्नैपचैट क्लोन और पोर्टफोलियो।">
+<meta name="theme-color" content="#07070c">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #07070c; color: #fff; line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+.header { text-align: center; margin-bottom: 60px; }
+.header h1 { font-size: 42px; font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; background: linear-gradient(90deg, #fffc00, #ff8900); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header p { color: rgba(255,255,255,0.7); font-size: 18px; }
+.apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.app-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; text-align: center; transition: transform 0.2s, border-color 0.2s; cursor: pointer; }
+.app-card:hover { transform: translateY(-4px); border-color: #fffc00; }
+.app-icon { font-size: 48px; margin-bottom: 16px; display: block; }
+.app-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+.app-card p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 20px; }
+.app-link { display: inline-block; background: #fffc00; color: #000; font-weight: 800; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+.app-link:hover { background: #ffff40; }
+.app-tag { display: inline-block; background: rgba(255,255,255,0.1); color: #fffc00; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+.divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 40px 0; }
+.footer { text-align: center; color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 40px; }
+.highlight { border-color: #fffc00; background: rgba(255,255,255,0.08); }
+.highlight .app-tag { background: #fffc00; color: #000; }
+@media (max-width: 600px) {
+  .container { padding: 20px 16px; }
+  .header h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
 
-  <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-  <script src="/haripandya/_expo/static/js/web/index-180b61d9bb42668c1cafd7f417fc4e53.js" defer></script>
+<div class="container">
+  <div class="header">
+    <h1>HariPandya Apps</h1>
+    <p>सारे ऐप्स एक जगह — डिक्शनरी, टूल्स, गेम्स और सोशल ऐप्स</p>
+  </div>
+
+  <div class="apps-grid">
+    <!-- Snapchat Clone - Featured -->
+    <div class="app-card highlight">
+      <span class="app-tag">नया ऐप</span>
+      <span class="app-icon">👻</span>
+      <h3>SnapchatClone</h3>
+      <p>स्टोरीज़, कैमरा, लोकेशन टैग, चैट और प्रोफाइल — स्नैपचैट जैसा ऐप</p>
+      <a href="snapchat/" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Dictionary -->
+    <div class="app-card">
+      <span class="app-tag">लोकप्रिय</span>
+      <span class="app-icon">📚</span>
+      <h3>Hari Dictionary</h3>
+      <p>30+ भाषाओं का ऑफलाइन डिक्शनरी ऐप</p>
+      <a href="hari-dictionary.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Word Rush -->
+    <div class="app-card">
+      <span class="app-tag">गेम</span>
+      <span class="app-icon">🏃</span>
+      <h3>Shabd Rush</h3>
+      <p>शब्द ढूंढने का तेज़ गेम</p>
+      <a href="shabd-rush/index.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Face Function -->
+    <div class="app-card">
+      <span class="app-tag">टूल</span>
+      <span class="app-icon">😎</span>
+      <h3>Face Function</h3>
+      <p>फेस फिल्टर और इफेक्ट टूल</p>
+      <a href="facefunction.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Home -->
+    <div class="app-card">
+      <span class="app-tag">मुख्य</span>
+      <span class="app-icon">🏠</span>
+      <h3>होम पेज</h3>
+      <p>सभी ऐप्स का डैशबोर्ड</p>
+      <a href="home.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Share -->
+    <div class="app-card">
+      <span class="app-tag">उपयोगी</span>
+      <span class="app-icon">📤</span>
+      <h3>Fast Share</h3>
+      <p>फाइल शेयरिंग टूल</p>
+      <a href="fastshare/index.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- App.html -->
+    <div class="app-card">
+      <span class="app-tag">उपयोगी</span>
+      <span class="app-icon">📱</span>
+      <h3>App</h3>
+      <p>मुख्य ऐप पेज</p>
+      <a href="App.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Face Fit -->
+    <div class="app-card">
+      <span class="app-tag">टूल</span>
+      <span class="app-icon">💪</span>
+      <h3>Face Fit</h3>
+      <p>फेस फिटनेस टूल</p>
+      <a href="facefit.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Faceswap -->
+    <div class="app-card">
+      <span class="app-tag">मजेदार</span>
+      <span class="app-icon">🔄</span>
+      <h3>Faceswap</h3>
+      <p>चेहरे बदलने वाला ऐप</p>
+      <a href="faceswap.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Share -->
+    <div class="app-card">
+      <span class="app-tag">शेयर</span>
+      <span class="app-icon">📤</span>
+      <h3>Share</h3>
+      <p>कंटेंट शेयरिंग टूल</p>
+      <a href="share.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Video Editor -->
+    <div class="app-card">
+      <span class="app-tag">वीडियो</span>
+      <span class="app-icon">🎬</span>
+      <h3>Video Editor</h3>
+      <p>वीडियो एडिटिंग टूल</p>
+      <a href="video-editor.html" class="app-link">ऐप खोलें</a>
+    </div>
+
+    <!-- Dictionary -->
+    <div class="app-card">
+      <span class="app-tag">शब्दकोश</span>
+      <span class="app-icon">📖</span>
+      <h3>Dictionary</h3>
+      <p>शब्दकोश ऐप</p>
+      <a href="dictionary.html" class="app-link">ऐप खोलें</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="footer">
+    <p>बनाया गया ❤️ Hari Pandya द्वारा | सभी ऐप्स एक ही वेबसाइट पर</p>
+    <p style="margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.4);">
+      🌐 SnapchatClone: <a href="snapchat/" style="color: #fffc00; text-decoration: underline;">स्नैपचैट क्लोन खोलें</a>
+    </p>
+  </div>
+</div>
+
 </body>
 </html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Editor — 100% Real Face + Body Replace</title>
+  <meta name="description" content="Video Editor (FaceFunction 2) macOS app — video me selected character ka face/body 100% real AI se replace karo. Stable 1·2·3 target numbers, bada frame viewer, result preview, original audio same, clear natural quality." />
+  <meta name="theme-color" content="#08080c" />
+  <meta name="robots" content="index" />
+
+  <meta property="og:title" content="Video Editor — 100% Real Face + Body Replace" />
+  <meta property="og:description" content="Selected character ko poora hatao — image wale character ka asli face/body, original audio same. macOS app." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%239333ea'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='bold' fill='white' text-anchor='middle'%3EHP%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .ff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 6px;
+    }
+    .ff-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+    .ff-block {
+      margin-top: 26px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .ff-block h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .ff-steps { display: grid; gap: 10px; }
+    .ff-step { display: flex; gap: 12px; align-items: flex-start; }
+    .ff-step .n {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--accent-soft, rgba(147, 51, 234, 0.16));
+      color: var(--text);
+    }
+    .ff-list { display: grid; gap: 8px; }
+    .ff-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+    .ff-list li::before {
+      content: "✦";
+      color: var(--accent-2);
+      flex: none;
+      margin-top: 3px;
+    }
+    .ff-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--faint, #87839a);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="share-page">
+  <a class="skip-link" href="#ff-main">Skip to content</a>
+
+  <header class="share-header">
+    <div class="container share-header-inner">
+      <a href="index.html" class="logo" aria-label="Hari Pandya — home">
+        <span class="logo-mark">HP</span>
+        <span class="logo-text">haripandya<span class="logo-dot">.com</span></span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">Open website</a>
+    </div>
+  </header>
+
+  <main id="ff-main" class="share-main">
+    <span class="share-orb share-orb-1" aria-hidden="true"></span>
+    <span class="share-orb share-orb-2" aria-hidden="true"></span>
+
+    <div class="container">
+      <section class="share-card">
+        <p class="pill"><span class="dot"></span> macOS · AI · 100% Clean Replace</p>
+
+        <h1 class="share-title">Video <span class="grad">Editor</span></h1>
+        <p class="share-sub">
+          Video me selected character ko poora hatao — image wale character ka
+          asli face/body 100% real AI se lagao. Original audio bilkul same rehta hai,
+          baaki characters unchanged.
+        </p>
+
+        <div class="ff-actions">
+          <a class="btn btn-primary" href="index.html#apps">
+            ← All Apps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5" /><path d="M11 18l-6-6 6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="ff-block">
+          <h2>How to use</h2>
+          <ol class="ff-steps">
+            <li class="ff-step"><span class="n">1</span><span>Mac par <strong>FaceFunction 2</strong> app kholo (Desktop par <code>FaceFunction2.app</code>).</span></li>
+            <li class="ff-step"><span class="n">2</span><span>Video select karo — har character ko <strong>stable 1·2·3 number</strong> milega, har frame me wahi number.</span></li>
+            <li class="ff-step"><span class="n">3</span><span>Character image select karo (saaf front-facing photo best) — preview me photo dikhegi.</span></li>
+            <li class="ff-step"><span class="n">4</span><span><code>🔍 Bada Frame</code> se poora video ghuma kar number par click karke target chuno, <code>Result Preview</code> se pehla frame clean check karo.</span></li>
+            <li class="ff-step"><span class="n">5</span><span><strong>GENERATE</strong> dabao — selected character 100% replace, original audio same.</span></li>
+          </ol>
+        </div>
+
+        <div class="ff-block">
+          <h2>Features</h2>
+          <ul class="ff-list">
+            <li><strong>Real Face Transfer</strong> — image wale character ka 100% asli AI chehra, expressions video ke follow</li>
+            <li><strong>Body + Face Replace</strong> — purana character face+body poora hatao, naya body frame-fit hokar chale</li>
+            <li>Stable <strong>1·2·3 target numbers</strong> — poori video scan karke har character ki fix pehchan, confusion zero</li>
+            <li>Ekdam <strong>clear + natural</strong> result — high-quality CRF 17 encode, skin-tone matching, beech me original bilkul nahi</li>
+            <li>Original audio same, baaki characters unchanged, multi-character videos supported</li>
+            <li>Fast (Apple Silicon CoreML) — models app khulte hi background me ready</li>
+          </ul>
+        </div>
+
+        <p class="ff-note">
+          Note: Video Editor ek macOS desktop app hai (FaceFunction 2). Yeh page sirf
+          jaankari ke liye hai — app Mac par hi chalti hai, browser me video edit nahi hota.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="share-footer">
+    <div class="container share-footer-inner">
+      <p>© <span id="year">2026</span> Hari Pandya</p>
+      <a href="index.html">Back to website ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>

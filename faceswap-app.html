@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0d">
+  <title>FaceSwap Studio — opening…</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0a0a0d;
+      color: #ece8e1;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+    .card { max-width: 420px; }
+    h1 { font-size: 1.4rem; margin: 0 0 10px; }
+    p { color: #9a958c; font-size: 0.95rem; line-height: 1.6; margin: 0 0 18px; }
+    a.btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #ff9c5a;
+      color: #14100c;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a.plain { color: #ff9c5a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>FaceSwap Studio</h1>
+    <p id="status">Live app khul raha hai…<br>Mac on hona chahiye.</p>
+    <p><a class="btn" id="openBtn" href="faceswap.html" hidden>Open FaceSwap Studio</a></p>
+    <p><a class="plain" href="faceswap.html">Website par jao</a></p>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var status = document.getElementById("status");
+      var openBtn = document.getElementById("openBtn");
+      fetch("assets/faceswap-live.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("live link unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          if (!data || !data.url) throw new Error("live link unavailable");
+          openBtn.href = data.url;
+          openBtn.hidden = false;
+          status.textContent = "Live app khul raha hai…";
+          window.location.replace(data.url);
+        })
+        .catch(function () {
+          status.textContent = "Live link abhi available nahi hai. Mac on karke dobara try karo.";
+          openBtn.href = "faceswap.html";
+          openBtn.hidden = false;
+        });
+    })();
+  </script>
+</body>
+</html>
